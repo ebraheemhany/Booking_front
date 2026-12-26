@@ -1,6 +1,6 @@
 // hooks/use-login.ts
 import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { AxiosError } from "axios";
 import { loginRequest, LoginPayload, AuthResponse } from "@/lib/api/auth";
 

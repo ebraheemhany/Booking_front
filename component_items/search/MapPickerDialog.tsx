@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { MapPin } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import type { LocationValue } from "./LocationPicker";
-import "@/lib/leaflet-icon-fix";
+import { reverseGeocode } from "@/lib/geo";
 
 const MapContainer = dynamic(
   () => import("react-leaflet").then((mod) => mod.MapContainer),
@@ -15,6 +15,10 @@ const MapContainer = dynamic(
 );
 const TileLayer = dynamic(
   () => import("react-leaflet").then((mod) => mod.TileLayer),
+  { ssr: false },
+);
+const MapCenterTracker = dynamic(
+  () => import("./MapCenterTracker").then((mod) => mod.MapCenterTracker),
   { ssr: false },
 );
 
@@ -27,41 +31,6 @@ interface MapPickerDialogProps {
 
 const DEFAULT_CENTER: [number, number] = [30.0444, 31.2357]; // القاهرة
 
-// كومبوننت داخلي بيتتبع تحرك مركز الخريطة (بديل onCenterChanged بتاع Google)
-function MapCenterTracker({
-  onMoveEnd,
-}: {
-  onMoveEnd: (lat: number, lng: number) => void;
-}) {
-  const [MapEvents, setMapEvents] = useState<any>(null);
-
-  useEffect(() => {
-    import("react-leaflet").then((mod) => {
-      setMapEvents(() => mod.useMapEvents);
-    });
-  }, []);
-
-  if (!MapEvents) return null;
-
-  return <MapEventsListener useMapEvents={MapEvents} onMoveEnd={onMoveEnd} />;
-}
-
-function MapEventsListener({
-  useMapEvents,
-  onMoveEnd,
-}: {
-  useMapEvents: any;
-  onMoveEnd: (lat: number, lng: number) => void;
-}) {
-  useMapEvents({
-    moveend: (e: any) => {
-      const center = e.target.getCenter();
-      onMoveEnd(center.lat, center.lng);
-    },
-  });
-  return null;
-}
-
 export function MapPickerDialog({
   open,
   onOpenChange,
@@ -69,6 +38,7 @@ export function MapPickerDialog({
   onConfirm,
 }: MapPickerDialogProps) {
   const t = useTranslations("SearchBar");
+  const locale = useLocale();
   const [center, setCenter] = useState<[number, number]>(
     initialLocation
       ? [initialLocation.lat, initialLocation.lng]
@@ -78,26 +48,31 @@ export function MapPickerDialog({
   const [loadingAddress, setLoadingAddress] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const reverseGeocode = useCallback(async (lat: number, lng: number) => {
-    setLoadingAddress(true);
-    try {
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&accept-language=ar`,
-        { headers: { "User-Agent": "Masar-App/1.0" } },
-      );
-      const data = await res.json();
-      setAddress(data.display_name ?? `${lat.toFixed(5)}, ${lng.toFixed(5)}`);
-    } catch {
-      setAddress(`${lat.toFixed(5)}, ${lng.toFixed(5)}`);
-    } finally {
-      setLoadingAddress(false);
-    }
-  }, []);
+  const requestRef = useRef(0);
+
+  useEffect(
+    () => () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    },
+    [],
+  );
+
+  const lookupAddress = async (lat: number, lng: number) => {
+    const request = ++requestRef.current;
+    const result = await reverseGeocode({ lat, lng }, locale);
+    // لو الخريطة اتحركت تاني، النتيجة القديمة تتجاهل
+    if (request !== requestRef.current) return;
+    setAddress(result);
+    setLoadingAddress(false);
+  };
 
   const handleCenterChanged = (lat: number, lng: number) => {
     setCenter([lat, lng]);
+    // من أول ما الخريطة تتحرك، عشان مايتأكدش عنوان قديم مع مكان جديد
+    setLoadingAddress(true);
+    requestRef.current++;
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => reverseGeocode(lat, lng), 400);
+    debounceRef.current = setTimeout(() => lookupAddress(lat, lng), 400);
   };
 
   const handleConfirm = () => {
@@ -106,7 +81,7 @@ export function MapPickerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-[600px] max-w-2xl flex-col gap-0 overflow-hidden border-white/10 bg-[#0d1728] p-0 text-white">
+      <DialogContent className="flex h-[600px] max-w-2xl flex-col gap-0 overflow-hidden border-border bg-card p-0 text-foreground">
         <div className="relative flex-1">
           <MapContainer
             center={center}
@@ -123,16 +98,16 @@ export function MapPickerDialog({
 
           {/* الدبوس ثابت في نص الشاشة — الخريطة هي اللي بتتحرك تحته */}
           <div className="pointer-events-none absolute inset-0 z-[1000] flex items-center justify-center">
-            <MapPin className="-mt-8 h-9 w-9 fill-amber-500 text-amber-500 drop-shadow-lg" />
+            <MapPin className="-mt-8 h-9 w-9 fill-primary text-brand drop-shadow-lg" />
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#0d1728] px-4 py-4">
+        <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-4 py-4">
           <div className="flex min-w-0 items-center gap-2">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500/10">
-              <MapPin className="h-4 w-4 text-amber-400" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15">
+              <MapPin className="h-4 w-4 text-brand" />
             </div>
-            <p className="truncate text-sm text-white/80">
+            <p className="truncate text-sm text-foreground/85">
               {loadingAddress
                 ? t("locating")
                 : address || t("destinationPlaceholder")}
@@ -141,7 +116,7 @@ export function MapPickerDialog({
           <Button
             onClick={handleConfirm}
             disabled={loadingAddress || !address}
-            className="shrink-0 bg-amber-500 font-bold text-black hover:bg-amber-400"
+            className="shrink-0 bg-primary font-bold text-primary-foreground hover:bg-primary/90"
           >
             {t("confirmLocation")}
           </Button>

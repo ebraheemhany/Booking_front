@@ -1,140 +1,161 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Users } from "lucide-react";
+import { getTripQuote } from "@/lib/pricing";
+import { fitsCar } from "@/lib/trip";
+import { whatsappUrl } from "@/lib/site";
+import type { TripDetailsData, TripType } from "../booking/TripDetailsStep";
+import { CarCard, type CarCardData } from "../cars/CarCard";
+import { FiltersSheet, type FiltersState } from "./FiltersSheet";
 import {
   ResultsToolbar,
   type SortOption,
   type ViewMode,
 } from "./ResultsToolbar";
-import { FiltersSheet, type FiltersState } from "./FiltersSheet";
-import { CarCard, type CarCardData } from "../cars/CarCard";
-import { useRouter } from "next/navigation";
+
+const HISTOGRAM_BUCKETS = 16;
 
 interface SearchResultsPageProps {
   cars: CarCardData[];
+  trip: TripDetailsData;
+  onTripTypeChange: (tripType: TripType) => void;
+  allowedTripTypes: TripType[];
   filters: FiltersState;
   onFiltersChange: (filters: FiltersState) => void;
-  whatsappNumber: string;
+  budgetMax: number;
+  onViewSpecs: (car: CarCardData) => void;
   onBookNow: (car: CarCardData) => void;
 }
 
 export function SearchResultsPage({
   cars,
+  trip,
+  onTripTypeChange,
+  allowedTripTypes,
   filters,
   onFiltersChange,
-  whatsappNumber,
+  budgetMax,
+  onViewSpecs,
   onBookNow,
 }: SearchResultsPageProps) {
   const t = useTranslations("Filters");
+  const tWhatsApp = useTranslations("WhatsApp");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sort, setSort] = useState<SortOption>("featured");
   const [view, setView] = useState<ViewMode>("grid");
 
-  const router = useRouter();
+  const { passengers, luggage, pointA, pointB, hours } = trip;
+  const tripType = trip.tripType ?? "arrival";
 
-  const activeTripType =
-    filters.tripPrice === "all" ? "arrival" : filters.tripPrice;
+  const roomyCars = useMemo(
+    () =>
+      cars
+        .filter((car) => fitsCar(car.specs, passengers, luggage))
+        .map((car) => ({
+          car,
+          quote: getTripQuote(car, { tripType, pointA, pointB, hours }),
+        })),
+    [cars, passengers, luggage, tripType, pointA, pointB, hours],
+  );
+  const tooSmallCount = cars.length - roomyCars.length;
 
-  const filteredCars = useMemo(() => {
-    return cars.filter((car) => {
-      const price = car.pricing[activeTripType]?.price;
-      if (price === undefined) return false;
-
-      if (price < filters.minBudget || price > filters.maxBudget) return false;
-
-      if (
-        filters.carCategory !== "all" &&
-        car.specs.category.toLowerCase() !== filters.carCategory
-      )
-        return false;
-
-      if (filters.wheelchairAccessible && !car.specs.wheelchairAccessible)
-        return false;
-
-      return true;
-    });
-  }, [cars, activeTripType, filters]);
+  const filteredCars = useMemo(
+    () =>
+      roomyCars.filter(({ car, quote }) => {
+        if (quote.total < filters.minBudget || quote.total > filters.maxBudget)
+          return false;
+        if (
+          filters.carCategory !== "all" &&
+          car.specs.category !== filters.carCategory
+        )
+          return false;
+        return !filters.wheelchairAccessible || car.specs.wheelchairAccessible;
+      }),
+    [roomyCars, filters],
+  );
 
   const sortedCars = useMemo(() => {
-    const list = [...filteredCars];
-    switch (sort) {
-      case "priceLow":
-        return list.sort(
-          (a, b) =>
-            (a.pricing[activeTripType]?.price ?? 0) -
-            (b.pricing[activeTripType]?.price ?? 0),
-        );
-      case "priceHigh":
-        return list.sort(
-          (a, b) =>
-            (b.pricing[activeTripType]?.price ?? 0) -
-            (a.pricing[activeTripType]?.price ?? 0),
-        );
-      default:
-        return list;
-    }
-  }, [filteredCars, sort, activeTripType]);
+    if (sort !== "priceLow" && sort !== "priceHigh") return filteredCars;
+    const direction = sort === "priceLow" ? 1 : -1;
+    return [...filteredCars].sort(
+      (a, b) => direction * (a.quote.total - b.quote.total),
+    );
+  }, [filteredCars, sort]);
 
   const histogram = useMemo(() => {
-    const buckets = 16;
-    const bucketSize = (filters.maxBudget - filters.minBudget) / buckets || 1;
-    const counts = new Array(buckets).fill(0);
-
-    cars.forEach((car) => {
-      const price = car.pricing[activeTripType]?.price;
-      if (price === undefined) return;
-      const bucketIndex = Math.min(
-        buckets - 1,
-        Math.max(0, Math.floor((price - filters.minBudget) / bucketSize)),
-      );
-      counts[bucketIndex]++;
+    const counts = new Array<number>(HISTOGRAM_BUCKETS).fill(0);
+    roomyCars.forEach(({ quote }) => {
+      const bucket = Math.floor((quote.total / budgetMax) * HISTOGRAM_BUCKETS);
+      counts[Math.min(HISTOGRAM_BUCKETS - 1, bucket)]++;
     });
-
     return counts;
-  }, [cars, activeTripType, filters.minBudget, filters.maxBudget]);
+  }, [roomyCars, budgetMax]);
 
   return (
-    <div className="space-y-4 mx-auto my-4  w-[90%] ">
+    <div className="container-page space-y-5 py-10 md:py-14">
       <ResultsToolbar
         sort={sort}
         onSortChange={setSort}
         view={view}
         onViewChange={setView}
         onOpenFilters={() => setFiltersOpen(true)}
-        whatsappNumber={whatsappNumber}
       />
 
       <FiltersSheet
         open={filtersOpen}
         onOpenChange={setFiltersOpen}
+        tripType={tripType}
+        onTripTypeChange={onTripTypeChange}
+        allowedTripTypes={allowedTripTypes}
         filters={filters}
         onChange={onFiltersChange}
         matchingCarsCount={filteredCars.length}
         histogram={histogram}
         budgetMin={0}
-        budgetMax={25000}
+        budgetMax={budgetMax}
       />
 
-      {sortedCars.length === 0 ? (
-        <p className="py-16 text-center text-sm text-white/50">
-          {t("noResults")}
+      {tooSmallCount > 0 && roomyCars.length > 0 && (
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Users className="h-4 w-4 shrink-0 text-brand" />
+          {t("hiddenByCapacity", { count: tooSmallCount })}
         </p>
+      )}
+
+      {sortedCars.length === 0 ? (
+        <div className="py-16 text-center">
+          <p className="text-sm text-muted-foreground">
+            {roomyCars.length === 0 ? t("noCarFits") : t("noResults")}
+          </p>
+          {roomyCars.length === 0 && (
+            <a
+              href={whatsappUrl(tWhatsApp("group", { passengers, luggage }))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/85"
+            >
+              {t("askForGroup")}
+            </a>
+          )}
+        </div>
       ) : (
         <div
           className={
             view === "grid"
-              ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+              ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
               : "flex flex-col gap-4"
           }
         >
-          {sortedCars.map((car) => (
+          {sortedCars.map(({ car, quote }) => (
             <CarCard
               key={car.specs.id}
               car={car}
-              activeTripType={activeTripType}
+              tripType={tripType}
+              quote={quote}
               layout={view}
-              onViewSpecs={(id) => router.push(`/feature/lemozeen/${id}`)}
+              onViewSpecs={() => onViewSpecs(car)}
               onBookNow={() => onBookNow(car)}
             />
           ))}

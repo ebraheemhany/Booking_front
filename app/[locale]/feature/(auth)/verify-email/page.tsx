@@ -2,28 +2,47 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useMutation } from "@tanstack/react-query";
+import { AxiosError } from "axios";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { OtpInput } from "@/component_items/OtpInput";
+import { AuthFormError } from "@/component_items/auth/AuthFormError";
+import { AuthHeader } from "@/component_items/auth/AuthHeader";
+import { useRouter } from "@/i18n/navigation";
+import { forgetPasswordRequest } from "@/lib/api/auth";
 import { useVerifyOtp } from "@/hooks/use-verify-otp";
 
 const RESEND_SECONDS = 60 * 5;
 
+function formatCountdown(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
 function VerifyEmailForm() {
+  const t = useTranslations("Auth");
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const email = searchParams.get("email") || "";
+  const email = useSearchParams().get("email") ?? "";
 
   const [otp, setOtp] = useState("");
   const [countdown, setCountdown] = useState(RESEND_SECONDS);
-  const [isResending, setIsResending] = useState(false);
 
   const { mutate: verifyOtp, isPending, error } = useVerifyOtp();
+  const resend = useMutation<unknown, AxiosError<{ message: string }>>({
+    mutationFn: () => forgetPasswordRequest({ email }),
+    onSuccess: () => {
+      setCountdown(RESEND_SECONDS);
+      setOtp("");
+      toast.success(t("codeSent"));
+    },
+  });
 
   useEffect(() => {
     if (countdown === 0) return;
-    const timer = setInterval(() => setCountdown((c) => c - 1), 1000);
-    return () => clearInterval(timer);
+    const timer = setTimeout(() => setCountdown((c) => c - 1), 1000);
+    return () => clearTimeout(timer);
   }, [countdown]);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -42,65 +61,42 @@ function VerifyEmailForm() {
     );
   };
 
-  const handleResend = async () => {
-    try {
-      setIsResending(true);
-      // استدعاء API إعادة إرسال الكود هنا
-      setCountdown(RESEND_SECONDS);
-      setOtp("");
-    } finally {
-      setIsResending(false);
-    }
-  };
-
   return (
-    <div className="w-full flex flex-col items-center gap-6">
-      <div className="w-full flex flex-col items-center gap-2 text-center">
-        <h1 className="text-gray-800 text-[24px] font-bold">
-          Verify your email
-        </h1>
-        <p className="text-gray-500 text-[15px]">
-          We sent a 6-digit code to{" "}
-          <span className="font-semibold text-gray-700">
-            {email || "your email"}
-          </span>
-        </p>
-      </div>
+    <>
+      <AuthHeader
+        title={t("verifyTitle")}
+        subtitle={t("verifySubtitle", { email: email || t("yourEmail") })}
+      />
 
-      <form
-        onSubmit={handleSubmit}
-        className="w-full flex flex-col items-center gap-6"
-      >
-        <OtpInput
-          value={otp}
-          onChange={setOtp}
-          error={error?.response?.data?.message}
-        />
+      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <OtpInput value={otp} onChange={setOtp} />
+
+        <AuthFormError error={error ?? resend.error} />
 
         <Button
           type="submit"
           disabled={isPending || otp.length !== 6}
-          className="w-full bg-amber-500 rounded-lg py-5 cursor-pointer text-[18px] disabled:opacity-60"
+          className="h-12 w-full text-base font-bold"
         >
-          {isPending ? "Verifying..." : "Verify Code"}
+          {isPending ? t("verifying") : t("verifyCta")}
         </Button>
 
-        <div className="text-sm text-gray-500">
+        <div className="text-center text-sm text-muted-foreground">
           {countdown > 0 ? (
-            <span>Resend code in {countdown}s</span>
+            t("resendIn", { time: formatCountdown(countdown) })
           ) : (
             <button
               type="button"
-              onClick={handleResend}
-              disabled={isResending}
-              className="font-medium text-gray-700 border-b-2 border-b-amber-400 cursor-pointer disabled:opacity-60"
+              onClick={() => resend.mutate()}
+              disabled={resend.isPending || !email}
+              className="font-medium text-brand hover:underline disabled:opacity-60"
             >
-              {isResending ? "Sending..." : "Resend code"}
+              {resend.isPending ? t("sending") : t("resend")}
             </button>
           )}
         </div>
       </form>
-    </div>
+    </>
   );
 }
 

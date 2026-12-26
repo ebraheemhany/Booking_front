@@ -1,261 +1,195 @@
 "use client";
 
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
+import { Mail, Phone } from "lucide-react";
+import { FaApplePay, FaCcMastercard, FaCcVisa, FaWhatsapp } from "react-icons/fa6";
 import logo from "@/public/image/logo.png";
-import { useTranslations } from "next-intl";
-import { Link, useRouter, usePathname } from "@/i18n/navigation";
-
-import {
-  FaFacebook,
-  FaInstagram,
-  FaTiktok,
-  FaXTwitter,
-  FaApplePay,
-} from "react-icons/fa6";
-
-import { BiLogoMastercard } from "react-icons/bi";
-import { IoCard } from "react-icons/io5";
-
-import { LocationEditIcon, PhoneIcon, Mail } from "lucide-react";
-
 import ThemeToggle from "@/component_items/ThemeToggle";
-
-const socialLinks = [
-  { label: "Facebook", href: "https://facebook.com", icon: FaFacebook },
-  { label: "Instagram", href: "https://instagram.com", icon: FaInstagram },
-  { label: "TikTok", href: "https://tiktok.com", icon: FaTiktok },
-  { label: "X", href: "https://x.com", icon: FaXTwitter },
-];
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { CARD_PAYMENT_READY, SITE, whatsappUrl } from "@/lib/site";
+import { SocialLinks } from "./SocialLinks";
 
 const languageOptions = [
+  { code: "ar", label: "العربية" },
   { code: "en", label: "English" },
-  { code: "uk", label: "Українська" },
+  { code: "de", label: "Deutsch" },
+  { code: "es", label: "Español" },
   { code: "pl", label: "Polski" },
   { code: "ru", label: "Русский" },
-  { code: "ar", label: "العربية" },
+  { code: "uk", label: "Українська" },
 ];
+
+const linkClass = "text-white/65 transition-colors hover:text-white";
+
+function FooterColumn({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <h2 className="text-sm font-semibold text-white">{title}</h2>
+      <ul className="mt-4 space-y-3 text-sm">{children}</ul>
+    </div>
+  );
+}
 
 export const Footer = () => {
   const t = useTranslations("Footer");
   const tNav = useTranslations("Nav");
+  const tMenu = useTranslations("SideMenu");
+  const tNights = useTranslations("NightsHero");
+  const tWhatsApp = useTranslations("WhatsApp");
+  const tLegal = useTranslations("Legal");
+  const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
 
-  function switchLanguage(code: string) {
-    router.replace(pathname, { locale: code });
-  }
-
   return (
-    <footer className="w-full bg-background text-foreground ">
-      <div className="w-full flex flex-col items-center justify-center">
-        {/* Logo & Description */}
-        <div className="w-full hidden justify-between px-6  md:flex">
-          <div className=" flex-col gap-2 py-6 w-[600px]">
+    <footer className="print:hidden bg-[#0b1e3d] text-white dark:border-t dark:border-border dark:bg-[#080e1a]">
+      <div className="container-page py-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
+          <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
-              <Image src={logo} alt="Masar logo" width={100} height={50} />
-              <h2 className="text-2xl font-extrabold text-foreground">
-                {t("tagline")}
-              </h2>
+              {/* خلفية فاتحة لأن أجزاء اللوجو الكحلي بتختفي على الكحلي */}
+              <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#f8f7f4]">
+                <Image src={logo} alt="" width={48} height={48} />
+              </span>
+              <p className="text-lg font-bold">{t("tagline")}</p>
             </div>
-
-            <p className="text-[16px] text-muted-foreground font-normal ml-4">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/65">
               {t("description")}
             </p>
+            <div className="mt-6">
+              <SocialLinks />
+            </div>
           </div>
 
-          <div className="flex items-center justify-center gap-3 mb-10">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-background text-foreground border border-[#C9A96E]/40 transition-all duration-200 hover:bg-amber-400 hover:text-white hover:scale-110"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="w-[90%] mx-auto h-px bg-[#C9A96E]/40 hidden md:block" />
-
-        {/* Links */}
-        <div className="hidden md:flex w-full  justify-between px-6 py-10">
-          {/* Services */}
-          <div>
-            <h3 className="text-lg font-bold text-foreground">
-              {t("servicesTitle")}
-            </h3>
-            <ul className="text-[16px] text-muted-foreground font-normal py-2 space-y-2">
-              <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
+          <FooterColumn title={t("servicesTitle")}>
+            <li>
+              <Link href="/feature/lemozeen" className={linkClass}>
                 {tNav("limousine")}
-              </li>
-              <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
+              </Link>
+            </li>
+            <li>
+              <Link href="/feature/fast-track" className={linkClass}>
                 {tNav("fastTrack")}
-              </li>
-              <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
+              </Link>
+            </li>
+            <li>
+              <Link href="/feature/stays" className={linkClass}>
                 {tNav("stays")}
-              </li>
-            </ul>
-          </div>
+              </Link>
+            </li>
+          </FooterColumn>
 
-          {/* Company */}
-          <div>
-            <h3 className="text-lg font-bold text-foreground">
-              {t("companyTitle")}
-            </h3>
-            <ul className="text-[16px] text-muted-foreground font-normal py-2 space-y-2">
-              <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
-                {t("home")}
-              </li>
-              <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
-                {t("aboutUs")}
-              </li>
-              <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
-                {t("contact")}
-              </li>
-            </ul>
-          </div>
-
-          {/* Account */}
-          <div>
-            <h3 className="text-lg font-bold text-foreground">
-              {t("accountTitle")}
-            </h3>
-            <ul className="text-[16px] text-muted-foreground font-normal py-2 space-y-2">
-              <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
+          <FooterColumn title={t("accountTitle")}>
+            <li>
+              <Link href="/feature/login" className={linkClass}>
                 {t("signIn")}
-              </li>
-              <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
+              </Link>
+            </li>
+            <li>
+              <Link href="/feature/register" className={linkClass}>
                 {t("createAccount")}
-              </li>
-              <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
+              </Link>
+            </li>
+            <li>
+              <Link href="/feature/profile_page" className={linkClass}>
                 {t("myProfile")}
-              </li>
-            </ul>
-          </div>
+              </Link>
+            </li>
+            <li>
+              <Link href="/feature/BookingPage" className={linkClass}>
+                {tMenu("bookingPage")}
+              </Link>
+            </li>
+          </FooterColumn>
 
-          {/* Contact Us */}
-          <div>
-            <h3 className="text-lg font-bold text-foreground">
-              {t("contactTitle")}
-            </h3>
-            <ul className="text-[16px] text-muted-foreground font-normal py-2">
-              <li className="flex items-center gap-2 hover:text-foreground hover:underline cursor-pointer transition-colors">
-                <PhoneIcon className="h-4 w-4 text-amber-600" />
-                {t("phoneLabel")}: +1 234 567 890
-              </li>
-              <li className="flex items-center gap-2 pt-2 hover:text-foreground hover:underline cursor-pointer transition-colors">
-                <Mail className="h-4 w-4 text-amber-600" />
-                {t("emailLabel")}: info@masar.com
-              </li>
-              <li className="flex items-center gap-2 pt-2 hover:text-foreground hover:underline cursor-pointer transition-colors">
-                <LocationEditIcon className="h-4 w-4 text-amber-600" />
-                {t("addressLabel")}: 123 Main Street, City, Country
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="w-[90%] mx-auto h-px bg-[#C9A96E]/40 hidden md:block" />
-
-        {/* Payment Methods */}
-        <div className="w-full flex flex-col items-center justify-center md:px-6 md:py-10">
-          <h3 className="text-sm font-normal md:text-lg md:font-bold text-foreground">
-            {t("paymentMethodsTitle")}
-          </h3>
-
-          <div className="flex gap-4 items-center mt-3">
-            <div className="h-8 w-12 flex items-center justify-center bg-muted rounded-md cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-amber-500 hover:text-white">
-              <FaApplePay className="h-6 w-6 text-amber-700" />
-            </div>
-            <div className="h-8 w-12 flex items-center justify-center bg-muted rounded-md cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-amber-500 hover:text-white">
-              <BiLogoMastercard className="h-6 w-6 text-amber-700" />
-            </div>
-            <div className="h-8 w-12 flex items-center justify-center bg-muted rounded-md cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-amber-500 hover:text-white">
-              <IoCard className="h-6 w-6 text-amber-700" />
-            </div>
-          </div>
-        </div>
-
-        {/* Links in mobile view */}
-        <ul className="text-[16px] text-muted-foreground font-normal mt-3  gap-3 flex  items-center justify-center md:hidden w-full">
-          <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
-            {tNav("limousine")}
-          </li>
-          <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
-            {tNav("fastTrack")}
-          </li>
-          <li className="hover:text-foreground hover:underline cursor-pointer transition-colors">
-            {tNav("stays")}
-          </li>
-        </ul>
-
-        <div className="w-[90%] mx-auto h-px bg-[#C9A96E]/40 hidden md:block" />
-
-        {/* Languages */}
-        <div className="w-full flex py-4 flex-col items-center md:items-start justify-center md:justify-start md:px-6 md:py-10">
-          <p className="text-sm font-normal md:text-lg md:font-bold text-foreground">
-            {t("languageTitle")}
-          </p>
-
-          <div className="flex gap-4 py-2 flex-wrap">
-            {languageOptions.map((option) => (
-              <button
-                key={option.code}
-                onClick={() => switchLanguage(option.code)}
-                className="text-[16px] text-muted-foreground font-normal hover:text-foreground hover:underline cursor-pointer transition-colors"
+          <FooterColumn title={t("contactTitle")}>
+            <li>
+              <a
+                href={`tel:${SITE.phone.replace(/\s/g, "")}`}
+                className={`flex items-center gap-2.5 ${linkClass}`}
               >
-                {option.label}
+                <Phone className="h-4 w-4 text-primary" />
+                <span dir="ltr">{SITE.phone}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${SITE.email}`}
+                className={`flex items-center gap-2.5 ${linkClass}`}
+              >
+                <Mail className="h-4 w-4 text-primary" />
+                {SITE.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={whatsappUrl(tWhatsApp("general"))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center gap-2.5 ${linkClass}`}
+              >
+                <FaWhatsapp className="h-4 w-4 text-primary" />
+                {tNights("chatWithUs")}
+              </a>
+            </li>
+          </FooterColumn>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-6 border-t border-white/10 pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <nav
+            aria-label={t("languageTitle")}
+            className="flex flex-wrap gap-x-5 gap-y-2 text-sm"
+          >
+            {languageOptions.map(({ code, label }) => (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                onClick={() => router.replace(pathname, { locale: code })}
+                aria-current={code === locale ? "true" : undefined}
+                className={
+                  code === locale ? "font-semibold text-primary" : linkClass
+                }
+              >
+                {label}
               </button>
             ))}
+          </nav>
+
+          <div className="flex items-center justify-between gap-6">
+            {CARD_PAYMENT_READY && (
+              <div
+                role="img"
+                aria-label={t("paymentMethodsTitle")}
+                className="flex items-center gap-3 text-3xl text-white/65"
+              >
+                <FaCcVisa />
+                <FaCcMastercard />
+                <FaApplePay className="text-4xl" />
+              </div>
+            )}
+            <ThemeToggle />
           </div>
         </div>
 
-        <div className="w-full flex flex-col items-center justify-center gap-3 md:hidden">
-          <div>
-            <ThemeToggle />
-          </div>
-          <div className="flex items-center justify-center gap-3 mb-10 ">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-background text-foreground border border-[#C9A96E]/40 transition-all duration-200 hover:bg-amber-400 hover:text-white hover:scale-110"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="w-[90%] mx-auto h-px bg-[#C9A96E]/40" />
-
-        {/* Copyright & Theme */}
-        <div className="w-full flex items-center justify-between py-3 md:px-6 md:py-10">
-          <div className="text-sm text-muted-foreground w-full mx-auto text-center md:text-left md:mx-0 md:w-[50%]">
-            <p>{t("copyright")}</p>
-            <p>
-              {t("developedBy")}{" "}
-              <span className="text-foreground font-semibold hover:text-amber-500 underline cursor-pointer transition-colors">
-                Ibrahim Hany
-              </span>
-            </p>
-          </div>
-
-          <div className="hidden md:block">
-            <ThemeToggle />
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm text-white/65">
+          <p>
+            {t("copyright")} {t("developedBy")} Ibrahim Hany
+          </p>
+          <div className="flex gap-5">
+            <Link href="/terms" className={linkClass}>
+              {tLegal("termsTitle")}
+            </Link>
+            <Link href="/privacy" className={linkClass}>
+              {tLegal("privacyTitle")}
+            </Link>
           </div>
         </div>
       </div>

@@ -1,91 +1,50 @@
-"use client";
-
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Users } from "lucide-react";
-import {
-  FaInstagram,
-  FaSnapchat,
-  FaTiktok,
-  FaFacebookF,
-  FaWhatsapp,
-} from "react-icons/fa6";
-
-const socialLinks = [
-  { label: "Instagram", href: "https://instagram.com", icon: FaInstagram },
-  { label: "Snapchat", href: "https://snapchat.com", icon: FaSnapchat },
-  { label: "TikTok", href: "https://tiktok.com", icon: FaTiktok },
-  { label: "Facebook", href: "https://facebook.com", icon: FaFacebookF },
-];
+import { FaWhatsapp } from "react-icons/fa6";
+import { whatsappUrl } from "@/lib/site";
 
 export function NightsHero() {
   const t = useTranslations("NightsHero");
+  const tWhatsApp = useTranslations("WhatsApp");
 
   return (
-    <section className="relative h-[420px] w-full overflow-hidden border-y border-amber-500/30 md:h-[460px]">
-      <Image
-        src="/image/hero_2.jpg"
-        alt={t("title")}
-        fill
-        className="object-cover"
-        priority
-      />
-
-      {/* تظليل غامق فوق الصورة لتحسين وضوح النص */}
-      <div className="absolute inset-0 bg-black/55" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
-
-      <div className="absolute inset-0 flex flex-col justify-center gap-4 px-6 md:px-10">
-        <div>
-          <h1 className="text-2xl font-extrabold uppercase leading-tight text-white md:text-3xl">
-            {t("title")}
-          </h1>
-          <div className="mt-3 h-1 w-16 bg-amber-500" />
-        </div>
-
-        <p className="max-w-lg text-sm leading-relaxed text-white/80 md:text-base">
-          {t("description")}
-        </p>
-
-        <div className="flex flex-wrap items-center gap-4">
-          <a
-            href="https://wa.me/201234567890"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-emerald-400"
-          >
-            <FaWhatsapp className="h-4 w-4" />
-            {t("chatWithUs")}
-          </a>
-
-          <div className="flex items-center gap-2 text-sm font-semibold text-white/80">
-            <Users className="h-4 w-4 text-amber-400" />
-            {t("trustedBy")}
+    <section className="bg-[#0b1e3d] text-white dark:bg-[#101b2d]">
+      <div className="grid lg:grid-cols-2">
+        <div className="flex items-center px-4 py-14 sm:px-6 md:py-20 lg:ps-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pe-16">
+          <div>
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl">
+              {t("title")}
+            </h2>
+            <p className="mt-4 max-w-lg leading-relaxed text-white/75 md:text-lg">
+              {t("description")}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a
+                href={whatsappUrl(tWhatsApp("general"))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-12 items-center gap-2.5 rounded-lg bg-primary px-6 font-bold text-primary-foreground transition-colors hover:bg-[#d8bc86]"
+              >
+                <FaWhatsapp className="h-5 w-5" />
+                {t("chatWithUs")}
+              </a>
+              <p className="flex items-center gap-2 text-sm text-white/75">
+                <Users className="h-4 w-4 text-primary" />
+                {t("trustedBy")}
+              </p>
+            </div>
           </div>
         </div>
 
-        <div>
-          <p className="mb-2 text-sm font-bold tracking-wide text-amber-400">
-            {t("followUs")}
-          </p>
-
-          <div className="flex items-center gap-2">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              );
-            })}
-          </div>
+        <div className="relative min-h-72 lg:min-h-[28rem]">
+          <Image
+            src="/image/car_2.webp"
+            alt=""
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
         </div>
       </div>
     </section>

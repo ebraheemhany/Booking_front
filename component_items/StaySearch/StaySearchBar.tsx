@@ -36,22 +36,19 @@ export function StaySearchBar({ onSearch }: StaySearchBarProps) {
   };
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d1728] shadow-xl">
-      <div className="flex w-full flex-col divide-y divide-white/10 md:flex-row md:divide-x md:divide-y-0 md:divide-x-reverse">
+    <div className="w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/5">
+      <div className="flex w-full flex-col divide-y divide-border md:flex-row md:divide-x md:divide-y-0">
         <DestinationPicker value={destination} onChange={setDestination} />
         <DateRangePicker value={dates} onChange={setDates} />
         <GuestsPicker value={guests} onChange={setGuests} />
 
-        <div className="flex shrink-0 items-center bg-amber-500 px-6 py-4 transition-colors hover:bg-amber-400 md:w-35">
-          <Button
-            variant="ghost"
-            onClick={handleSearchClick}
-            className="h-auto w-full gap-2 p-0 text-sm font-bold text-black hover:bg-transparent"
-          >
-            <Search className="h-4 w-4" />
-            {t("search")}
-          </Button>
-        </div>
+        <Button
+          onClick={handleSearchClick}
+          className="h-14 shrink-0 gap-2 rounded-none px-8 text-sm font-bold md:h-auto"
+        >
+          <Search className="h-4 w-4" />
+          {t("search")}
+        </Button>
       </div>
     </div>
   );

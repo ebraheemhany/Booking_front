@@ -3,7 +3,13 @@
 @import "shadcn/tailwind.css";
 @import "leaflet/dist/leaflet.css";
 
+/* dark: تمشي مع زرار الموقع مش مع إعداد الجهاز */
+@custom-variant dark (&:is(.dark *));
+
 @theme inline {
+  /* Inter للاتيني والسيريلي والأرقام، و IBM Plex Sans Arabic للعربي */
+  --font-sans: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-display: var(--font-playfair), serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
@@ -21,22 +27,27 @@
   --color-card-foreground: var(--card-foreground);
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-brand: var(--brand);
+  --color-success: var(--success);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 }
 
 :root {
-  --background: #f7f6f3;
+  --background: #f8f7f4;
   --foreground: #0b1e3d;
   --border: #e2e0da;
   --muted: #eeece6;
-  --muted-foreground: #6b6f76;
+  --muted-foreground: #5c6370;
   --accent: #fdf3e4;
   --accent-foreground: #0b1e3d;
   --popover: #ffffff;
   --popover-foreground: #0b1e3d;
   --primary: #c9a96e;
   --primary-foreground: #0b1e3d;
+  /* الدهبي الفاتح تباينه ضعيف كنص على الأبيض، فالنصوص والأيقونات بتستخدم brand */
+  --brand: #8a6426;
+  --success: #15803d;
   --secondary: #f0efe9;
   --secondary-foreground: #0b1e3d;
   --card: #ffffff;
@@ -60,6 +71,8 @@
   --popover-foreground: #f5f5f5;
   --primary: #c9a96e;
   --primary-foreground: #112033;
+  --brand: #dcbf87;
+  --success: #4ade80;
   --secondary: #111827;
   --secondary-foreground: #f5f5f5;
   --card: #101b2d;
@@ -83,9 +96,22 @@
 
   body {
     min-height: 100vh;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
     background: var(--background);
     color: var(--foreground);
     transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
   }
 
   button,
@@ -108,77 +134,28 @@
   }
 }
 
+/* عرض موحد لكل أقسام الموقع */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
 @layer components {
   .theme-surface {
     background-color: var(--card);
     color: var(--card-foreground);
     border: 1px solid var(--border);
   }
-}
-
-  /* Keep legacy utility classes aligned with the active color scheme. */
-  [class*="bg-[#0a1120]"],
-  [class*="bg-[#0d1728]"],
-  [class*="bg-[#101d33]"],
-  [class*="bg-[#111827]"],
-  [class*="bg-[#152441]"],
-  [class*="bg-[#0b1220]"],
-  [class*="bg-[#0B1E3D]"],
-  [class*="bg-[#0e1421]"] {
-  background-color: var(--card) !important;
-}
-
-  [class*="border-white/10"],
-  [class*="border-white/15"],
-  [class*="border-white/5"],
-  [class*="divide-white/"] {
-  border-color: var(--border) !important;
-}
-
-  [class*="text-white"] {
-  color: var(--foreground) !important;
-}
-
-  [class*="text-gray-800"],
-  [class*="text-gray-700"] {
-    color: var(--foreground) !important;
-  }
-
-  [class*="text-gray-500"],
-  [class*="text-gray-400"] {
-    color: var(--muted-foreground) !important;
-  }
-
-  [class~="bg-white"],
-  [class~="bg-gray-50"] {
-    background-color: var(--card) !important;
-  }
-
-  [class~="border-gray-300"],
-  [class~="border-gray-100"] {
-    border-color: var(--border) !important;
-  }
-
-  [class*="bg-white/5"],
-  [class*="bg-white/10"],
-  [class*="bg-white/15"],
-  [class*="bg-white/20"] {
-  background-color: var(--muted) !important;
-}
-
-  [class*="hover:bg-white/5"]:hover,
-  [class*="hover:bg-white/10"]:hover,
-  [class*="hover:bg-white/15"]:hover,
-  [class*="hover:bg-white/20"]:hover {
-  background-color: var(--muted) !important;
-}
-
-  [class*="text-white/40"],
-  [class*="text-white/50"],
-  [class*="text-white/60"],
-  [class*="text-white/70"],
-  [class*="text-white/80"] {
-  color: var(--muted-foreground) !important;
 }
 
 /* zoom bottun in map */
@@ -197,4 +174,30 @@
 .leaflet-control-attribution {
   background-color: color-mix(in srgb, var(--card) 88%, transparent) !important;
   color: var(--muted-foreground) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* الفاتورة بتتطبع بخلفية بيضا حتى لو الموقع على الوضع الداكن */
+@media print {
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #0b1e3d;
+    --card: #ffffff;
+    --card-foreground: #0b1e3d;
+    --muted: #f5f4f0;
+    --muted-foreground: #4b5563;
+    --border: #d6d3cb;
+    --brand: #8a6426;
+    --success: #15803d;
+    color-scheme: light;
+  }
 }

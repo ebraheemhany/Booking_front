@@ -28,24 +28,24 @@ export function BookingStepper({ currentStep }: BookingStepperProps) {
             <div
               className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm ${
                 isActive
-                  ? "bg-amber-500/10 font-bold text-amber-400"
+                  ? "bg-primary/15 font-bold text-brand"
                   : isDone
-                    ? "text-white/50"
-                    : "text-white/30"
+                    ? "text-muted-foreground"
+                    : "text-muted-foreground/70"
               }`}
             >
               <span
                 className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ${
                   isActive
-                    ? "bg-amber-500 text-black"
-                    : "border border-white/20 text-white/40"
+                    ? "bg-primary text-primary-foreground"
+                    : "border border-border text-muted-foreground"
                 }`}
               >
                 {step}
               </span>
               {t(labelKey)}
             </div>
-            {i < steps.length - 1 && <span className="h-px w-6 bg-white/10" />}
+            {i < steps.length - 1 && <span className="h-px w-6 bg-muted" />}
           </div>
         );
       })}

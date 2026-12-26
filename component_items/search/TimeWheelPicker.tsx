@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import {
@@ -41,8 +41,8 @@ function WheelColumn<T extends string>({
             onClick={() => onChange(item)}
             className={`flex h-9 w-14 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors ${
               isSelected
-                ? "border border-amber-500 bg-amber-500/10 text-amber-400"
-                : "text-white/30 hover:text-white/60"
+                ? "border border-primary bg-primary/15 text-brand"
+                : "text-muted-foreground/70 hover:text-muted-foreground"
             }`}
           >
             {renderLabel ? renderLabel(item) : item}
@@ -56,15 +56,18 @@ function WheelColumn<T extends string>({
 interface TimeWheelPickerProps {
   value: string; // "HH:mm"
   onChange: (value: string) => void;
-  label: string;
   placeholder: string;
+  icon?: React.ReactNode;
+  /** شكل الزرار اللي بيفتح الاختيار */
+  className?: string;
 }
 
 export function TimeWheelPicker({
   value,
   onChange,
-  label,
   placeholder,
+  icon,
+  className = "flex w-full items-center gap-1 text-sm font-bold text-foreground",
 }: TimeWheelPickerProps) {
   const t = useTranslations("SearchBar");
   const [open, setOpen] = useState(false);
@@ -82,40 +85,40 @@ export function TimeWheelPicker({
     setOpen(false);
   }
 
+  const [savedHour, savedMinute] = value.split(":");
   const displayValue = value
-    ? `${value.split(":")[1]}:${
-        parseInt(value.split(":")[0], 10) % 12 === 0
-          ? 12
-          : parseInt(value.split(":")[0], 10) % 12
-      } ${parseInt(value.split(":")[0], 10) >= 12 ? t("pm") : t("am")}`
+    ? `${Number(savedHour) % 12 || 12}:${savedMinute} ${
+        Number(savedHour) >= 12 ? t("pm") : t("am")
+      }`
     : placeholder;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className="flex w-full items-center gap-1 text-sm font-bold text-white">
+      <PopoverTrigger className={className}>
+        {icon}
         <span className="truncate">{displayValue}</span>
       </PopoverTrigger>
 
       <PopoverContent
         align="start"
-        className="w-80 border-white/10 bg-[#0d1728] p-0 text-white"
+        className="w-80 border-border bg-card p-0 text-foreground"
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <button onClick={() => setOpen(false)}>
-            <X className="h-4 w-4 text-white/50" />
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
+          <button aria-label={t("cancel")} onClick={() => setOpen(false)}>
+            <X className="h-4 w-4 text-muted-foreground" />
           </button>
           <p className="text-sm font-bold">{t("chooseTime")}</p>
         </div>
 
         <div className="py-3 text-center">
-          <p className="text-2xl font-extrabold text-white">
+          <p className="text-2xl font-extrabold text-foreground">
             {hour}:{minute} {t(period)}
           </p>
         </div>
 
         <div className="grid grid-cols-3 gap-2 px-4">
           <div>
-            <p className="mb-1 text-center text-xs text-white/40">
+            <p className="mb-1 text-center text-xs text-muted-foreground">
               {t("time")}
             </p>
             <WheelColumn
@@ -126,26 +129,30 @@ export function TimeWheelPicker({
             />
           </div>
           <div>
-            <p className="mb-1 text-center text-xs text-white/40">الساعة</p>
+            <p className="mb-1 text-center text-xs text-muted-foreground">
+              {t("hour")}
+            </p>
             <WheelColumn items={hours} value={hour} onChange={setHour} />
           </div>
           <div>
-            <p className="mb-1 text-center text-xs text-white/40">الدقائق</p>
+            <p className="mb-1 text-center text-xs text-muted-foreground">
+              {t("minute")}
+            </p>
             <WheelColumn items={minutes} value={minute} onChange={setMinute} />
           </div>
         </div>
 
-        <div className="flex items-center gap-2 border-t border-white/10 p-4">
+        <div className="flex items-center gap-2 border-t border-border p-4">
           <Button
             onClick={handleConfirm}
-            className="flex-1 bg-amber-500 font-bold text-black hover:bg-amber-600"
+            className="flex-1 bg-primary font-bold text-primary-foreground hover:bg-primary/90"
           >
             {t("confirm")}
           </Button>
           <Button
             variant="ghost"
             onClick={() => setOpen(false)}
-            className="flex-1 text-white/70 hover:bg-white/5 hover:text-white"
+            className="flex-1 text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             {t("cancel")}
           </Button>

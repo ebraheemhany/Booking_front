@@ -1,17 +1,18 @@
 // lib/validations/reset_password_validation.ts
+// الرسائل هنا مفاتيح ترجمة من Auth.errors
 import { z } from "zod";
 
 export const resetPasswordSchema = z
   .object({
     password: z
       .string()
-      .min(8, "Password must be at least 8 characters")
-      .regex(/[A-Z]/, "Must contain at least one uppercase letter")
-      .regex(/[0-9]/, "Must contain at least one number"),
-    confirmPassword: z.string().min(1, "Please confirm your password"),
+      .min(8, "passwordLength")
+      .regex(/[A-Z]/, "passwordUpper")
+      .regex(/[0-9]/, "passwordNumber"),
+    confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match",
+    message: "passwordMismatch",
     path: ["confirmPassword"],
   });
 

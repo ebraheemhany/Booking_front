@@ -13,6 +13,13 @@ interface HotelGalleryProps {
   stars?: number;
 }
 
+// الصور الفرعية بتملى الشبكة 2×2 كلها حتى لو أقل من 4
+function tileSpan(index: number, total: number) {
+  if (total === 1) return "sm:col-span-2 sm:row-span-2";
+  if (total === 2 || (total === 3 && index === 2)) return "sm:col-span-2";
+  return "";
+}
+
 export function HotelGallery({
   images,
   hotelName,
@@ -20,6 +27,7 @@ export function HotelGallery({
   stars,
 }: HotelGalleryProps) {
   const t = useTranslations("Hotels");
+  const tCommon = useTranslations("Common");
   const [allPhotosOpen, setAllPhotosOpen] = useState(false);
 
   // أول صورة كبيرة + 4 صور صغيرة بجانبها (شبكة 2×2)
@@ -37,6 +45,8 @@ export function HotelGallery({
               src={mainImage}
               alt={hotelName}
               fill
+              preload
+              fetchPriority="high"
               sizes="(max-width: 640px) 100vw, 50vw"
               className="object-cover transition-transform duration-300 hover:scale-105"
             />
@@ -46,7 +56,7 @@ export function HotelGallery({
           {gridImages.map((img, i) => (
             <div
               key={i}
-              className="relative hidden h-full overflow-hidden sm:block"
+              className={`relative hidden h-full overflow-hidden sm:block ${tileSpan(i, gridImages.length)}`}
             >
               <Image
                 src={img}
@@ -72,7 +82,7 @@ export function HotelGallery({
         <div className="pointer-events-none absolute inset-y-0 start-0 flex w-full items-end bg-gradient-to-t from-black/70 via-black/10 to-transparent p-5 sm:w-1/2">
           <div>
             {location && (
-              <p className="mb-1 flex items-center gap-1 text-xs text-white/80">
+              <p className="mb-1 flex items-center gap-1 text-sm text-white/85">
                 <MapPin className="h-3 w-3" />
                 {location}
               </p>
@@ -89,7 +99,7 @@ export function HotelGallery({
                   {Array.from({ length: stars }).map((_, i) => (
                     <Star
                       key={i}
-                      className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+                      className="h-3.5 w-3.5 fill-primary text-primary"
                     />
                   ))}
                 </div>
@@ -101,7 +111,7 @@ export function HotelGallery({
         {/* زرار عرض كل الصور — عائم في الزاوية زي المواقع العالمية */}
         <button
           onClick={() => setAllPhotosOpen(true)}
-          className="absolute bottom-4 end-4 z-10 flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-foreground shadow-md transition-colors hover:bg-white/90"
+          className="absolute bottom-4 end-4 z-10 flex items-center gap-2 rounded-lg bg-card px-4 py-2 text-sm font-bold text-foreground shadow-md transition-colors hover:bg-muted"
         >
           <LayoutGrid className="h-4 w-4" />
           {t("viewAllPhotos", { count: images.length })}
@@ -110,14 +120,15 @@ export function HotelGallery({
 
       {/* مودال كل الصور */}
       <Dialog open={allPhotosOpen} onOpenChange={setAllPhotosOpen}>
-        <DialogContent className="max-h-[85vh] max-w-4xl overflow-y-auto border-white/10 bg-[#0d1728] p-0">
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0d1728] px-5 py-4">
-            <h2 className="text-base font-bold text-white">{hotelName}</h2>
+        <DialogContent className="max-h-[85vh] max-w-4xl overflow-y-auto border-border bg-card p-0">
+          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-card px-5 py-4">
+            <h2 className="text-base font-bold text-foreground">{hotelName}</h2>
             <button
+              aria-label={tCommon("close")}
               onClick={() => setAllPhotosOpen(false)}
-              className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10"
+              className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-muted"
             >
-              <X className="h-4 w-4 text-white/70" />
+              <X className="h-4 w-4 text-muted-foreground" />
             </button>
           </div>
 

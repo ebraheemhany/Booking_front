@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -74,15 +73,15 @@ export function HotelFiltersSheet({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85vh] max-w-lg overflow-y-auto border-white/10 bg-[#0d1728] text-white">
-        <DialogHeader className="flex flex-row items-center justify-between border-b border-white/10 pb-3">
-          <DialogTitle className="text-white">{t("refineResults")}</DialogTitle>
+      <DialogContent className="max-h-[85vh] max-w-lg overflow-y-auto border-border bg-card text-foreground">
+        <DialogHeader className="flex flex-row items-center justify-between border-b border-border pb-3">
+          <DialogTitle className="text-foreground">{t("refineResults")}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6 py-4">
           {/* تصنيف النجوم */}
           <div>
-            <p className="mb-2 text-sm font-bold text-white/80">
+            <p className="mb-2 text-sm font-bold text-foreground/85">
               {t("starRating")}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -96,8 +95,8 @@ export function HotelFiltersSheet({
                     }
                     className={`rounded-lg border px-3 py-2 text-sm transition-colors ${
                       isSelected
-                        ? "border-amber-500 bg-amber-500/10 font-bold text-amber-400"
-                        : "border-white/10 text-white/70 hover:bg-white/5"
+                        ? "border-primary bg-primary/15 font-bold text-brand"
+                        : "border-border text-muted-foreground hover:bg-muted"
                     }`}
                   >
                     + {stars} ★
@@ -108,8 +107,8 @@ export function HotelFiltersSheet({
           </div>
 
           {/* نوع الإقامة */}
-          <div className="border-t border-white/5 pt-4">
-            <p className="mb-2 text-sm font-bold text-white/80">
+          <div className="border-t border-border pt-4">
+            <p className="mb-2 text-sm font-bold text-foreground/85">
               {t("roomType")}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -125,8 +124,8 @@ export function HotelFiltersSheet({
                     }
                     className={`rounded-lg border px-3 py-2 text-sm transition-colors ${
                       isSelected
-                        ? "border-amber-500 bg-amber-500/10 font-bold text-amber-400"
-                        : "border-white/10 text-white/70 hover:bg-white/5"
+                        ? "border-primary bg-primary/15 font-bold text-brand"
+                        : "border-border text-muted-foreground hover:bg-muted"
                     }`}
                   >
                     {t(option.labelKey)}
@@ -138,8 +137,8 @@ export function HotelFiltersSheet({
 
           {/* المرافق — مستخرجة ديناميكيًا من بيانات الفنادق */}
           {availableAmenities.length > 0 && (
-            <div className="border-t border-white/5 pt-4">
-              <p className="mb-2 text-sm font-bold text-white/80">
+            <div className="border-t border-border pt-4">
+              <p className="mb-2 text-sm font-bold text-foreground/85">
                 {t("amenities")}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -151,8 +150,8 @@ export function HotelFiltersSheet({
                       onClick={() => toggleAmenity(amenity)}
                       className={`rounded-lg border px-3 py-2 text-sm transition-colors ${
                         isSelected
-                          ? "border-amber-500 bg-amber-500/10 font-bold text-amber-400"
-                          : "border-white/10 text-white/70 hover:bg-white/5"
+                          ? "border-primary bg-primary/15 font-bold text-brand"
+                          : "border-border text-muted-foreground hover:bg-muted"
                       }`}
                     >
                       {t(`amenity_${amenity}`)}
@@ -164,17 +163,17 @@ export function HotelFiltersSheet({
           )}
         </div>
 
-        <div className="flex gap-2 border-t border-white/10 pt-4">
+        <div className="flex gap-2 border-t border-border pt-4">
           <Button
             variant="outline"
             onClick={clearAll}
-            className="flex-1 border-white/10 bg-transparent text-white hover:bg-white/5"
+            className="flex-1 border-border bg-transparent text-foreground hover:bg-muted"
           >
             {t("clearAll")}
           </Button>
           <Button
             onClick={() => onOpenChange(false)}
-            className="flex-1 bg-amber-500 font-bold text-black hover:bg-amber-400"
+            className="flex-1 bg-primary font-bold text-primary-foreground hover:bg-primary/90"
           >
             {t("showResults", { count: matchingCount })}
           </Button>

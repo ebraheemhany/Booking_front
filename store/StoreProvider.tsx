@@ -1,7 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
 import { Provider } from "react-redux";
-import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor } from "./store";
 
 export default function StoreProvider({
@@ -9,11 +9,11 @@ export default function StoreProvider({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        {children}
-      </PersistGate>
-    </Provider>
-  );
+  // بنقرا localStorage بعد الـ hydration، فالسيرفر يقدر يرندر الصفحة كاملة (SEO)
+  // من غير اختلاف بين نسخة السيرفر ونسخة المتصفح.
+  useEffect(() => {
+    persistor.persist();
+  }, []);
+
+  return <Provider store={store}>{children}</Provider>;
 }

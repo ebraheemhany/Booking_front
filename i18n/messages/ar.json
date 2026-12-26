@@ -13,22 +13,6 @@
     "languageLabel": "اللغة",
     "currencyLabel": "العملة",
     "save": "حفظ",
-    "cancel": "إلغاء"
-  },
-  "SideMenu": {
-    "createAccount": "إنشاء حساب",
-    "login": "تسجيل الدخول",
-    "limousine": "ليموزين",
-    "fastTrack": "فاست تراك",
-    "stays": "إقامات",
-    "bookingPage": "حجوزاتي",
-    "profilePage": "الملف الشخصي"
-  },
-  "LanguageModal": {
-    "title": "اللغة والعملة",
-    "languageLabel": "اللغة",
-    "currencyLabel": "العملة",
-    "save": "حفظ",
     "cancel": "إلغاء",
     "languages": {
       "ar": "العربية",
@@ -55,12 +39,6 @@
     "bookingPage": "حجوزاتي",
     "profilePage": "الملف الشخصي"
   },
-  "Nav": {
-    "limousine": "ليموزين",
-    "fastTrack": "فاست تراك",
-    "stays": "إقامات"
-  },
-
   "Footer": {
     "tagline": "مسار... كل رحلة لها حكاية",
     "description": "مسار منصة ذكية لتأجير السيارات والرحلات السياحية، بتستخدم الذكاء الاصطناعي عشان تقترحلك أفضل رحلة تناسبك، وتوفرلك سيارتك المثالية بضغطة واحدة.",
@@ -82,7 +60,6 @@
     "copyright": "© 2026 مسار مصر. جميع الحقوق محفوظة.",
     "developedBy": "تم التطوير بواسطة"
   },
-
   "HeroSections": {
     "stays": {
       "badge": "Masar — شريك الإقامات",
@@ -95,7 +72,10 @@
       "featuredDescriptionPrefix": "إقامات مختارة بإدارة Masar ابتداءً من",
       "featuredPriceUnit": "الليلة",
       "categories": {
-        "cairo": { "title": "القاهرة", "description": "فنادق وشقق فندقية" },
+        "cairo": {
+          "title": "القاهرة",
+          "description": "فنادق وشقق فندقية"
+        },
         "alexandria": {
           "title": "الإسكندرية",
           "description": "فنادق وشقق داخل المدينة"
@@ -126,7 +106,10 @@
           "title": "اقتصادية",
           "description": "مناسبة للتنقل داخل المدينة"
         },
-        "family": { "title": "عائلية", "description": "7 ركاب فأكثر" },
+        "family": {
+          "title": "عائلية",
+          "description": "7 ركاب فأكثر"
+        },
         "luxury": {
           "title": "فاخرة",
           "description": "سيارات مرسيدس وبي إم دبليو"
@@ -141,8 +124,14 @@
           "badgeLabel": "الأكثر طلبًا",
           "subtitle": "أوتوماتيك · 7 ركاب"
         },
-        "mercedes": { "badgeLabel": "فاخرة", "subtitle": "أوتوماتيك · 5 ركاب" },
-        "optra": { "badgeLabel": "اقتصادية", "subtitle": "مانيوال · 5 ركاب" }
+        "mercedes": {
+          "badgeLabel": "فاخرة",
+          "subtitle": "أوتوماتيك · 5 ركاب"
+        },
+        "optra": {
+          "badgeLabel": "اقتصادية",
+          "subtitle": "مانيوال · 5 ركاب"
+        }
       },
       "offerCommon": {
         "ctaLabel": "احجز السيارة",
@@ -219,7 +208,6 @@
       "singlePayment": "تأكيد واحد ومبلغ واحد"
     }
   },
-
   "BlogSection": {
     "eyebrow": "دليلك ومقالاتنا",
     "title": "من مدونة مسار",
@@ -243,9 +231,9 @@
       }
     },
     "dates": {
-      "roadTrip": "١٢ يوليو ٢٠٢٦",
-      "carGuide": "٢٠ يوليو ٢٠٢٦",
-      "airportGuide": "٤ أغسطس ٢٠٢٦"
+      "roadTrip": "12 يوليو 2026",
+      "carGuide": "20 يوليو 2026",
+      "airportGuide": "4 أغسطس 2026"
     }
   },
   "SignInBanner": {
@@ -310,7 +298,6 @@
       }
     }
   },
-
   "TestimonialsSection": {
     "eyebrow": "آراء عملائنا",
     "title": "رحلة يثق بها عملاؤنا",
@@ -318,27 +305,27 @@
     "reviews": {
       "sara": {
         "name": "سارة محمود",
-        "date": "يناير ٢٠٢٦",
+        "date": "يناير 2026",
         "text": "حجزت سيارة مع سائق لمدة أسبوع كامل، والتنظيم كان ممتاز من أول لحظة. السائق محترف وبيتكلم إنجليزي كويس، ونصحنا بأماكن رهيبة مكناش نعرفها."
       },
       "ahmed": {
         "name": "أحمد رضا",
-        "date": "ديسمبر ٢٠٢٥",
+        "date": "ديسمبر 2025",
         "text": "استخدمت خدمة الاستقبال من مطار القاهرة، والسائق كان في انتظاري بالظبط في الوقت. الحجز والدفع كله كان سهل جدًا من الموقع."
       },
       "layla": {
         "name": "ليلى حسن",
-        "date": "ديسمبر ٢٠٢٥",
+        "date": "ديسمبر 2025",
         "text": "خدمة رائعة. استخدمت ميزة التخطيط الذكي فاقترحلي رحلة كاملة (فندق وسيارة) في دقائق. وفرت عليّا وقت كبير في المقارنة بنفسي."
       },
       "khalid": {
         "name": "خالد العتيبي",
-        "date": "أكتوبر ٢٠٢٥",
+        "date": "أكتوبر 2025",
         "text": "من أفضل الشركات اللي تعاملت معاها في مصر. الفندق اللي حجزته كان مطابق تمامًا للوصف، والدعم بالعربي سهّل كل حاجة."
       },
       "andrew": {
         "name": "أندرو أليكسان",
-        "date": "يونيو ٢٠٢٥",
+        "date": "يونيو 2025",
         "text": "خدمة ممتازة، السيارات وصلت في الميعاد وفيه تشكيلة كويسة بأسعار مناسبة. بأنصح بيهم لأي حد عايز رحلة منظمة في مصر."
       }
     }
@@ -384,9 +371,14 @@
       "aac": "العلمين",
       "mum": "مرسى مطروح",
       "ssh": "شرم الشيخ"
-    }
+    },
+    "searchPlace": "بحث",
+    "noPlaces": "مفيش مكان بالاسم ده",
+    "searchFailed": "البحث عن الأماكن مش شغال دلوقتي. اختار المكان من الخريطة.",
+    "hour": "الساعة",
+    "minute": "الدقائق",
+    "airportName": "مطار {city}"
   },
-
   "HeroLimousine": {
     "tagline": "ايجار ليموزين بسائق خاص · ليلاً ونهاراً",
     "title": "ايجار ليموزين مع سائق في مصر",
@@ -399,8 +391,8 @@
   },
   "HeroStays": {
     "tagline": "إقامات من مسار",
-    "title": "خطوات واثقة.. لإقامة لا تُنسى",
-    "description": "حدات سكنية تُدار بعناية مسار الخاصة، ومساحات استجمام وملاذات مفضلة ننتقيها بعين الخبير — نرتب كافة أدق التفاصيل لتبدأ رحلتك بلا مجهود.\nبعض الإقامات تحت إشرافنا المباشر، والبعض الآخر نختاره بذات الشغف والحرص. تخطيطك، وتأكيدك، ورعايتك... كل خطوة مؤمنة وميسرة عبر مسار."
+    "title": "خطوات واثقة لإقامة لا تُنسى",
+    "description": "وحدات سكنية تُدار بعناية مسار الخاصة، ومساحات استجمام وملاذات مفضلة ننتقيها بعين الخبير — نرتب كافة أدق التفاصيل لتبدأ رحلتك بلا مجهود.\nبعض الإقامات تحت إشرافنا المباشر، والبعض الآخر نختاره بذات الشغف والحرص. تخطيطك، وتأكيدك، ورعايتك... كل خطوة مؤمنة وميسرة عبر مسار."
   },
   "Filters": {
     "filters": "الفلاتر",
@@ -409,7 +401,6 @@
     "sortPriceHigh": "السعر: من الأعلى",
     "sortRating": "الأعلى تقييمًا",
     "priceByTrip": "التسعير حسب المشوار",
-    "allPrices": "كل الأسعار",
     "arrivalTrip": "مشوار الوصول",
     "departureTrip": "مشوار المغادرة",
     "privateTrip": "مشوار خاص",
@@ -426,20 +417,22 @@
     "resetBudget": "إعادة الضبط",
     "clearAllFilters": "مسح كل الفلاتر",
     "showCars": "عرض {count} سيارة",
-    "noResults": "مفيش سيارات متاحة بالمواصفات دي، جرّب تغيّر الفلاتر"
+    "noResults": "مفيش سيارات متاحة بالمواصفات دي، جرّب تغيّر الفلاتر",
+    "hiddenByCapacity": "{count, plural, one {أخفينا سيارة واحدة لا تكفي} two {أخفينا سيارتين لا تكفيان} few {أخفينا # سيارات لا تكفي} many {أخفينا # سيارة لا تكفي} other {أخفينا # سيارة لا تكفي}} عدد الركاب والحقائب الذي اخترته",
+    "noCarFits": "مفيش سيارة واحدة تكفي هذا العدد. كلّمنا ونرتب لك أكثر من سيارة.",
+    "askForGroup": "كلّمنا على واتساب"
   },
   "CarCard": {
     "viewSpecs": "عرض المواصفات",
-    "seatsCount": "{count} مقاعد",
-    "luggageCount": "{count} حقائب",
+    "seatsCount": "{count, plural, one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}",
+    "luggageCount": "{count, plural, =0 {بدون أمتعة} one {حقيبة واحدة} two {حقيبتان} few {# حقائب} many {# حقيبة} other {# حقيبة}}",
     "privateDriver": "سائق خاص",
-    "priceUnitHourly": "EGP {hours} ساعة / {km} كم",
     "priceUnit_arrival": "لمشوار الوصول",
     "priceUnit_departure": "لمشوار المغادرة",
-    "priceUnit_private": "للمشوار الخاص",
     "priceUnit_dailyRental": "للإيجار اليومي",
     "priceUnavailable": "السعر غير متاح حاليًا",
-    "bookNow": "احجز الآن"
+    "bookNow": "احجز الآن",
+    "priceUnitHours": "لمدة {hours, plural, one {ساعة واحدة} two {ساعتان} few {# ساعات} many {# ساعة} other {# ساعة}}"
   },
   "CarDetails": {
     "perDay": "لليوم",
@@ -454,7 +447,8 @@
     "category": "الفئة",
     "bookThisCar": "احجز هذه السيارة",
     "mostRequested": "الأكثر طلبًا",
-    "note": "نبذة"
+    "note": "نبذة",
+    "notFound": "السيارة غير موجودة"
   },
   "Booking": {
     "stepTrip": "رحلتك",
@@ -463,7 +457,7 @@
     "stepReview": "راجع وأكّد",
     "selectedCar": "سيارتك المختارة",
     "tripArrival": "مشوار الوصول",
-    "tripArrivalDesc": "في استقبالك عند الوصول، لحد إلى باب عنوانك",
+    "tripArrivalDesc": "في استقبالك عند الوصول، ولحد باب عنوانك",
     "tripDeparture": "مشوار المغادرة",
     "tripDepartureDesc": "نوصلك في موعدك إلى صالة السفر",
     "tripPrivate": "مشوار خاص",
@@ -480,7 +474,7 @@
     "routePlaceholder": "مسارك",
     "distanceKm": "{km} كم",
     "completeTripToSeeRoute": "أكمل رحلتك لعرض المسار",
-    "passengersCount": "{count} الركاب",
+    "passengersCount": "{count, plural, one {راكب واحد} two {راكبان} few {# ركاب} many {# راكبًا} other {# راكب}}",
     "pointAirport": "المطار",
     "pointDestination": "وجهتك",
     "pointPickup": "موقع الانطلاق",
@@ -493,12 +487,25 @@
     "confirmBooking": "تأكيد الحجز",
     "confirming": "جاري التأكيد...",
     "totalPrice": "السعر الإجمالي",
-    "luggageCount": "{count} حقائب",
-    "selectSuitableCar": "من فضلك اختر العربية المناسبة"
+    "luggageCount": "{count, plural, =0 {بدون أمتعة} one {حقيبة واحدة} two {حقيبتان} few {# حقائب} many {# حقيبة} other {# حقيبة}}",
+    "selectSuitableCar": "اختر السيارة المناسبة لك",
+    "noBookingData": "لا توجد بيانات حجز. ارجع واختر سيارة أولًا.",
+    "swapPoints": "تبديل نقطة البداية والنهاية",
+    "carCapacity": "السيارة تتسع لـ {seats, plural, one {راكب واحد} two {راكبين} few {# ركاب} many {# راكبًا} other {# راكب}} و{luggage, plural, one {حقيبة واحدة} two {حقيبتين} few {# حقائب} many {# حقيبة} other {# حقيبة}}",
+    "tooManyForCar": "العدد أكبر من سعة السيارة (الركاب: {seats}، الحقائب: {luggage}). قلّل العدد أو اختر سيارة أكبر.",
+    "timePassed": "هذا الموعد فات. اختر وقتًا لاحقًا.",
+    "hours": "عدد الساعات",
+    "hoursCount": "{count, plural, one {ساعة واحدة} two {ساعتان} few {# ساعات} many {# ساعة} other {# ساعة}}",
+    "minHours": "بيتحسب بالساعة، والحد الأدنى {min}.",
+    "hourlyRate": "سعر الساعة {price}، شامل حتى {km} كم. الحد الأدنى {min}.",
+    "dailyCap": "وصلت لسعر الإيجار اليومي، ومش هتدفع أكتر منه.",
+    "airportPriceArrival": "نقطة البداية مطار، فالسعر هو سعر مشوار الوصول.",
+    "airportPriceDeparture": "نقطة النهاية مطار، فالسعر هو سعر مشوار المغادرة.",
+    "extraKm": "المسافة {km} كم، والسعر شامل {included} كم بس. فريقنا هيأكد معاك السعر النهائي على واتساب."
   },
   "Payment": {
-    "title": "إتمام الدفع",
-    "subtitle": "أدخل تفاصيل الدفع لتأكيد حجزك",
+    "title": "إتمام الحجز",
+    "subtitle": "اكتب بياناتك واختر طريقة الدفع",
     "amountDue": "المبلغ المستحق",
     "choosePaymentMethod": "اختر طريقة الدفع",
     "payByCard": "بطاقة ائتمان",
@@ -511,11 +518,23 @@
     "cardholderName": "اسم حامل البطاقة",
     "cardholderNamePlaceholder": "الاسم كما هو على البطاقة",
     "expiry": "تاريخ الانتهاء",
-    "walletInstructions": "بعد تأكيد الدفع، هتوصلك رسالة على رقمك لإتمام الدفع عن طريق المحفظة",
+    "walletInstructions": "بعد تأكيد الحجز هنبعت لك تفاصيل التحويل بالمحفظة",
     "cashInstructions": "هتدفع المبلغ نقدًا للسائق عند بداية الرحلة",
     "securePaymentNote": "بياناتك محمية بالكامل — لا نقوم بتخزين تفاصيل بطاقتك",
     "payNow": "ادفع الآن",
-    "processing": "جاري المعالجة..."
+    "processing": "جاري المعالجة...",
+    "comingSoon": "قريبًا",
+    "promoLabel": "كود الخصم",
+    "promoApply": "تطبيق",
+    "promoApplied": "تم تطبيق كود {code}",
+    "promoRemove": "إزالة كود الخصم",
+    "promoInvalid": "الكود غير صحيح",
+    "promoLimousineOnly": "الكود متاح لحجز الليموزين فقط",
+    "promoUsed": "الكود لأول حجز ليموزين فقط",
+    "priceBeforeDiscount": "السعر قبل الخصم",
+    "discount": "الخصم",
+    "completeDetails": "أكمل الاسم والبريد ورقم الهاتف لتأكيد الحجز",
+    "noChargeNow": "لن يتم خصم أي مبلغ الآن"
   },
   "StaySearch": {
     "whereTo": "أين توّد الإقامة؟ ",
@@ -523,23 +542,44 @@
     "searchPlaceholder": "ابحث بالمكان أو اسم الفندق أو الإقامة",
     "popularDestinations": "وجهات رائجة",
     "destinations": {
-      "giza": { "name": "الجيزة", "subtitle": "الأهرامات وأبو الهول" },
-      "cairo": { "name": "القاهرة", "subtitle": "10 إقامات" },
-      "northCoast": { "name": "الساحل الشمالي", "subtitle": "شواطئ ومصايف" },
-      "alexandria": { "name": "الإسكندرية", "subtitle": "عروس البحر المتوسط" },
-      "marsaMatrouh": { "name": "مرسى مطروح", "subtitle": "شواطئ رملية" },
-      "elGouna": { "name": "الجونة", "subtitle": "منتجعات البحر الأحمر" },
-      "elDabaa": { "name": "الضبعة", "subtitle": "الساحل الشمالي الغربي" }
+      "giza": {
+        "name": "الجيزة",
+        "subtitle": "الأهرامات وأبو الهول"
+      },
+      "cairo": {
+        "name": "القاهرة",
+        "subtitle": "النيل والمتاحف"
+      },
+      "northCoast": {
+        "name": "الساحل الشمالي",
+        "subtitle": "شواطئ ومصايف"
+      },
+      "alexandria": {
+        "name": "الإسكندرية",
+        "subtitle": "عروس البحر المتوسط"
+      },
+      "marsaMatrouh": {
+        "name": "مرسى مطروح",
+        "subtitle": "شواطئ رملية"
+      },
+      "elGouna": {
+        "name": "الجونة",
+        "subtitle": "منتجعات البحر الأحمر"
+      },
+      "elDabaa": {
+        "name": "الضبعة",
+        "subtitle": "الساحل الشمالي الغربي"
+      }
     },
     "when": "متى ستسافر؟",
     "selectDates": "اختر تواريخك",
     "today": "اليوم",
     "tomorrow": "غدًا",
     "weekend": "نهاية الأسبوع",
-    "nightsCount": "{count, plural, one {ليلة واحدة} other {# ليالٍ}}",
-    "confirmNights": "تأكيد – {count, plural, one {ليلة واحدة} other {# ليالٍ}}",
+    "nightsCount": "{count, plural, one {ليلة واحدة} two {ليلتان} few {# ليالٍ} many {# ليلة} other {# ليلة}}",
+    "confirmNights": "تأكيد – {count, plural, one {ليلة واحدة} two {ليلتان} few {# ليالٍ} many {# ليلة} other {# ليلة}}",
     "guests": "عدد الضيوف",
-    "guestsCount": "{count} ضيوف",
+    "guestsCount": "{count, plural, one {ضيف واحد} two {ضيفان} few {# ضيوف} many {# ضيفًا} other {# ضيف}}",
     "adults": "بالغون",
     "adultsHint": "18 عامًا وأكثر",
     "children": "أطفال",
@@ -565,9 +605,7 @@
     "amenity_checkoutHour": "ميعاد المغادرة",
     "amenity_checkinHour": "ميعاد الوصول",
     "amenity_hotelSafe": "خزنة",
-   
     "amenity_reception24": "استقبال 24 ساعة",
-   
     "clearAll": "مسح الكل",
     "showResults": "عرض النتائج ({count})",
     "filter": "تصفية",
@@ -593,73 +631,70 @@
     "selectRoomFirst": "اختر غرفة أولاً",
     "noChargeYet": "لن يتم خصم أي مبلغ الآن",
     "contactConcierge": "تحدث إلى الكونسيرج عبر واتساب",
-    "guestsSummary": "{adults} بالغين، {children} أطفال",
-    "nightsCount": "{count, plural, =1 {ليلة واحدة} =2 {ليلتان} few {# ليالٍ} many {# ليلة} other {# ليلة}}",
+    "guestsSummary": "{adults, plural, one {بالغ واحد} two {بالغان} few {# بالغين} many {# بالغًا} other {# بالغ}}{children, plural, =0 {} one {، طفل واحد} two {، طفلان} few {، # أطفال} many {، # طفلًا} other {، # طفل}}",
+    "nightsCount": "{count, plural, one {ليلة واحدة} two {ليلتان} few {# ليالٍ} many {# ليلة} other {# ليلة}}",
     "amenity_wifi": "واي فاي مجاني",
-"amenity_pool": "حمام سباحة",
-"amenity_parking": "موقف سيارات",
-"amenity_petFriendly": "يسمح بالحيوانات الأليفة",
-"amenity_gym": "صالة رياضية",
-"amenity_spa": "سبا",
-"amenity_breakfast": "إفطار متاح",
-"amenity_airConditioning": "تكييف",
-"amenity_seaView": "إطلالة على البحر",
-"amenity_kitchen": "مطبخ",
-"amenity_tv": "تلفزيون",
-"amenity_workspace": "مساحة عمل",
-"amenity_elevator": "أسانسير",
-"amenity_laundry": "خدمة غسيل",
-"amenity_restaurant": "مطعم",
-"amenity_bar": "بار",
-"amenity_kidsClub": "نادي أطفال",
-"amenity_beachAccess": "وصول مباشر للشاطئ",
-"amenity_roomService": "خدمة الغرف",
-"searchRequired": "من فضلك دخّل الوجهة وتواريخ الإقامة الأول قبل ما تفتح تفاصيل الفندق"
-
+    "amenity_pool": "حمام سباحة",
+    "amenity_parking": "موقف سيارات",
+    "amenity_petFriendly": "يسمح بالحيوانات الأليفة",
+    "amenity_gym": "صالة رياضية",
+    "amenity_spa": "سبا",
+    "amenity_breakfast": "إفطار متاح",
+    "amenity_airConditioning": "تكييف",
+    "amenity_seaView": "إطلالة على البحر",
+    "amenity_kitchen": "مطبخ",
+    "amenity_tv": "تلفزيون",
+    "amenity_workspace": "مساحة عمل",
+    "amenity_elevator": "أسانسير",
+    "amenity_laundry": "خدمة غسيل",
+    "amenity_restaurant": "مطعم",
+    "amenity_bar": "بار",
+    "amenity_kidsClub": "نادي أطفال",
+    "amenity_beachAccess": "وصول مباشر للشاطئ",
+    "amenity_roomService": "خدمة الغرف",
+    "searchRequired": "من فضلك دخّل الوجهة وتواريخ الإقامة الأول قبل ما تفتح تفاصيل الفندق",
+    "amenity_swimmingPool": "حمام سباحة",
+    "amenity_beachfront": "على الشاطئ مباشرة",
+    "amenity_freeParking": "موقف سيارات مجاني",
+    "amenity_airportShuttle": "توصيل للمطار",
+    "amenity_riverView": "إطلالة على النيل",
+    "proceed": "متابعة الحجز",
+    "roomTooSmall": "{max, plural, one {الغرفة تتسع لضيف واحد فقط} two {الغرفة تتسع لضيفين فقط} few {الغرفة تتسع لـ # ضيوف فقط} many {الغرفة تتسع لـ # ضيفًا فقط} other {الغرفة تتسع لـ # ضيف فقط}}",
+    "noRoomFits": "{count, plural, one {مفيش غرفة واحدة تكفي ضيفًا واحدًا} two {مفيش غرفة واحدة تكفي ضيفين} few {مفيش غرفة واحدة تكفي # ضيوف} many {مفيش غرفة واحدة تكفي # ضيفًا} other {مفيش غرفة واحدة تكفي # ضيف}}. كلّمنا على واتساب ونرتب لك أكثر من غرفة."
   },
   "Checkout": {
     "pageTitle": "خطوة وحدة تفصلك عن رحلتك",
-
     "guestDetailsTitle": "بيانات صاحب الحجز",
-    "guestDetailsSubtitle": "بيانات صاحب الحجز الرئيسي — هنرسل تفاصيل الحجز عليها",
-
+    "guestDetailsSubtitle": "بيانات الشخص اللي هنتواصل معاه بخصوص الحجز",
     "firstName": "الاسم الأول",
     "firstNamePlaceholder": "مثال: أحمد",
     "lastName": "اسم العائلة",
     "lastNamePlaceholder": "مثال: محمد",
-
     "email": "البريد الإلكتروني",
     "emailPlaceholder": "example@email.com",
-    "emailHint": "هنرسل تأكيد الحجز على هذا البريد",
-
+    "emailHint": "هنستخدمه للتواصل معك بخصوص الحجز",
     "phone": "رقم الهاتف",
     "phonePlaceholder": "1xx xxx xxxx",
     "countryEgypt": "مصر",
     "countrySaudi": "السعودية",
     "countryUAE": "الإمارات",
-
     "country": "الدولة",
     "selectCountry": "اختر دولتك",
     "searchCountry": "ابحث عن دولة...",
     "mostSelected": "الأكثر اختيارًا",
     "loadingCountries": "جارٍ تحميل الدول...",
-
     "masarGuarantee": "محجوز ومؤمّن عبر مسار",
     "checkIn": "الوصول",
     "checkOut": "المغادرة",
-    "nightsAndRoom": "{nights} ليالٍ · {room}",
+    "nightsAndRoom": "{nights, plural, one {ليلة واحدة} two {ليلتان} few {# ليالٍ} many {# ليلة} other {# ليلة}} · {room}",
     "total": "الإجمالي",
     "confirmBooking": "تأكيد الحجز",
     "confirming": "جارٍ التأكيد...",
     "noChargeYet": "لن يتم خصم أي مبلغ الآن",
     "contactConcierge": "تحدث إلى الكونسيرج عبر واتساب",
-    "bookingConfirmedTitle": "تم تأكيد حجزك بنجاح",
-    "bookingRef": "رقم الحجز: {ref}",
-    "noConfirmedBooking": "لا يوجد حجز مؤكد لعرضه",
-    "backToSearch": "الرجوع للبحث",
     "guests": "الضيوف",
-    "downloadReceipt": "تحميل الإيصال",
-    "backToHome": "العودة للرئيسية"
+    "completeDetails": "اختر تواريخ الإقامة وأكمل بياناتك لتأكيد الحجز",
+    "phoneCode": "كود الدولة"
   },
   "Bookings": {
     "title": "حجوزاتك",
@@ -677,45 +712,58 @@
     "actionDetails": "تفاصيل",
     "actionCancel": "إلغاء الحجز",
     "actionInvoice": "الفاتورة",
-    "actionBookAgain": "احجز تاني"
+    "actionBookAgain": "احجز تاني",
+    "from": "من",
+    "to": "إلى",
+    "date": "التاريخ",
+    "time": "الوقت",
+    "payment": "طريقة الدفع",
+    "room": "الغرفة",
+    "duration": "المدة",
+    "meals": "الوجبات",
+    "name": "الاسم",
+    "savedTitle": "حجزك اتسجّل",
+    "savedDescription": "فاضل خطوة واحدة: ابعته لنا على واتساب عشان فريقنا يأكد الموعد. الرسالة جاهزة بكل التفاصيل.",
+    "sendWhatsApp": "ابعت الحجز على واتساب",
+    "print": "طباعة أو حفظ PDF",
+    "notPaidYet": "لم يتم دفع أي مبلغ على الموقع",
+    "tellCancel": "بلّغنا بالإلغاء على واتساب",
+    "cancelTitle": "تلغي الحجز؟",
+    "cancelDescription": "الحجز {ref} هيتلغي عندك هنا. لو كنت بعته لنا على واتساب، بلّغنا بالإلغاء هناك كمان.",
+    "cancelDone": "تم إلغاء الحجز {ref}",
+    "notFoundTitle": "الحجز مش موجود على الجهاز ده",
+    "notFoundDescription": "الحجوزات محفوظة على الجهاز اللي اتعملت منه. افتح الرابط من نفس الجهاز والمتصفح."
   },
   "Profile": {
-    "memberSince": "عضو منذ مارس 2025",
-    "tier": "عضوية فضية",
     "editPhoto": "تعديل الصورة",
-    "verified": "موثّق",
-    "contactTitle": "بيانات التواصل",
     "personalTitle": "البيانات الشخصية",
     "addressesTitle": "العناوين المحفوظة",
-    "paymentsTitle": "وسائل الدفع",
     "securityTitle": "تسجيل الدخول والأمان",
     "edit": "تعديل",
     "save": "حفظ",
     "addAddress": "إضافة عنوان",
-    "addPayment": "إضافة بطاقة",
-    "default": "افتراضي",
-    "connected": "متصل",
-    "connect": "ربط",
-    "deleteTitle": "حذف الحساب",
-    "deleteDescription": "هيتم حذف بياناتك وحجوزاتك نهائيًا ومفيش استرجاع بعد كده.",
+    "deleteTitle": "مسح بياناتي",
+    "deleteDescription": "بيمسح ملفك وعناوينك وحجوزاتك المحفوظة على هذا الجهاز، ومفيش استرجاع بعدها.",
     "totalBookings": "إجمالي الحجوزات",
     "completedTrips": "الرحلات المكتملة",
-    "loyaltyPoints": "نقاط الولاء",
     "fullName": "الاسم بالكامل",
     "birthDate": "تاريخ الميلاد",
-    "gender": "الجنس",
-    "nationalId": "الرقم القومي",
-    "preferredLanguage": "اللغة المفضلة",
-    "currency": "العملة",
     "home": "المنزل",
     "work": "الشغل",
-    "visa": "فيزا",
-    "mastercard": "ماستركارد",
     "password": "كلمة المرور",
-    "passwordChanged": "آخر تغيير من 4 شهور",
-    "phone": "رقم الموبايل",
-    "otpVerification": "للتحقق عبر OTP",
-    "expiresOn": "تنتهي في"
+    "saved": "تم حفظ بياناتك",
+    "notAdded": "لم يُضف بعد",
+    "addressName": "اسم العنوان",
+    "addressPlace": "المكان",
+    "noAddresses": "أضف المنزل أو العمل، وهتلاقيهم جاهزين وأنت بتحجز سيارة.",
+    "deleteAddress": "حذف عنوان {name}",
+    "upcomingTrips": "حجوزات قادمة",
+    "photoError": "تعذّر فتح الصورة. جرّب صورة JPG أو PNG.",
+    "cleared": "تم مسح بياناتك من الجهاز",
+    "guestName": "ضيف مسار",
+    "deviceNote": "بياناتك محفوظة على هذا الجهاز فقط",
+    "removePhoto": "إزالة الصورة",
+    "changePassword": "تغيير كلمة المرور"
   },
   "countries": {
     "EG": "مصر",
@@ -736,7 +784,6 @@
     "US": "الولايات المتحدة",
     "GB": "المملكة المتحدة"
   },
-  
   "aiAssistant": {
     "title": "مساعد مسار",
     "inputPlaceholder": "اكتب طلبك...",
@@ -754,13 +801,125 @@
       "hotelBooking": "حجز الفنادق"
     },
     "suggestions": {
-  "title": "ممكن تسألني حاجة زي:",
-  "diffFastTrackLemozeen": "إيه الفرق بين الفاست تراك والليموزين؟",
-  "whatIsLemozeen": "إيه هي خدمة الليموزين؟",
-  "whatIsFastTrack": "إيه هي خدمة الفاست تراك؟",
-  "bestHotels": "إيه أفضل الفنادق الموجودة عندكم؟"
-}
-  
-}
-
+      "title": "ممكن تسألني حاجة زي:",
+      "diffFastTrackLemozeen": "إيه الفرق بين الفاست تراك والليموزين؟",
+      "whatIsLemozeen": "إيه هي خدمة الليموزين؟",
+      "whatIsFastTrack": "إيه هي خدمة الفاست تراك؟",
+      "bestHotels": "إيه أفضل الفنادق الموجودة عندكم؟"
+    }
+  },
+  "Meta": {
+    "title": "مسار | ليموزين وفاست تراك وإقامات في مصر",
+    "description": "احجز سيارة بسائق خاص، واستقبال من المطار، وإقامة في أي مكان في مصر من موقع واحد.",
+    "staysTitle": "فنادق وإقامات في مصر",
+    "staysDescription": "احجز فندقًا أو شاليه أو منتجعًا في القاهرة والجيزة والغردقة والساحل الشمالي وأسوان ودهب، بأسعار واضحة لليلة.",
+    "hotelDescription": "احجز {name} في {city}، تصنيف {stars} نجوم. شاهد الغرف والمرافق والأسعار لليلة."
+  },
+  "Common": {
+    "from": "من",
+    "menu": "القائمة",
+    "close": "إغلاق",
+    "send": "إرسال",
+    "openAssistant": "افتح المساعد الذكي",
+    "goToSlide": "اذهب إلى الشريحة {number}",
+    "gridView": "عرض شبكي",
+    "listView": "عرض قائمة",
+    "increase": "زيادة {label}",
+    "decrease": "تقليل {label}",
+    "keep": "رجوع",
+    "cancel": "إلغاء",
+    "showPhoto": "عرض الصورة {number}"
+  },
+  "Theme": {
+    "label": "المظهر",
+    "system": "تلقائي",
+    "light": "فاتح",
+    "dark": "داكن"
+  },
+  "HomeOffers": {
+    "eyebrow": "عروض مختارة",
+    "title": "ابدأ رحلتك من هنا"
+  },
+  "Auth": {
+    "loginTitle": "أهلًا بعودتك",
+    "loginSubtitle": "سجّل دخولك لمتابعة حجوزاتك",
+    "registerTitle": "أنشئ حسابك",
+    "registerSubtitle": "دقيقة واحدة وتبدأ أول حجز",
+    "loginTab": "تسجيل الدخول",
+    "registerTab": "حساب جديد",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "accountType": "نوع الحساب",
+    "selectRole": "اختر نوع الحساب",
+    "customer": "عميل",
+    "owner": "مالك منشأة",
+    "forgot": "نسيت كلمة المرور؟",
+    "loggingIn": "جارٍ الدخول...",
+    "registerCta": "إنشاء الحساب",
+    "registering": "جارٍ إنشاء الحساب...",
+    "terms": "بالمتابعة أنت توافق على <terms>الشروط والأحكام</terms> و<privacy>سياسة الخصوصية</privacy>.",
+    "forgotTitle": "نسيت كلمة المرور؟",
+    "forgotSubtitle": "اكتب بريدك الإلكتروني وسنرسل لك كودًا من 6 أرقام.",
+    "sendCode": "إرسال الكود",
+    "sending": "جارٍ الإرسال...",
+    "backToLogin": "الرجوع لتسجيل الدخول",
+    "resetTitle": "كلمة مرور جديدة",
+    "resetSubtitle": "اختر كلمة مرور مختلفة عن السابقة.",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "resetCta": "حفظ كلمة المرور",
+    "resetting": "جارٍ الحفظ...",
+    "resetDone": "تم تغيير كلمة المرور. سجّل دخولك الآن.",
+    "ruleLength": "8 أحرف على الأقل",
+    "ruleUpper": "حرف إنجليزي كبير",
+    "ruleNumber": "رقم واحد",
+    "verifyTitle": "أدخل كود التحقق",
+    "verifySubtitle": "أرسلنا كودًا من 6 أرقام إلى {email}",
+    "yourEmail": "بريدك الإلكتروني",
+    "verifyCta": "تأكيد الكود",
+    "verifying": "جارٍ التحقق...",
+    "resendIn": "إعادة الإرسال بعد {time}",
+    "resend": "إعادة إرسال الكود",
+    "codeSent": "تم إرسال كود جديد",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "missingToken": "الرابط غير صالح أو انتهت صلاحيته. اطلب كودًا جديدًا.",
+    "errors": {
+      "generic": "تعذّر الاتصال بالخادم. حاول مرة أخرى بعد قليل.",
+      "emailRequired": "اكتب بريدك الإلكتروني",
+      "emailInvalid": "صيغة البريد غير صحيحة",
+      "nameShort": "3 أحرف على الأقل",
+      "passwordLength": "كلمة المرور 8 أحرف على الأقل",
+      "passwordUpper": "أضف حرفًا إنجليزيًا كبيرًا",
+      "passwordNumber": "أضف رقمًا",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين",
+      "roleRequired": "اختر نوع الحساب"
+    }
+  },
+  "WhatsApp": {
+    "general": "أهلًا مسار، عندي استفسار",
+    "car": "أهلًا مسار، عاوز أستفسر عن {car} ({trip})",
+    "hotel": "أهلًا مسار، عاوز أستفسر عن {hotel}",
+    "trip": "أهلًا مسار، عاوز أحجز {trip}\nمن: {from}\nإلى: {to}\nعدد الركاب: {passengers}",
+    "group": "أهلًا مسار، محتاج سيارات لمجموعة. عدد الركاب: {passengers}، عدد الحقائب: {luggage}",
+    "groupStay": "أهلًا مسار، محتاج إقامة لمجموعة. عدد الضيوف: {count}",
+    "offer": "أهلًا مسار، مهتم بعرض: {offer}",
+    "booking": "أهلًا مسار، عاوز أأكد الحجز {ref}",
+    "cancel": "أهلًا مسار، عاوز ألغي الحجز {ref}"
+  },
+  "Legal": {
+    "termsTitle": "الشروط والأحكام",
+    "privacyTitle": "سياسة الخصوصية",
+    "updated": "آخر تحديث:"
+  },
+  "ErrorPages": {
+    "notFoundTitle": "الصفحة غير موجودة",
+    "notFoundDescription": "الرابط غلط أو الصفحة اتنقلت. ارجع للرئيسية أو اختر خدمة من هنا.",
+    "backHome": "الصفحة الرئيسية",
+    "errorTitle": "حصلت مشكلة عندنا",
+    "errorDescription": "جرّب تاني. لو المشكلة استمرت كلّمنا على واتساب وهنكمل معاك الحجز.",
+    "retry": "حاول مرة أخرى"
+  }
 }

@@ -13,16 +13,25 @@ const airportNameKeywords: Record<string, keyof typeof airportCoordinates> = {
   sharm: "ssh",
 };
 
+const AIRPORT_WORD =
+  /مطار|airport|flughafen|аэропорт|аеропорт|aeropuerto|lotnisk/i;
+
+/**
+ * بيحوّل كلام العميل لمكان على الخريطة. اسم المدينة لوحده معناه المدينة نفسها،
+ * إلا لو الخانة دي بتاعة مطار (isAirport).
+ */
 export async function resolveLocation(
   text?: string,
+  isAirport = false,
 ): Promise<LocationValue | null> {
   if (!text) return null;
 
-  const lower = text.toLowerCase();
-  for (const [keyword, code] of Object.entries(airportNameKeywords)) {
-    if (lower.includes(keyword.toLowerCase())) {
-      const coords = airportCoordinates[code];
-      return { address: text, lat: coords.lat, lng: coords.lng };
+  if (isAirport || AIRPORT_WORD.test(text)) {
+    const lower = text.toLowerCase();
+    for (const [keyword, code] of Object.entries(airportNameKeywords)) {
+      if (lower.includes(keyword)) {
+        return { address: text, ...airportCoordinates[code] };
+      }
     }
   }
 

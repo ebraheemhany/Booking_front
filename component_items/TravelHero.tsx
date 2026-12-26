@@ -1,158 +1,79 @@
-"use client";
-
-import { useLocale, useTranslations } from "next-intl";
-import {
-  Plane,
-  CarFront,
-  BedDouble,
-  Ticket,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-
-import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { ArrowRight, BedDouble, CarFront, Plane } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+
+const services = [
+  { key: "airportPickup", nav: "fastTrack", icon: Plane, href: "/feature/fast-track" },
+  { key: "privateDriver", nav: "limousine", icon: CarFront, href: "/feature/lemozeen" },
+  { key: "curatedStays", nav: "stays", icon: BedDouble, href: "/feature/stays" },
+] as const;
 
 export default function TravelHero() {
-  const locale = useLocale();
-  const isArabic = locale === "ar";
   const t = useTranslations("TravelHero");
-
-  const CtaChevron = isArabic ? ChevronLeft : ChevronRight;
-
-  const services = [
-    {
-      icon: Plane,
-      title: t("services.airportPickup"),
-      href: "/feature/fast-track",
-    },
-    {
-      icon: CarFront,
-      title: t("services.privateDriver"),
-      href: "/feature/lemozeen",
-    },
-    {
-      icon: BedDouble,
-      title: t("services.curatedStays"),
-      href: "/feature/stays",
-    },
-    {
-      icon: Ticket,
-      title: t("services.singlePayment"),
-      href: "/feature/stays",
-    },
-  ];
+  const tNav = useTranslations("Nav");
 
   return (
-    <section className="w-full py-14 text-foreground">
-      <div className="sm:mx-6 flex flex-col items-center gap-12 px-6 lg:flex-row lg:justify-between lg:gap-16">
-        {/* =========================
-            جانب المحتوى
-        ========================== */}
-        <div className="w-full text-start lg:w-[48%]">
-          {/* عنوان صغير */}
-          <p className="mb-5 text-sm font-bold text-popover-foreground md:text-base">
-            {t("eyebrow")}
-          </p>
+    <section>
+      <div className="relative isolate flex min-h-[34rem] items-center overflow-hidden bg-[#0b1e3d] pb-28 pt-16 text-white md:min-h-[38rem] md:pb-36">
+        <Image
+          src="/image/hero_2.jpg"
+          alt=""
+          fill
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        {/* التظليل من ناحية النص عشان الصورة تفضل واضحة في الناحية التانية */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1e3d]/90 via-[#0b1e3d]/60 to-[#0b1e3d]/10 rtl:bg-gradient-to-l" />
 
-          {/* العنوان الرئيسي */}
-          <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
-            {t("titleLine1")}
-            <br />
-            <span className="text-[#f5a623]">{t("titleHighlight")}</span>
-          </h1>
-
-          {/* الوصف */}
-          <div className="flex justify-start">
-            <p className="mt-6 w-[100%] sm:w-[65%] text-base sm:leading-8 text-gray-400 md:text-lg">
+        <div className="container-page">
+          <div className="max-w-xl">
+            <p className="font-semibold text-[#e6cd9c]">{t("eyebrow")}</p>
+            <h1 className="mt-4 text-4xl font-bold leading-[1.2] md:text-6xl md:leading-[1.2]">
+              {t("titleLine1")}
+              <br />
+              <span className="text-[#e6cd9c]">{t("titleHighlight")}</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-white/85 md:text-lg">
               {t("description")}
             </p>
-          </div>
-
-          {/* الزرار */}
-          <Link
-            href="/feature/stays"
-            className="
-              mt-7
-              h-12
-              min-w-[168px]
-              w-full
-              sm:w-[168px]
-              rounded-md
-              bg-[#f5a623]
-              px-7
-              text-base
-              font-bold
-              text-black
-              transition-all
-              hover:bg-[#ffb52e]
-              hover:scale-[1.02]
-              cursor-pointer
-              flex items-center justify-center gap-2
-            "
-          >
-            {t("cta")}
-            <CtaChevron className="me-2 h-5 w-5" />
-          </Link>
-        </div>
-
-        {/* =========================
-            جانب الكارت
-        ========================== */}
-        <div className="w-full lg:w-[40%] bg-popover-background rounded-2xl shadow-lg border border-border">
-          {/* الخدمات */}
-          <div>
-            {services.map((service, index) => {
-              const Icon = service.icon;
-
-              return (
-                <Link
-                  key={index}
-                  href={service.href}
-                  className="
-                    flex items-center justify-between px-3 border-b border-border text-foreground hover:text-primary
-                    hover:bg-[#2a303c] transition-all py-2
-                    first:rounded-t-2xl cursor-pointer
-                  "
-                >
-                  <div className="flex items-center gap-2 sm:gap-3 my-2">
-                    {/* الأيقونة */}
-                    <div
-                      className="
-                        flex h-6 w-6 sm:h-8 sm:w-8
-                        shrink-0 items-center justify-center
-                        rounded-md border border-[#424953] bg-[#11151b]
-                      "
-                    >
-                      <Icon className="h-3 w-3 sm:h-4 sm:w-4 text-[#f5a623]" />
-                    </div>
-
-                    {/* النص */}
-                    <p className=" flex-1 text-[11px] sm:text-sm font-semibold md:text-md">
-                      {service.title}
-                    </p>
-                  </div>
-                  {isArabic ? (
-                    <ChevronLeft className="h-5 w-5 text-gray-400 transition-transform" />
-                  ) : (
-                    <ChevronRight className="h-5 w-5 text-gray-400 transition-transform" />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* معلومات أسفل الكارت */}
-          <div className="flex items-center gap-1  px-2 py-4">
-            {/* النص */}
-            <div className="relative h-12 w-12">
-              <Image src="/image/logo.png" alt="logo" fill />
-            </div>
-            <p className="text-sm font-semibold text-gray-400">
-              {t("sinceStat")}
-            </p>
+            <Link
+              href="/feature/lemozeen"
+              className="mt-8 inline-flex h-13 items-center gap-2 rounded-lg bg-primary px-7 font-bold text-primary-foreground transition-colors hover:bg-[#d8bc86]"
+            >
+              {t("cta")}
+              <ArrowRight className="h-5 w-5 rtl:rotate-180" />
+            </Link>
           </div>
         </div>
+      </div>
+
+      <div className="container-page relative z-10 -mt-20">
+        <div className="grid divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/5 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {services.map(({ key, nav, icon: Icon, href }) => (
+            <Link
+              key={key}
+              href={href}
+              className="group flex items-start gap-4 p-5 transition-colors hover:bg-muted/60 md:p-7"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-brand">
+                <Icon className="h-6 w-6" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-bold">{tNav(nav)}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  {t(`services.${key}`)}
+                </span>
+              </span>
+              <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+            </Link>
+          ))}
+        </div>
+        <p className="mt-5 text-center text-sm text-muted-foreground">
+          {t("sinceStat")}
+        </p>
       </div>
     </section>
   );

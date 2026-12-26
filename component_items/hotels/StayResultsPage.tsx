@@ -2,9 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useSelector } from "react-redux";
-import { toast } from "sonner";
+import { useRouter } from "@/i18n/navigation";
+import { whatsappUrl } from "@/lib/site";
 import {
   ResultsToolbar,
   type SortOption,
@@ -12,33 +11,30 @@ import {
 } from "../search/ResultsToolbar";
 import { HotelCard, type HotelCardData } from "./HotelCard";
 import { HotelFiltersSheet, type HotelFiltersState } from "./HotelFiltersSheet";
-import type { RootState } from "@/store/store";
 
 interface StayResultsPageProps {
   hotels: HotelCardData[];
+  /** عدد الضيوف بعد البحث، 0 قبله */
+  guests: number;
   filters: HotelFiltersState;
   onFiltersChange: (filters: HotelFiltersState) => void;
+  /** مفتاح الوجهة (مش الاسم المترجم) عشان الفلتر يشتغل في كل اللغات */
   destination?: string;
 }
 
 export function StayResultsPage({
   hotels,
+  guests,
   filters,
   onFiltersChange,
   destination,
 }: StayResultsPageProps) {
   const t = useTranslations("Hotels");
+  const tWhatsApp = useTranslations("WhatsApp");
   const router = useRouter();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sort, setSort] = useState<SortOption>("featured");
   const [view, setView] = useState<ViewMode>("grid");
-
-  // ← بيانات البحث من Redux مباشرة
-  const staySearch = useSelector((state: RootState) => state.staySearch);
-
-  const hasSearched = Boolean(
-    staySearch.destination && staySearch.checkIn && staySearch.checkOut,
-  );
 
   const availableAmenities = useMemo(() => {
     const set = new Set<string>();
@@ -52,9 +48,8 @@ export function StayResultsPage({
 
       if (
         destination &&
-        destination.toLowerCase() !== "anywhere" &&
-        !specs.location.ar.includes(destination) &&
-        !specs.location.en.toLowerCase().includes(destination.toLowerCase())
+        destination !== "anywhere" &&
+        specs.locationKey !== destination
       ) {
         return false;
       }
@@ -78,7 +73,7 @@ export function StayResultsPage({
 
       return true;
     });
-  }, [hotels, filters]);
+  }, [hotels, filters, destination]);
 
   const sortedHotels = useMemo(() => {
     const list = [...filteredHotels];
@@ -98,24 +93,19 @@ export function StayResultsPage({
     }
   }, [filteredHotels, sort]);
 
-  // ← المنع فعليًا هنا
   const handleView = (id: string) => {
-    if (!hasSearched) {
-      toast.error(t("searchRequired"));
-      return;
-    }
     router.push(`/feature/stays/${id}`);
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <ResultsToolbar
         sort={sort}
         onSortChange={setSort}
         view={view}
         onViewChange={setView}
         onOpenFilters={() => setFiltersOpen(true)}
-        whatsappNumber="201234567890"
+        showRatingSort
       />
 
       <HotelFiltersSheet
@@ -128,14 +118,28 @@ export function StayResultsPage({
       />
 
       {sortedHotels.length === 0 ? (
-        <p className="py-16 text-center text-sm text-white/50">
-          {t("noResults")}
-        </p>
+        <div className="py-16 text-center">
+          <p className="text-sm text-muted-foreground">
+            {hotels.length === 0
+              ? t("noRoomFits", { count: guests })
+              : t("noResults")}
+          </p>
+          {hotels.length === 0 && (
+            <a
+              href={whatsappUrl(tWhatsApp("groupStay", { count: guests }))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/85"
+            >
+              {t("contactConcierge")}
+            </a>
+          )}
+        </div>
       ) : (
         <div
           className={
             view === "grid"
-              ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+              ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
               : "flex flex-col gap-4"
           }
         >

@@ -20,7 +20,7 @@ export function HotelDetailsTabs({ active, onChange }: HotelDetailsTabsProps) {
   ];
 
   return (
-    <div className="flex items-center gap-6 border-b border-white/10">
+    <div className="flex items-center gap-6 border-b border-border">
       {tabs.map(({ key, icon: Icon, labelKey }) => {
         const isActive = active === key;
         return (
@@ -29,8 +29,8 @@ export function HotelDetailsTabs({ active, onChange }: HotelDetailsTabsProps) {
             onClick={() => onChange(key)}
             className={`flex items-center gap-2 border-b-2 px-1 pb-3 text-sm transition-colors ${
               isActive
-                ? "border-amber-500 font-bold text-amber-400"
-                : "border-transparent text-white/60 hover:text-white/80"
+                ? "border-primary font-bold text-brand"
+                : "border-transparent text-muted-foreground hover:text-foreground/85"
             }`}
           >
             <Icon className="h-4 w-4" />

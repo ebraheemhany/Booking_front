@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { formatDate } from "@/lib/format";
 import {
-  Plus,
-  Minus,
-  Trash2,
+  Luggage,
   Users,
   CalendarDays,
+  Clock,
   ArrowUpDown,
   ChevronDown,
 } from "lucide-react";
@@ -18,17 +18,24 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
+import type { CarCardData } from "@/component_items/cars/CarCard";
+import { CounterField } from "./CounterField";
+import { PrivateTripHours } from "./PrivateTripHours";
 import { TripTypeSelector } from "./TripTypeSelector";
 import { TimeWheelPicker } from "@/component_items/search/TimeWheelPicker";
 import {
   LocationPicker,
   type LocationValue,
 } from "@/component_items/search/LocationPicker";
+import { airportKeys, type AirportKey } from "../airportData";
+import { useAirportLocation } from "@/hooks/useAirportLocation";
 import {
-  airportKeys,
-  airportCoordinates,
-  type AirportKey,
-} from "../airportData";
+  canContinueTrip,
+  changeTripType,
+  fitsCar,
+  getAirportKey,
+  isTripPast,
+} from "@/lib/trip";
 
 export type TripType = "arrival" | "departure" | "private" | "dailyRental";
 
@@ -40,6 +47,8 @@ export interface TripDetailsData {
   time: string;
   passengers: number;
   luggage: number;
+  /** ساعات المشوار الخاص */
+  hours: number;
 }
 
 interface TripDetailsStepProps {
@@ -47,47 +56,8 @@ interface TripDetailsStepProps {
   onChange: (value: TripDetailsData) => void;
   onNext: () => void;
   allowedTripTypes?: TripType[];
-}
-
-function CounterField({
-  icon: Icon,
-  label,
-  value,
-  min,
-  onChange,
-}: {
-  icon: React.ElementType;
-  label: string;
-  value: number;
-  min: number;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <div className="flex flex-1 items-center justify-between rounded-xl border border-white/10 px-4 py-3">
-      <div className="flex items-center gap-2">
-        <button
-          onClick={() => onChange(value + 1)}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-white/70 hover:bg-white/5"
-        >
-          <Plus className="h-3.5 w-3.5" />
-        </button>
-        <span className="w-5 text-center text-sm font-bold text-white">
-          {value}
-        </span>
-        <button
-          onClick={() => onChange(Math.max(min, value - 1))}
-          disabled={value <= min}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-white/70 hover:bg-white/5 disabled:opacity-30"
-        >
-          <Minus className="h-3.5 w-3.5" />
-        </button>
-      </div>
-      <div className="flex items-center gap-2 text-sm text-white/80">
-        {label}
-        <Icon className="h-4 w-4 text-amber-400" />
-      </div>
-    </div>
-  );
+  /** السيارة المختارة، عشان السعة وسعر الساعة */
+  car?: CarCardData;
 }
 
 const pointLabelsByTripType: Record<TripType, { a: string; b: string }> = {
@@ -97,16 +67,22 @@ const pointLabelsByTripType: Record<TripType, { a: string; b: string }> = {
   dailyRental: { a: "pointStart", b: "pointEnd" },
 };
 
+const dateTimeClass = (filled: boolean) =>
+  `flex flex-1 items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm hover:bg-muted ${
+    filled ? "font-bold text-foreground" : "text-muted-foreground"
+  }`;
+
 export function TripDetailsStep({
   value,
   onChange,
   onNext,
   allowedTripTypes,
+  car,
 }: TripDetailsStepProps) {
+  const capacity = car?.specs;
   const t = useTranslations("Booking");
-  const tSearchBar = useTranslations("SearchBar");
-
-  const [airport, setAirport] = useState<AirportKey>("cai");
+  const locale = useLocale();
+  const airportLocation = useAirportLocation();
 
   const update = (patch: Partial<TripDetailsData>) =>
     onChange({ ...value, ...patch });
@@ -114,30 +90,18 @@ export function TripDetailsStep({
   const isArrival = value.tripType === "arrival";
   const isDeparture = value.tripType === "departure";
 
-  // لما نوع الرحلة يبقى وصول/مغادرة، نظبط النقطة المناسبة تلقائيًا حسب المطار المختار
-  useEffect(() => {
-    if (!isArrival && !isDeparture) return;
-
-    const airportLocation: LocationValue = {
-      address: tSearchBar(`airports.${airport}`),
-      lat: airportCoordinates[airport].lat,
-      lng: airportCoordinates[airport].lng,
-    };
-
-    if (isArrival) {
-      update({ pointA: airportLocation });
-    } else {
-      update({ pointB: airportLocation });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [airport, isArrival, isDeparture]);
-
   const handleSwapPoints = () => {
-    update({ pointA: value.pointB, pointB: value.pointA });
+    const swapped = { pointA: value.pointB, pointB: value.pointA };
+    // عكس مشوار الوصول هو مشوار مغادرة، والعكس
+    if (isArrival) update({ ...swapped, tripType: "departure" });
+    else if (isDeparture) update({ ...swapped, tripType: "arrival" });
+    else update(swapped);
   };
 
-  const canProceed =
-    value.tripType && value.pointA && value.pointB && value.date && value.time;
+  const tooManyForCar =
+    capacity !== undefined &&
+    !fitsCar(capacity, value.passengers, value.luggage);
+  const isPast = isTripPast(value);
 
   const labels = value.tripType
     ? pointLabelsByTripType[value.tripType]
@@ -147,15 +111,19 @@ export function TripDetailsStep({
     <div className="flex h-full flex-col space-y-4">
       <TripTypeSelector
         value={value.tripType}
-        onChange={(tripType) => update({ tripType })}
+        onChange={(tripType) =>
+          onChange(changeTripType(value, tripType, airportLocation("cai")))
+        }
         allowedTripTypes={allowedTripTypes}
       />
 
-      <div className="space-y-4 rounded-xl border border-white/10 p-4">
+      <div className="space-y-4 rounded-xl border border-border bg-card p-4">
         <div className="relative space-y-2">
           <button
+            type="button"
+            aria-label={t("swapPoints")}
             onClick={handleSwapPoints}
-            className=" hidden sm:absolute   sm:start-0 top-1/2 z-10 sm:flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0d1728] text-white/50 hover:bg-white/5"
+            className=" hidden sm:absolute   sm:start-0 top-1/2 z-10 sm:flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:bg-muted"
           >
             <ArrowUpDown className="h-3.5 w-3.5" />
           </button>
@@ -164,13 +132,13 @@ export function TripDetailsStep({
             {isArrival ? (
               <AirportPickerRow
                 label="A"
-                airport={airport}
-                onChange={setAirport}
+                value={value.pointA}
+                onChange={(key) => update({ pointA: airportLocation(key) })}
               />
             ) : (
               <LocationPickerRow
                 label="A"
-                placeholder={t(labels.a)}
+                title={t(labels.a)}
                 value={value.pointA}
                 onChange={(loc) => update({ pointA: loc })}
               />
@@ -180,13 +148,13 @@ export function TripDetailsStep({
             {isDeparture ? (
               <AirportPickerRow
                 label="B"
-                airport={airport}
-                onChange={setAirport}
+                value={value.pointB}
+                onChange={(key) => update({ pointB: airportLocation(key) })}
               />
             ) : (
               <LocationPickerRow
                 label="B"
-                placeholder={t(labels.b)}
+                title={t(labels.b)}
                 value={value.pointB}
                 onChange={(loc) => update({ pointB: loc })}
               />
@@ -195,23 +163,22 @@ export function TripDetailsStep({
         </div>
 
         <div>
-          <p className="mb-2 text-sm font-bold text-white/80">
+          <p className="mb-2 text-sm font-bold text-foreground/85">
             {t("dateAndTime")}
           </p>
           <div className="flex flex-col sm:flex-row gap-2">
-            <div className="rounded-xl border border-white/10 px-4 py-3 flex-1">
-              <TimeWheelPicker
-                value={value.time}
-                onChange={(time) => update({ time })}
-                label={t("dateAndTime")}
-                placeholder={t("addTime")}
-              />
-            </div>
+            <TimeWheelPicker
+              value={value.time}
+              onChange={(time) => update({ time })}
+              placeholder={t("addTime")}
+              icon={<Clock className="h-4 w-4 text-muted-foreground" />}
+              className={dateTimeClass(value.time !== "")}
+            />
 
             <Popover>
-              <PopoverTrigger className="flex-1 flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 hover:bg-white/5">
-                <CalendarDays className="h-4 w-4 text-white/40" />
-                {value.date ? value.date.toLocaleDateString() : t("addDate")}
+              <PopoverTrigger className={dateTimeClass(value.date !== null)}>
+                <CalendarDays className="h-4 w-4 text-muted-foreground" />
+                {value.date ? formatDate(value.date, locale) : t("addDate")}
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="start">
                 <Calendar
@@ -225,12 +192,21 @@ export function TripDetailsStep({
           </div>
         </div>
 
+        {value.tripType === "private" && (
+          <PrivateTripHours
+            trip={value}
+            car={car}
+            onChange={(hours) => update({ hours })}
+          />
+        )}
+
         <div className=" flex flex-col sm:flex-row gap-2">
           <CounterField
-            icon={Trash2}
+            icon={Luggage}
             label={t("luggage")}
             value={value.luggage}
             min={0}
+            max={capacity?.luggage}
             onChange={(v) => update({ luggage: v })}
           />
           <CounterField
@@ -238,17 +214,39 @@ export function TripDetailsStep({
             label={t("passengers")}
             value={value.passengers}
             min={1}
+            max={capacity?.seats}
             onChange={(v) => update({ passengers: v })}
           />
         </div>
+
+        {capacity && (
+          <p
+            role={tooManyForCar ? "alert" : undefined}
+            className={`text-xs ${
+              tooManyForCar
+                ? "font-semibold text-destructive"
+                : "text-muted-foreground"
+            }`}
+          >
+            {t(tooManyForCar ? "tooManyForCar" : "carCapacity", {
+              seats: capacity.seats,
+              luggage: capacity.luggage,
+            })}
+          </p>
+        )}
+        {isPast && (
+          <p role="alert" className="text-xs font-semibold text-destructive">
+            {t("timePassed")}
+          </p>
+        )}
       </div>
 
       <div className="flex-1" />
 
       <Button
         onClick={onNext}
-        disabled={!canProceed}
-        className="h-12 w-full bg-amber-500 font-bold text-black hover:bg-amber-400 disabled:opacity-40"
+        disabled={!canContinueTrip(value, capacity)}
+        className="h-12 w-full bg-primary font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
       >
         {t("next")}
       </Button>
@@ -258,27 +256,21 @@ export function TripDetailsStep({
 
 function LocationPickerRow({
   label,
-  placeholder,
+  title,
   value,
   onChange,
 }: {
   label: "A" | "B";
-  placeholder: string;
+  title: string;
   value: LocationValue | null;
   onChange: (v: LocationValue) => void;
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2.5">
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-black">
+    <div className="flex items-center overflow-hidden rounded-xl border border-border ps-3">
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
         {label}
       </span>
-      <div className="min-w-0 flex-1">
-        <LocationPicker
-          value={value}
-          onChange={onChange}
-          placeholder={placeholder}
-        />
-      </div>
+      <LocationPicker value={value} onChange={onChange} label={title} />
     </div>
   );
 }
@@ -286,34 +278,37 @@ function LocationPickerRow({
 // حقل اختيار مطار من قائمة — بديل LocationPickerRow لما النقطة تمثل مطار
 function AirportPickerRow({
   label,
-  airport,
+  value,
   onChange,
 }: {
   label: "A" | "B";
-  airport: AirportKey;
+  value: LocationValue | null;
   onChange: (key: AirportKey) => void;
 }) {
   const tSearchBar = useTranslations("SearchBar");
   const [open, setOpen] = useState(false);
+  const airport = getAirportKey(value);
 
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2.5">
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-black">
+    <div className="flex items-center gap-2 rounded-xl border border-border px-3 py-2.5">
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
         {label}
       </span>
       <div className="min-w-0 flex-1">
         <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger className="flex w-full items-center justify-between text-sm text-white">
+          <PopoverTrigger className="flex w-full items-center justify-between text-sm text-foreground">
             <span className="truncate">
-              {tSearchBar(`airports.${airport}`)}
+              {airport
+                ? tSearchBar(`airports.${airport}`)
+                : (value?.address ?? tSearchBar("airportPlaceholder"))}
             </span>
-            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-white/40" />
+            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
           </PopoverTrigger>
           <PopoverContent
             align="start"
-            className="w-72 border-white/10 bg-[#0d1728] p-0 text-white"
+            className="w-72 border-border bg-card p-0 text-foreground"
           >
-            <div className="flex flex-col divide-y divide-white/5">
+            <div className="flex flex-col divide-y divide-border">
               {airportKeys.map((key) => {
                 const isSelected = airport === key;
                 return (
@@ -323,8 +318,8 @@ function AirportPickerRow({
                       onChange(key);
                       setOpen(false);
                     }}
-                    className={`px-4 py-3 text-start text-sm transition-colors hover:bg-white/5 ${
-                      isSelected ? "font-bold text-amber-400" : "text-white/80"
+                    className={`px-4 py-3 text-start text-sm transition-colors hover:bg-muted ${
+                      isSelected ? "font-bold text-brand" : "text-foreground/85"
                     }`}
                   >
                     {tSearchBar(`airports.${key}`)}

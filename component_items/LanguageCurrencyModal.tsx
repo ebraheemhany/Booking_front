@@ -77,7 +77,7 @@ export default function LanguageCurrencyModal({
                 onClick={() => setSelectedLang(code)}
                 className={`flex items-center justify-between rounded-xl border px-4 py-3 transition-colors ${
                   selectedLang === code
-                    ? "border-amber-500 bg-amber-500/10"
+                    ? "border-primary bg-primary/15"
                     : "border-border hover:bg-muted/50"
                 }`}
               >
@@ -90,7 +90,7 @@ export default function LanguageCurrencyModal({
                 <div className="flex items-center gap-3">
                   <span className="text-xl">{languageFlags[code]}</span>
                   {selectedLang === code && (
-                    <Check className="h-4 w-4 shrink-0 text-amber-500" />
+                    <Check className="h-4 w-4 shrink-0 text-brand" />
                   )}
                 </div>
               </button>
@@ -108,7 +108,7 @@ export default function LanguageCurrencyModal({
                 onClick={() => setSelectedCurrency(code)}
                 className={`flex items-center justify-between rounded-xl border px-4 py-3 text-right transition-colors ${
                   selectedCurrency === code
-                    ? "border-amber-500 bg-amber-500/10"
+                    ? "border-primary bg-primary/15"
                     : "border-border hover:bg-muted/50"
                 }`}
               >
@@ -125,7 +125,7 @@ export default function LanguageCurrencyModal({
                 </div>
                 <div>
                   {selectedCurrency === code && (
-                    <Check className="h-4 w-4 shrink-0 text-amber-500" />
+                    <Check className="h-4 w-4 shrink-0 text-brand" />
                   )}
                 </div>
               </button>
@@ -137,13 +137,13 @@ export default function LanguageCurrencyModal({
         <div className="flex gap-3 border-t border-border px-6 py-4">
           <Button
             onClick={handleSave}
-            className="flex-1 bg-amber-500 text-white hover:bg-amber-600"
+            className="flex-1 bg-primary text-foreground hover:bg-primary/90"
           >
             {t("save")}
           </Button>
           <Button
             variant="outline"
-            className="flex-1 border-amber-500/40 text-foreground hover:bg-amber-500/10"
+            className="flex-1 border-primary/40 text-foreground hover:bg-primary/15"
             onClick={() => onOpenChange(false)}
           >
             {t("cancel")}

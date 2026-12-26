@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { format } from "date-fns";
 import { ar, enUS } from "date-fns/locale";
@@ -25,9 +25,17 @@ import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { TimeWheelPicker } from "./search/TimeWheelPicker";
 import { PassengersLuggagePicker } from "./search/PassengersLuggagePicker";
-import { LocationPicker, type LocationValue } from "./search/LocationPicker";
-import { airportKeys, airportCoordinates } from "./airportData";
+import { LocationPicker } from "./search/LocationPicker";
+import { airportKeys, type AirportKey } from "./airportData";
+import { PrivateTripHours } from "./booking/PrivateTripHours";
 import type { TripDetailsData, TripType } from "./booking/TripDetailsStep";
+import { useAirportLocation } from "@/hooks/useAirportLocation";
+import {
+  ALL_TRIP_TYPES,
+  changeTripType,
+  getAirportKey,
+  tripTypeLabelKey,
+} from "@/lib/trip";
 
 const tripTypes: { value: TripType; icon: React.ElementType }[] = [
   { value: "arrival", icon: Plane },
@@ -37,7 +45,10 @@ const tripTypes: { value: TripType; icon: React.ElementType }[] = [
 ];
 
 interface AirportSearchBarProps {
-  onSearch: (data: TripDetailsData) => void;
+  value: TripDetailsData;
+  onChange: (data: TripDetailsData) => void;
+  /** الضغط على زرار البحث */
+  onSearch: () => void;
   /** الأنواع المسموح ظهورها في القائمة. لو مش محدد، بتتعرض الأنواع الأربعة كلهم. */
   allowedTripTypes?: TripType[];
   /** لو false، حقل المطار بيتحول لحقل نقطة عادي (LocationPicker) بدل قائمة المطارات. افتراضيًا true. */
@@ -46,55 +57,52 @@ interface AirportSearchBarProps {
 
 // ── حقل المطار كـ component منفصل عشان نستخدمه مرتين من غير تكرار ──
 function AirportField({
-  t,
   airport,
-  setAirport,
-  airportOpen,
-  setAirportOpen,
+  onChange,
 }: {
-  t: ReturnType<typeof useTranslations>;
-  airport: (typeof airportKeys)[number];
-  setAirport: (a: (typeof airportKeys)[number]) => void;
-  airportOpen: boolean;
-  setAirportOpen: (open: boolean) => void;
+  airport: AirportKey;
+  onChange: (airport: AirportKey) => void;
 }) {
+  const t = useTranslations("SearchBar");
+  const [open, setOpen] = useState(false);
+
   return (
-    <Popover open={airportOpen} onOpenChange={setAirportOpen}>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        className={`flex flex-1 items-center gap-3 px-4 py-3 text-start transition-colors ${
-          airportOpen ? "ring-2 ring-inset ring-amber-500" : ""
+        className={`flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-start transition-colors ${
+          open ? "ring-2 ring-inset ring-primary" : ""
         }`}
       >
-        <Plane className="h-4 w-4 shrink-0 text-white/30" />
+        <Plane className="h-4 w-4 shrink-0 text-muted-foreground/70" />
         <div className="min-w-0 flex-1">
-          <p className="mb-0.5 truncate text-[11px] text-white/40">
+          <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
             {t("airport")}
           </p>
-          <p className="truncate text-sm font-bold text-white">
+          <p className="truncate text-sm font-bold text-foreground">
             {t(`airports.${airport}`)}
           </p>
         </div>
       </PopoverTrigger>
       <PopoverContent
         align="start"
-        className="w-72 border-white/10 bg-[#0d1728] p-0 text-white"
+        className="w-72 border-border bg-card p-0 text-foreground"
       >
-        <div className="flex flex-col divide-y divide-white/5">
+        <div className="flex flex-col divide-y divide-border">
           {airportKeys.map((key) => {
             const isSelected = airport === key;
             return (
               <button
                 key={key}
                 onClick={() => {
-                  setAirport(key);
-                  setAirportOpen(false);
+                  onChange(key);
+                  setOpen(false);
                 }}
-                className={`flex items-center justify-between px-4 py-3 text-sm transition-colors hover:bg-white/5 ${
-                  isSelected ? "font-bold text-amber-400" : "text-white/80"
+                className={`flex items-center justify-between px-4 py-3 text-sm transition-colors hover:bg-muted ${
+                  isSelected ? "font-bold text-brand" : "text-foreground/85"
                 }`}
               >
                 <span className="truncate">{t(`airports.${key}`)}</span>
-                <Plane className="h-3.5 w-3.5 shrink-0 text-white/30" />
+                <Plane className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />
               </button>
             );
           })}
@@ -105,155 +113,97 @@ function AirportField({
 }
 
 export function AirportSearchBar({
+  value,
+  onChange,
   onSearch,
-  allowedTripTypes = ["arrival", "departure", "private", "dailyRental"],
+  allowedTripTypes = ALL_TRIP_TYPES,
   showAirportField = true,
 }: AirportSearchBarProps) {
   const locale = useLocale();
-  const isArabic = locale === "ar";
   const t = useTranslations("SearchBar");
   const tBooking = useTranslations("Booking");
+  const tCommon = useTranslations("Common");
+  const airportLocation = useAirportLocation();
 
-  const availableTripTypes = useMemo(
-    () => tripTypes.filter((type) => allowedTripTypes.includes(type.value)),
-    [allowedTripTypes],
-  );
-
-  const [tripType, setTripType] = useState<TripType>(
-    availableTripTypes[0]?.value ?? "arrival",
-  );
   const [tripTypeOpen, setTripTypeOpen] = useState(false);
-
-  const [airport, setAirport] = useState<(typeof airportKeys)[number]>("cai");
-  const [airportOpen, setAirportOpen] = useState(false);
-
-  const [date, setDate] = useState<Date>();
-  const [time, setTime] = useState("");
-  const [passengers, setPassengers] = useState(1);
-  const [luggage, setLuggage] = useState(0);
-  const dateLocale = isArabic ? ar : enUS;
-
-  const [destination, setDestination] = useState<LocationValue | null>(null);
-  const [destinationB, setDestinationB] = useState<LocationValue | null>(null);
-
-  // ← جديد: التحكم في ظهور رسالة "اختار العربية المناسبة"
   const [showSelectCarMessage, setShowSelectCarMessage] = useState(false);
 
-  const tripTypeLabelKey: Record<TripType, string> = {
-    arrival: "tripArrival",
-    departure: "tripDeparture",
-    private: "tripPrivate",
-    dailyRental: "tripDailyRental",
-  };
+  const dateLocale = locale === "ar" ? ar : enUS;
+  const tripType = value.tripType ?? "arrival";
+  const date = value.date ?? undefined;
 
-  const searchBarLabelKey: Partial<Record<TripType, string>> = {
-    arrival: "tripTypeFromAirport",
-    departure: "tripTypeToAirport",
-  };
+  const update = (patch: Partial<TripDetailsData>) =>
+    onChange({ ...value, ...patch });
 
-  const isAirportOnly =
-    allowedTripTypes.length === 2 &&
-    allowedTripTypes.includes("arrival") &&
-    allowedTripTypes.includes("departure");
+  const availableTripTypes = tripTypes.filter((type) =>
+    allowedTripTypes.includes(type.value),
+  );
 
   const getTripTypeLabel = (type: TripType) => {
-    const searchBarKey = searchBarLabelKey[type];
-    if (isAirportOnly && searchBarKey) {
-      return t(searchBarKey);
+    // صفحة المطار بس: "من المطار / إلى المطار" أوضح من "وصول / مغادرة"
+    if (allowedTripTypes.length === 2) {
+      if (type === "arrival") return t("tripTypeFromAirport");
+      if (type === "departure") return t("tripTypeToAirport");
     }
     return tBooking(tripTypeLabelKey[type]);
   };
 
-  const airportAsLocation = useMemo(
-    () => ({
-      address: t(`airports.${airport}`),
-      lat: airportCoordinates[airport].lat,
-      lng: airportCoordinates[airport].lng,
-    }),
-    [airport, t],
-  );
+  /** النقطة A أو B: قائمة مطارات أو مكان على الخريطة حسب نوع الرحلة */
+  const renderPoint = (point: "pointA" | "pointB") => {
+    const isAirport =
+      showAirportField &&
+      tripType === (point === "pointA" ? "arrival" : "departure");
 
-  const getPoints = useCallback(() => {
-    if (tripType === "arrival") {
-      return {
-        pointA: showAirportField ? airportAsLocation : destinationB,
-        pointB: destination,
-      };
-    }
-
-    if (tripType === "departure") {
-      return {
-        pointA: destination,
-        pointB: showAirportField ? airportAsLocation : destinationB,
-      };
-    }
-
-    return { pointA: destination, pointB: destinationB };
-  }, [
-    airportAsLocation,
-    destination,
-    destinationB,
-    showAirportField,
-    tripType,
-  ]);
-
-  useEffect(() => {
-    const { pointA, pointB } = getPoints();
-    onSearch({
-      tripType,
-      pointA,
-      pointB,
-      date: date ?? null,
-      time,
-      passengers,
-      luggage,
-    });
-  }, [date, getPoints, luggage, onSearch, passengers, time, tripType]);
+    return isAirport ? (
+      <AirportField
+        airport={getAirportKey(value[point]) ?? "cai"}
+        onChange={(key) => update({ [point]: airportLocation(key) })}
+      />
+    ) : (
+      <LocationPicker
+        value={value[point]}
+        onChange={(location) => update({ [point]: location })}
+        label={t(point === "pointA" ? "departureLocation" : "dropoffLocation")}
+      />
+    );
+  };
 
   const handleSearchClick = () => {
-    const { pointA, pointB } = getPoints();
-
-    onSearch({
-      tripType,
-      pointA,
-      pointB,
-      date: date ?? null,
-      time,
-      passengers,
-      luggage,
-    });
-
     setShowSelectCarMessage(true);
+    onSearch();
   };
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d1728] shadow-xl">
-      <div className="flex w-full flex-col divide-y divide-white/10 md:flex-row md:divide-x md:divide-y-0 md:divide-x-reverse">
+    <div className="w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/5">
+      <div className="flex w-full flex-col divide-y divide-border md:flex-row md:divide-x md:divide-y-0">
         {/* نوع المشوار */}
         <Popover open={tripTypeOpen} onOpenChange={setTripTypeOpen}>
           <PopoverTrigger
-            className={`flex flex-1 items-center gap-3 px-4 py-3 text-start transition-colors ${
-              tripTypeOpen ? "ring-2 ring-inset ring-amber-500" : ""
+            className={`flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-start transition-colors ${
+              tripTypeOpen ? "ring-2 ring-inset ring-primary" : ""
             }`}
           >
-            <Plane className="h-4 w-4 shrink-0 text-white/30" />
+            <Plane className="h-4 w-4 shrink-0 text-muted-foreground/70" />
             <div className="min-w-0 flex-1">
-              <p className="mb-0.5 truncate text-[11px] text-white/40">
+              <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
                 {t("tripType")}
               </p>
-              <p className="truncate text-sm font-bold text-white">
+              <p className="truncate text-sm font-bold text-foreground">
                 {getTripTypeLabel(tripType)}
               </p>
             </div>
           </PopoverTrigger>
           <PopoverContent
             align="start"
-            className="w-72 border-white/10 bg-[#0d1728] p-0 text-white"
+            className="w-72 border-border bg-card p-0 text-foreground"
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <p className="text-sm font-bold">{t("tripType")}</p>
-              <button onClick={() => setTripTypeOpen(false)}>
-                <X className="h-4 w-4 text-white/50" />
+              <button
+                aria-label={tCommon("close")}
+                onClick={() => setTripTypeOpen(false)}
+              >
+                <X className="h-4 w-4 text-muted-foreground" />
               </button>
             </div>
 
@@ -265,13 +215,19 @@ export function AirportSearchBar({
                   <button
                     key={type.value}
                     onClick={() => {
-                      setTripType(type.value);
+                      onChange(
+                        changeTripType(
+                          value,
+                          type.value,
+                          airportLocation("cai"),
+                        ),
+                      );
                       setTripTypeOpen(false);
                     }}
                     className={`flex items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition-colors ${
                       isSelected
-                        ? "border-amber-500 bg-amber-500/10 font-bold text-amber-400"
-                        : "border-white/10 text-white/70 hover:bg-white/5"
+                        ? "border-primary bg-primary/15 font-bold text-brand"
+                        : "border-border text-muted-foreground hover:bg-muted"
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
@@ -279,7 +235,7 @@ export function AirportSearchBar({
                       {getTripTypeLabel(type.value)}
                     </span>
                     {isSelected && (
-                      <Check className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                      <Check className="h-3.5 w-3.5 shrink-0 text-brand" />
                     )}
                   </button>
                 );
@@ -288,89 +244,31 @@ export function AirportSearchBar({
           </PopoverContent>
         </Popover>
 
-        {/* المطار/نقطة إضافية + العنوان — الترتيب بيتغير حسب نوع الرحلة */}
-        {tripType === "arrival" ? (
-          <>
-            {showAirportField ? (
-              <AirportField
-                t={t}
-                airport={airport}
-                setAirport={setAirport}
-                airportOpen={airportOpen}
-                setAirportOpen={setAirportOpen}
-              />
-            ) : (
-              <LocationPicker
-                value={destinationB}
-                onChange={setDestinationB}
-                label={t("departureLocation")}
-              />
-            )}
-            <LocationPicker
-              value={destination}
-              onChange={setDestination}
-              label={t("dropoffLocation")}
-            />
-          </>
-        ) : tripType === "departure" ? (
-          <>
-            <LocationPicker
-              value={destination}
-              onChange={setDestination}
-              label={t("departureLocation")}
-            />
-            {showAirportField ? (
-              <AirportField
-                t={t}
-                airport={airport}
-                setAirport={setAirport}
-                airportOpen={airportOpen}
-                setAirportOpen={setAirportOpen}
-              />
-            ) : (
-              <LocationPicker
-                value={destinationB}
-                onChange={setDestinationB}
-                label={t("dropoffLocation")}
-              />
-            )}
-          </>
-        ) : (
-          <>
-            <LocationPicker
-              value={destination}
-              onChange={setDestination}
-              label={t("departureLocation")}
-            />
-            <LocationPicker
-              value={destinationB}
-              onChange={setDestinationB}
-              label={t("dropoffLocation")}
-            />
-          </>
-        )}
+        {/* من وإلى */}
+        {renderPoint("pointA")}
+        {renderPoint("pointB")}
 
         {/* التاريخ */}
-        <div className="flex flex-1 items-center gap-3 px-4 py-3">
-          <CalendarDays className="h-4 w-4 shrink-0 text-white/30" />
+        <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3">
+          <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground/70" />
           <div className="min-w-0 flex-1">
-            <p className="mb-0.5 truncate text-[11px] text-white/40">
+            <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
               {t("date")}
             </p>
             <Popover>
-              <PopoverTrigger className="flex w-full items-center gap-1 text-sm font-bold text-white">
+              <PopoverTrigger className="flex w-full items-center gap-1 text-sm font-bold text-foreground">
                 <span className="truncate">
                   {date
                     ? format(date, "d MMMM", { locale: dateLocale })
                     : t("datePlaceholder")}
                 </span>
-                <ChevronDown className="h-3 w-3 shrink-0 text-white/40" />
+                <ChevronDown className="h-3 w-3 shrink-0 text-muted-foreground" />
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="start">
                 <Calendar
                   mode="single"
                   selected={date}
-                  onSelect={setDate}
+                  onSelect={(next) => update({ date: next ?? null })}
                   locale={dateLocale}
                   disabled={{ before: new Date() }}
                 />
@@ -380,55 +278,58 @@ export function AirportSearchBar({
         </div>
 
         {/* الوقت */}
-        <div className="flex flex-1 items-center gap-3 px-4 py-3">
-          <Clock className="h-4 w-4 shrink-0 text-white/30" />
+        <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3">
+          <Clock className="h-4 w-4 shrink-0 text-muted-foreground/70" />
           <div className="min-w-0 flex-1">
-            <p className="mb-0.5 truncate text-[11px] text-white/40">
+            <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
               {t("time")}
             </p>
             <TimeWheelPicker
-              value={time}
-              onChange={setTime}
-              label={t("time")}
+              value={value.time}
+              onChange={(time) => update({ time })}
               placeholder={t("timePlaceholder")}
             />
           </div>
         </div>
 
         {/* الركاب والأمتعة */}
-        <div className="flex flex-1 items-center gap-3 px-4 py-3">
-          <Users className="h-4 w-4 shrink-0 text-white/30" />
+        <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3">
+          <Users className="h-4 w-4 shrink-0 text-muted-foreground/70" />
           <div className="min-w-0 flex-1">
-            <p className="mb-0.5 truncate text-[11px] text-white/40">
+            <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
               {t("passengers")}
             </p>
             <PassengersLuggagePicker
-              passengers={passengers}
-              luggage={luggage}
-              onChange={(p, l) => {
-                setPassengers(p);
-                setLuggage(l);
-              }}
+              passengers={value.passengers}
+              luggage={value.luggage}
+              onChange={(passengers, luggage) =>
+                update({ passengers, luggage })
+              }
             />
           </div>
         </div>
 
         {/* زرار البحث */}
-        <div className="flex shrink-0 items-center bg-amber-500 px-6 py-4 transition-colors hover:bg-amber-400 md:w-35">
-          <Button
-            variant="ghost"
-            onClick={handleSearchClick}
-            className="h-auto w-full gap-2 p-0 text-sm font-bold text-black hover:bg-transparent cursor-pointer "
-          >
-            <Search className="h-4 w-4" />
-            {t("search")}
-          </Button>
-        </div>
+        <Button
+          onClick={handleSearchClick}
+          className="h-14 shrink-0 gap-2 rounded-none px-6 text-sm font-bold md:h-auto"
+        >
+          <Search className="h-4 w-4" />
+          {t("search")}
+        </Button>
       </div>
 
+      {tripType === "private" && (
+        <PrivateTripHours
+          trip={value}
+          onChange={(hours) => update({ hours })}
+          className="flex-row items-center gap-4 border-t border-border px-4 py-3 [&>div]:max-w-72"
+        />
+      )}
+
       {showSelectCarMessage && (
-        <div className="border-t border-white/10 px-4 py-3">
-          <p className="text-center text-sm font-bold text-amber-400">
+        <div className="border-t border-border px-4 py-3">
+          <p className="text-center text-sm font-bold text-brand">
             {tBooking("selectSuitableCar")}
           </p>
         </div>

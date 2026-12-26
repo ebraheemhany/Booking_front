@@ -1,6 +1,12 @@
-import { GoogleGenAI, Type, type FunctionDeclaration } from "@google/genai";
+import {
+  GoogleGenAI,
+  Type,
+  type Content,
+  type FunctionDeclaration,
+} from "@google/genai";
 import { NextRequest, NextResponse } from "next/server";
 import { franc } from "franc";
+import { z } from "zod";
 import { SITE_KNOWLEDGE } from "./siteKnowledge";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
@@ -37,6 +43,7 @@ function buildSystemPrompt(resolvedLocale: string) {
   const languageName = LOCALE_NAMES[resolvedLocale] ?? "Arabic";
 
   return `أنت المساعد الذكي لموقع "مسار" — منصة حجز عربيات وفنادق في مصر.
+تاريخ النهارده: ${new Date().toISOString().slice(0, 10)}.
 
 **تعليمة إلزامية غير قابلة للتفاوض: لازم ترد بـ${languageName} فقط، في كل الرسالة، من غير أي استثناء — حتى لو المعلومات اللي فوق دي مكتوبة عربي.**
 
@@ -75,6 +82,10 @@ const functionDeclarations: FunctionDeclaration[] = [
         date: { type: Type.STRING },
         time: { type: Type.STRING },
         passengers: { type: Type.NUMBER },
+        hours: {
+          type: Type.NUMBER,
+          description: "عدد ساعات المشوار الخاص (private) بس، من 4 لـ 12",
+        },
       },
       required: ["tripType", "fromLocation", "toLocation", "date"],
     },
@@ -94,6 +105,10 @@ const functionDeclarations: FunctionDeclaration[] = [
         date: { type: Type.STRING },
         time: { type: Type.STRING },
         passengers: { type: Type.NUMBER },
+        hours: {
+          type: Type.NUMBER,
+          description: "عدد ساعات المشوار الخاص (private) بس، من 4 لـ 12",
+        },
         preferredCategory: { type: Type.STRING },
         maxBudget: { type: Type.NUMBER },
       },
@@ -170,7 +185,37 @@ function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function generateWithRetry(contents: any, systemPrompt: string, retries = 3) {
+// حدود للطلب عشان محدش يستهلك حصة المساعد برسايل ضخمة
+const MAX_HISTORY = 20;
+const requestSchema = z.object({
+  locale: z.string().max(5).optional(),
+  messages: z
+    .array(
+      z.object({
+        role: z.enum(["user", "assistant"]),
+        content: z.string().transform((text) => text.slice(0, 4000)),
+      }),
+    )
+    .min(1)
+    .max(500),
+});
+
+function classifyError(err: unknown) {
+  const { status, message = "" } = (err ?? {}) as {
+    status?: number;
+    message?: string;
+  };
+  return {
+    isOverloaded: status === 503 || message.includes("UNAVAILABLE"),
+    isQuotaExceeded: status === 429 || message.includes("RESOURCE_EXHAUSTED"),
+  };
+}
+
+async function generateWithRetry(
+  contents: Content[],
+  systemPrompt: string,
+  retries = 3,
+) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       return await ai.models.generateContent({
@@ -178,11 +223,8 @@ async function generateWithRetry(contents: any, systemPrompt: string, retries = 
         contents,
         config: { systemInstruction: systemPrompt, tools },
       });
-    } catch (err: any) {
-      const isOverloaded =
-        err?.status === 503 || err?.message?.includes("UNAVAILABLE");
-      const isQuotaExceeded =
-        err?.status === 429 || err?.message?.includes("RESOURCE_EXHAUSTED");
+    } catch (err) {
+      const { isOverloaded, isQuotaExceeded } = classifyError(err);
 
       if (isQuotaExceeded) throw err;
       if (isOverloaded && attempt < retries) {
@@ -236,19 +278,29 @@ const ERROR_MESSAGES: Record<string, { quota: string; overloaded: string; generi
 export async function POST(req: NextRequest) {
   let locale = "ar";
   try {
-    const body = await req.json();
-    locale = body.locale ?? "ar";
-    const { messages } = body;
+    const parsed = requestSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { text: ERROR_MESSAGES.ar.generic, functionCalls: [] },
+        { status: 400 },
+      );
+    }
+    locale = parsed.data.locale ?? "ar";
+    const recent = parsed.data.messages
+      .filter((m) => m.content.trim())
+      .slice(-MAX_HISTORY);
+    // Gemini لازم المحادثة تبدأ برسالة من المستخدم
+    const messages = recent.slice(recent.findIndex((m) => m.role === "user"));
 
     // ← بندوّر على آخر رسالة من المستخدم (مش من الموديل) ونحدد لغتها فعليًا
     const lastUserMessage =
-      [...messages].reverse().find((m: { role: string }) => m.role === "user")
+      [...messages].reverse().find((m) => m.role === "user")
         ?.content ?? "";
     const resolvedLocale = detectLocaleFromText(lastUserMessage, locale);
 
     const systemPrompt = buildSystemPrompt(resolvedLocale);
 
-    const contents = messages.map((m: { role: string; content: string }) => ({
+    const contents = messages.map((m) => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: [{ text: m.content }],
     }));
@@ -259,12 +311,9 @@ export async function POST(req: NextRequest) {
       text: response.text ?? "",
       functionCalls: response.functionCalls ?? [],
     });
-  } catch (err: any) {
+  } catch (err) {
     console.error("Gemini API error:", err);
-    const isOverloaded =
-      err?.status === 503 || err?.message?.includes("UNAVAILABLE");
-    const isQuotaExceeded =
-      err?.status === 429 || err?.message?.includes("RESOURCE_EXHAUSTED");
+    const { isOverloaded, isQuotaExceeded } = classifyError(err);
 
     const messages = ERROR_MESSAGES[locale] ?? ERROR_MESSAGES.ar;
 

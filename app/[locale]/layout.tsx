@@ -1,34 +1,71 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import { ThemeProvider } from "@/component_items/ThemeProvider";
 import "../globals.css";
 import { QueryProvider } from "@/providers/query-provider";
-import { Playfair_Display, Inter } from "next/font/google";
+import {
+  IBM_Plex_Sans_Arabic,
+  Inter,
+  Playfair_Display,
+} from "next/font/google";
 import Header from "@/component_items/header";
 import { Footer } from "@/component_items/footer";
 import { routing } from "@/i18n/routing";
 import { CurrencyProvider } from "@/component_items/context/CurrencyContext";
+import { SITE_URL } from "@/lib/seo";
 import StoreProvider from "@/store/StoreProvider";
 import { AiAssistantProvider } from "@/component_items/agent/AiAssistantContext";
-import { AiAssistant } from "@/component_items/agent/AiAssistant";
+import { AssistantLauncher } from "@/component_items/agent/AssistantLauncher";
 import { Toaster } from "sonner";
+
+// بنحمّل مقدمًا خط Inter اللاتيني بس. باقي الخطوط بتنزل لما الصفحة تحتاجها،
+// عشان ما تزاحمش الصورة الرئيسية على النت البطيء.
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["500", "600", "700"],
+  variable: "--font-playfair",
+  weight: ["600"],
+  preload: false,
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-inter",
+  // الخط البديل (Arial) فيه حروف عربي وكان هياخد مكان الخط العربي
+  adjustFontFallback: false,
 });
 
-export const metadata: Metadata = {
-  title: "Masar",
-  description: "",
-};
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex-arabic",
+  preload: false,
+});
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Meta" });
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: t("title"), template: "%s | Masar" },
+    description: t("description"),
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -39,9 +76,10 @@ export default async function RootLayout({
 }) {
   const { locale } = await params;
 
-  if (!routing.locales.includes(locale as any)) {
+  if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  setRequestLocale(locale);
 
   const messages = await getMessages();
   const isRtl = locale === "ar";
@@ -51,9 +89,9 @@ export default async function RootLayout({
       lang={locale}
       dir={isRtl ? "rtl" : "ltr"}
       suppressHydrationWarning
-      className={`${playfair.variable} ${inter.variable}`}
+      className={`${playfair.variable} ${inter.variable} ${plexArabic.variable}`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={messages}>
           <Toaster richColors position="top-center" />
           <CurrencyProvider>
@@ -62,8 +100,8 @@ export default async function RootLayout({
                 <StoreProvider>
                   <QueryProvider>
                     <Header />
-                    {children}
-                    <AiAssistant />
+                    <main className="flex-1">{children}</main>
+                    <AssistantLauncher />
                     <Footer />
                   </QueryProvider>
                 </StoreProvider>

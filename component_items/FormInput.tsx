@@ -1,56 +1,61 @@
 "use client";
 
 import { forwardRef, useState, InputHTMLAttributes } from "react";
+import { useTranslations } from "next-intl";
 import { Eye, EyeOff } from "lucide-react";
 
 type FormInputProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
+  /** مفتاح ترجمة من Auth.errors */
   error?: string;
 };
 
 export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
-  (
-    { label, name, type, error, placeholder, autoComplete, required, ...rest },
-    ref,
-  ) => {
+  ({ label, name, type, error, ...rest }, ref) => {
+    const t = useTranslations("Auth");
     const [showPassword, setShowPassword] = useState(false);
 
-    const inputType = type === "password" && showPassword ? "text" : type;
+    const isPassword = type === "password";
+    const inputType = isPassword && showPassword ? "text" : type;
+    const errorId = error ? `${name}-error` : undefined;
 
     return (
       <div className="w-full">
-        <label
-          htmlFor={name}
-          className="block mb-2 text-sm font-medium text-gray-700"
-        >
+        <label htmlFor={name} className="mb-2 block text-sm font-medium">
           {label}
         </label>
 
         <div className="relative">
           <input
+            {...rest}
             id={name}
             name={name}
             type={inputType}
-            placeholder={placeholder}
-            autoComplete={autoComplete}
-            required={required}
             ref={ref}
-            {...rest}
-            className="w-full border border-gray-300 rounded-lg px-4 py-3 pr-12 outline-none focus:border-amber-500"
+            aria-invalid={Boolean(error)}
+            aria-describedby={errorId}
+            className={`h-12 w-full rounded-lg border bg-card px-4 outline-none transition-shadow focus:border-primary focus:ring-3 focus:ring-primary/25 ${
+              isPassword ? "pe-12" : ""
+            } ${error ? "border-destructive" : "border-border"}`}
           />
 
-          {type === "password" && (
+          {isPassword && (
             <button
               type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 cursor-pointer"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? t("hidePassword") : t("showPassword")}
+              className="absolute end-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
             >
-              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           )}
         </div>
 
-        {error && <p className="mt-1 text-[10px] text-red-500">{error}</p>}
+        {error && (
+          <p id={errorId} className="mt-1.5 text-sm text-destructive">
+            {t(`errors.${error}`)}
+          </p>
+        )}
       </div>
     );
   },

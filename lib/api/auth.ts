@@ -25,6 +25,7 @@ export const loginRequest = async (
 // sign up request
 
 export interface RegisterPayload {
+  role: "customer" | "owner";
   first_name: string;
   last_name: string;
   email: string;

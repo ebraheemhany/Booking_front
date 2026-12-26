@@ -20,22 +20,21 @@ interface GuestDetailsFormProps {
   onChange: (value: GuestDetails) => void;
 }
 
-const phoneCountries = [
-  { code: "+20", flag: "🇪🇬", labelKey: "countryEgypt" },
-  { code: "+966", flag: "🇸🇦", labelKey: "countrySaudi" },
-  { code: "+971", flag: "🇦🇪", labelKey: "countryUAE" },
-];
-
 function FieldLabel({
   icon: Icon,
+  htmlFor,
   children,
 }: {
   icon: React.ElementType;
+  htmlFor?: string;
   children: React.ReactNode;
 }) {
   return (
-    <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-white/60">
-      <Icon className="h-3.5 w-3.5 text-amber-400" />
+    <label
+      htmlFor={htmlFor}
+      className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-muted-foreground"
+    >
+      <Icon className="h-3.5 w-3.5 text-brand" />
       {children}
     </label>
   );
@@ -48,12 +47,12 @@ export function GuestDetailsForm({ value, onChange }: GuestDetailsFormProps) {
     onChange({ ...value, ...patch });
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0d1728] p-5 sm:p-6">
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
       <div className="mb-5">
-        <h2 className="text-lg font-bold text-white">
+        <h2 className="text-lg font-bold text-foreground">
           {t("guestDetailsTitle")}
         </h2>
-        <p className="mt-1 text-xs text-white/40">
+        <p className="mt-1 text-xs text-muted-foreground">
           {t("guestDetailsSubtitle")}
         </p>
       </div>
@@ -61,54 +60,73 @@ export function GuestDetailsForm({ value, onChange }: GuestDetailsFormProps) {
       {/* الاسم */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <FieldLabel icon={User}>{t("firstName")}</FieldLabel>
+          <FieldLabel icon={User} htmlFor="guest-first-name">
+            {t("firstName")}
+          </FieldLabel>
           <Input
+            id="guest-first-name"
+            autoComplete="given-name"
             placeholder={t("firstNamePlaceholder")}
             value={value.firstName}
             onChange={(e) => update({ firstName: e.target.value })}
-            className="h-11 border-white/10 bg-white/5 text-white placeholder:text-white/30 focus-visible:border-amber-500/50 focus-visible:ring-amber-500/20"
+            className="h-11 border-border bg-muted text-foreground placeholder:text-muted-foreground/70 focus-visible:border-primary/40 focus-visible:ring-primary/25"
           />
         </div>
         <div>
-          <FieldLabel icon={User}>{t("lastName")}</FieldLabel>
+          <FieldLabel icon={User} htmlFor="guest-last-name">
+            {t("lastName")}
+          </FieldLabel>
           <Input
+            id="guest-last-name"
+            autoComplete="family-name"
             placeholder={t("lastNamePlaceholder")}
             value={value.lastName}
             onChange={(e) => update({ lastName: e.target.value })}
-            className="h-11 border-white/10 bg-white/5 text-white placeholder:text-white/30 focus-visible:border-amber-500/50 focus-visible:ring-amber-500/20"
+            className="h-11 border-border bg-muted text-foreground placeholder:text-muted-foreground/70 focus-visible:border-primary/40 focus-visible:ring-primary/25"
           />
         </div>
       </div>
 
       {/* فاصل خفيف */}
-      <div className="my-5 border-t border-white/5" />
+      <div className="my-5 border-t border-border" />
 
       {/* البريد والهاتف */}
       <div className="grid grid-cols-1 gap-4">
         <div>
-          <FieldLabel icon={Mail}>{t("email")}</FieldLabel>
+          <FieldLabel icon={Mail} htmlFor="guest-email">
+            {t("email")}
+          </FieldLabel>
           <Input
+            id="guest-email"
+            autoComplete="email"
+            dir="ltr"
             type="email"
             placeholder={t("emailPlaceholder")}
             value={value.email}
             onChange={(e) => update({ email: e.target.value })}
-            className="h-11 border-white/10 bg-white/5 text-white placeholder:text-white/30 focus-visible:border-amber-500/50 focus-visible:ring-amber-500/20"
+            className="h-11 border-border bg-muted text-foreground placeholder:text-muted-foreground/70 focus-visible:border-primary/40 focus-visible:ring-primary/25"
           />
-          <p className="mt-1.5 text-[11px] text-white/30">{t("emailHint")}</p>
+          <p className="mt-1.5 text-[11px] text-muted-foreground/70">{t("emailHint")}</p>
         </div>
 
         <div>
-          <FieldLabel icon={Phone}>{t("phone")}</FieldLabel>
+          <FieldLabel icon={Phone} htmlFor="guest-phone">
+            {t("phone")}
+          </FieldLabel>
           <div className="flex gap-2">
             <PhoneCodeSelect
               value={value.countryCode}
               onChange={(countryCode) => update({ countryCode })}
             />
             <Input
+              id="guest-phone"
+              type="tel"
+              autoComplete="tel-national"
+              dir="ltr"
               placeholder={t("phonePlaceholder")}
               value={value.phone}
               onChange={(e) => update({ phone: e.target.value })}
-              className="h-11 flex-1 border-white/10 bg-white/5 text-white placeholder:text-white/30 focus-visible:border-amber-500/50 focus-visible:ring-amber-500/20"
+              className="h-11 flex-1 border-border bg-muted text-foreground placeholder:text-muted-foreground/70 focus-visible:border-primary/40 focus-visible:ring-primary/25"
             />
           </div>
         </div>

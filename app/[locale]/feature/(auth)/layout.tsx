@@ -1,29 +1,40 @@
-"use client";
+import Image from "next/image";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { usePathname } from "next/navigation";
-
-export default function AuthLayout({
+export default async function AuthLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
-  const pathname = usePathname();
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("NightsHero");
 
   return (
-    <div className="min-h-screen flex items-center justify-center overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={pathname}
-          initial={{ opacity: 0, y: 20, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -20, scale: 0.98 }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="w-full max-w-md min-h-[500px] flex flex-col justify-center"
-        >
-          {children}
-        </motion.div>
-      </AnimatePresence>
+    <div className="grid min-h-[calc(100dvh-4.5rem)] lg:grid-cols-2">
+      <div className="flex items-center justify-center px-4 py-12 sm:px-8">
+        <div className="w-full max-w-md">{children}</div>
+      </div>
+
+      <div className="relative hidden lg:block">
+        <Image
+          src="/image/hero_2.jpg"
+          alt=""
+          fill
+          loading="eager"
+          sizes="50vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b1e3d] via-[#0b1e3d]/40 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-12 text-white">
+          <p className="text-3xl font-bold leading-snug">{t("title")}</p>
+          <p className="mt-3 max-w-md leading-relaxed text-white/80">
+            {t("description")}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

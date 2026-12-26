@@ -1,16 +1,26 @@
 "use client";
+import { useContentLocale } from "@/hooks/useContentLocale";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { List, Users, Briefcase, User, Mail } from "lucide-react";
+import { List, Users, Briefcase, User } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
-import type { TripPriceFilter } from "@/component_items/search/FiltersSheet";
+import type { TripType } from "@/component_items/booking/TripDetailsStep";
+import { whatsappUrl } from "@/lib/site";
+import { tripTypeLabelKey } from "@/lib/trip";
 import { useConvertedPrice } from "@/hooks/useConvertedPrice";
+import { useTripPriceLabel } from "@/hooks/useTripPriceLabel";
+import type { TripQuote } from "@/lib/pricing";
 
 export interface TripPricing {
   price: number;
-  hoursIncluded?: number;
-  kmIncluded?: number;
+}
+
+/** المشوار الخاص بيتحسب بالساعة */
+export interface HourlyPricing {
+  perHour: number;
+  kmIncluded: number;
 }
 
 export interface CarSpecs {
@@ -22,13 +32,12 @@ export interface CarSpecs {
   luggage: number;
   hasPrivateDriver: boolean;
   wheelchairAccessible: boolean;
-  whatsappNumber: string;
 }
 
 export interface CarPricing {
   arrival?: TripPricing;
   departure?: TripPricing;
-  private?: TripPricing;
+  private?: HourlyPricing;
   dailyRental?: TripPricing;
 }
 
@@ -39,11 +48,11 @@ export interface CarCardData {
 
 interface CarCardProps {
   car: CarCardData;
-  activeTripType: Exclude<TripPriceFilter, "all">;
+  tripType: TripType;
+  quote: TripQuote;
   layout?: "grid" | "list";
-  currency?: string;
-  onViewSpecs: (carId: string) => void;
-  onBookNow: (carId: string) => void;
+  onViewSpecs: () => void;
+  onBookNow: () => void;
 }
 
 const categoryLabelKey: Record<string, string> = {
@@ -53,51 +62,38 @@ const categoryLabelKey: Record<string, string> = {
   family: "categoryFamily",
 };
 
-const WhatsAppIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.149-.15.298-.347.446-.52.15-.174.199-.297.298-.496.099-.198.05-.371-.05-.52-.099-.149-.888-2.14-1.216-2.906-.28-.657-.567-.567-.777-.577-.198-.01-.42-.01-.644-.01-.223 0-.586.083-.892.42-.297.32-1.147 1.122-1.147 2.734 0 1.613 1.171 3.169 1.334 3.388.164.223 2.28 3.478 5.522 4.741.774.294 1.377.47 1.848.6.777.222 1.485.19 2.043.115.622-.093 1.907-.78 2.176-1.535.27-.755.27-1.4.189-1.536-.08-.135-.297-.199-.594-.35z" />
-    <path d="M12.05 2C6.53 2 2 6.53 2 12.05c0 1.98.58 3.83 1.58 5.4L2 22l4.65-1.53a10 10 0 0 0 5.4 1.58c5.52 0 10.05-4.53 10.05-10.05S17.57 2 12.05 2zm0 18.35c-1.67 0-3.24-.46-4.6-1.28l-.33-.2-3.43 1.13 1.13-3.34-.22-.34a8.3 8.3 0 0 1-1.3-4.57c0-4.6 3.75-8.35 8.35-8.35 4.6 0 8.35 3.75 8.35 8.35 0 4.6-3.75 8.35-8.35 8.35z" />
-  </svg>
-);
-
 export function CarCard({
   car,
-  activeTripType,
+  tripType,
+  quote,
   layout = "grid",
   onViewSpecs,
   onBookNow,
 }: CarCardProps) {
   const t = useTranslations("CarCard");
   const tFilters = useTranslations("Filters");
-  const locale = useLocale() as "ar" | "en";
+  const tBooking = useTranslations("Booking");
+  const tWhatsApp = useTranslations("WhatsApp");
+  const locale = useContentLocale();
   const { specs } = car;
-  const tripPricing = car.pricing[activeTripType];
-
   const { formattedPrice, currency, isLoading } = useConvertedPrice(
-    tripPricing?.price ?? 0,
+    quote.total,
   );
-
-  const priceUnitLabel =
-    tripPricing?.hoursIncluded && tripPricing?.kmIncluded
-      ? t("priceUnitHourly", {
-          hours: tripPricing.hoursIncluded,
-          km: tripPricing.kmIncluded,
-        })
-      : t(`priceUnit_${activeTripType}`);
+  const priceUnitLabel = useTripPriceLabel()(quote);
 
   const specTags = (
-    <div className="flex items-center gap-2 text-xs text-white/70">
-      <span className="flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5">
-        <Users className="h-3.5 w-3.5 text-white/40" />
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+      <span className="flex items-center gap-1.5">
+        <Users className="h-4 w-4 text-brand" />
         {t("seatsCount", { count: specs.seats })}
       </span>
-      <span className="flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5">
-        <Briefcase className="h-3.5 w-3.5 text-white/40" />
+      <span className="flex items-center gap-1.5">
+        <Briefcase className="h-4 w-4 text-brand" />
         {t("luggageCount", { count: specs.luggage })}
       </span>
       {specs.hasPrivateDriver && (
-        <span className="flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5">
-          <User className="h-3.5 w-3.5 text-white/40" />
+        <span className="flex items-center gap-1.5">
+          <User className="h-4 w-4 text-brand" />
           {t("privateDriver")}
         </span>
       )}
@@ -106,27 +102,32 @@ export function CarCard({
 
   const whatsappButton = (
     <a
-      href={`https://wa.me/${specs.whatsappNumber}`}
+      href={whatsappUrl(
+        tWhatsApp("car", {
+          car: specs.name[locale],
+          trip: tBooking(tripTypeLabelKey[tripType]),
+        }),
+      )}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-500/10 text-green-400 transition-colors hover:bg-green-500/20"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-success/10 text-success transition-colors hover:bg-success/20"
       aria-label="WhatsApp"
     >
-      <WhatsAppIcon />
+      <FaWhatsapp className="h-5 w-5" />
     </a>
   );
 
   // ── شكل الـ List (أفقي) — زي الصورة ──
   if (layout === "list") {
     return (
-      <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#0d1728] p-4">
+      <div className="flex items-center gap-5 rounded-2xl border border-border bg-card p-4">
         {/* الاسم + المواصفات + زرار المواصفات */}
         <div className="flex flex-1 flex-col gap-2">
           <div>
-            <span className="text-base font-bold text-white">
+            <span className="text-base font-bold text-foreground">
               {specs.name[locale]}
             </span>
-            <span className="ms-2 text-xs text-white/40">
+            <span className="ms-2 text-xs text-muted-foreground">
               {tFilters(categoryLabelKey[specs.category] ?? "categoryAll")}
             </span>
           </div>
@@ -134,19 +135,37 @@ export function CarCard({
         </div>
 
         <button
-          onClick={() => onViewSpecs(specs.id)}
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/80 transition-colors hover:bg-white/5"
+          onClick={onViewSpecs}
+          className="flex hidden shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 py-2.5 text-sm transition-colors hover:bg-muted lg:flex"
         >
           <List className="h-3.5 w-3.5" />
           {t("viewSpecs")}
         </button>
 
+        <div className="shrink-0 text-end">
+          <p className="text-lg font-bold">
+            {quote.total > 0 && !isLoading ? formattedPrice : "—"}{" "}
+            <span className="text-sm font-normal text-muted-foreground">
+              {currency}
+            </span>
+          </p>
+          <p className="text-xs text-muted-foreground">{priceUnitLabel}</p>
+        </div>
+
+        <Button
+          onClick={onBookNow}
+          className="h-11 shrink-0 px-5 font-bold"
+        >
+          {t("bookNow")}
+        </Button>
+
         {/* الصورة */}
-        <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg">
+        <div className="relative -order-1 h-24 w-36 shrink-0 overflow-hidden rounded-lg">
           <Image
             src={specs.image}
-            alt={specs.name[locale]}
+            alt=""
             fill
+            sizes="160px"
             className="object-cover"
           />
         </div>
@@ -156,46 +175,47 @@ export function CarCard({
 
   // ── شكل الـ Grid (عمودي) — الأصلي ──
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d1728]">
-      <div className="relative h-44 w-full">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg hover:shadow-black/5">
+      <div className="relative aspect-16/10 w-full overflow-hidden">
         <Image
           src={specs.image}
-          alt={specs.name[locale]}
+          alt=""
           fill
-          className="object-cover"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
-        <span className="absolute end-3 top-3 rounded-md bg-black/70 px-3 py-1 text-xs font-bold text-destructive-foreground backdrop-blur-sm">
+        <span className="absolute start-3 top-3 rounded-md bg-[#0b1e3d]/85 px-2.5 py-1 text-xs font-semibold text-white">
           {tFilters(categoryLabelKey[specs.category] ?? "categoryAll")}
         </span>
 
         <button
-          onClick={() => onViewSpecs(specs.id)}
-          className="absolute bottom-3 start-3 flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-xs text-destructive-foreground backdrop-blur-sm transition-colors hover:bg-black/90"
+          onClick={onViewSpecs}
+          className="absolute bottom-3 end-3 flex h-9 items-center gap-1.5 rounded-lg bg-[#0b1e3d]/85 px-3 text-xs font-medium text-white transition-colors hover:bg-[#0b1e3d]"
         >
           <List className="h-3.5 w-3.5" />
           {t("viewSpecs")}
         </button>
       </div>
 
-      <div className="p-4">
-        <h3 className="mb-3 text-base font-bold text-white">
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="mb-3 text-lg font-bold text-foreground">
           {specs.name[locale]}
         </h3>
 
         <div className="mb-4">{specTags}</div>
 
-        <div className="mb-4 flex items-center justify-between border-t border-white/5 pt-3">
-          {tripPricing ? (
+        <div className="mb-4 mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+          {quote.total > 0 ? (
             <>
-              <span className="text-xs text-white/50">{priceUnitLabel}</span>
-              <span className="text-lg font-bold text-white">
+              <span className="text-sm text-muted-foreground">{priceUnitLabel}</span>
+              <span className="text-lg font-bold text-foreground">
                 {isLoading ? (
-                  <span className="inline-block h-5 w-16 animate-pulse rounded bg-white/10" />
+                  <span className="inline-block h-5 w-16 animate-pulse rounded bg-muted" />
                 ) : (
                   <>
                     {formattedPrice}{" "}
-                    <span className="text-sm font-normal text-white/60">
+                    <span className="text-sm font-normal text-muted-foreground">
                       {currency}
                     </span>
                   </>
@@ -203,7 +223,7 @@ export function CarCard({
               </span>
             </>
           ) : (
-            <span className="text-xs text-white/40">
+            <span className="text-xs text-muted-foreground">
               {t("priceUnavailable")}
             </span>
           )}
@@ -212,10 +232,9 @@ export function CarCard({
         <div className="flex items-center gap-2">
           {whatsappButton}
           <Button
-            onClick={() => onBookNow(specs.id)}
-            className="h-11 flex-1 gap-2 bg-white font-bold text-foreground hover:bg-white/90"
+            onClick={onBookNow}
+            className="h-11 flex-1 font-bold"
           >
-            <Mail className="h-4 w-4" />
             {t("bookNow")}
           </Button>
         </div>

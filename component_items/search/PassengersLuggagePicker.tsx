@@ -24,36 +24,36 @@ function CounterRow({
   min,
   onChange,
 }: CounterRowProps) {
+  const t = useTranslations("Common");
+
   return (
     <div className="flex items-center justify-between py-3">
       <div className="flex items-center gap-2">
         <button
+          type="button"
+          aria-label={t("increase", { label })}
           onClick={() => onChange(value + 1)}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:bg-white/5"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted"
         >
           <Plus className="h-3.5 w-3.5" />
         </button>
-        <span className="w-6 text-center text-sm font-bold text-white">
+        <span className="w-6 text-center text-sm font-bold text-foreground">
           {value}
         </span>
         <button
+          type="button"
+          aria-label={t("decrease", { label })}
           onClick={() => onChange(Math.max(min, value - 1))}
           disabled={value <= min}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:bg-white/5 disabled:opacity-30"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted disabled:opacity-30"
         >
-          {value <= min && min === 0 ? (
-            <span className="text-white/30">
-              <Minus className="h-3.5 w-3.5" />
-            </span>
-          ) : (
-            <Minus className="h-3.5 w-3.5" />
-          )}
+          <Minus className="h-3.5 w-3.5" />
         </button>
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="text-sm text-white/80">{label}</span>
-        <Icon className="h-4 w-4 text-amber-400" />
+        <span className="text-sm text-foreground/85">{label}</span>
+        <Icon className="h-4 w-4 text-brand" />
       </div>
     </div>
   );
@@ -71,28 +71,30 @@ export function PassengersLuggagePicker({
   onChange,
 }: PassengersLuggagePickerProps) {
   const t = useTranslations("SearchBar");
+  const tBooking = useTranslations("Booking");
+  const tCommon = useTranslations("Common");
   const [open, setOpen] = useState(false);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className="flex w-full items-center gap-1 text-sm font-bold text-white">
+      <PopoverTrigger className="flex w-full items-center gap-1 text-sm font-bold text-foreground">
         <span className="truncate">
-          {passengers} {t("passengersUnit")}
+          {tBooking("passengersCount", { count: passengers })}
         </span>
       </PopoverTrigger>
 
       <PopoverContent
         align="start"
-        className="w-72 border-white/10 bg-[#0d1728] p-0 text-white"
+        className="w-72 border-border bg-card p-0 text-foreground"
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <button onClick={() => setOpen(false)}>
-            <X className="h-4 w-4 text-white/50" />
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
+          <button aria-label={tCommon("close")} onClick={() => setOpen(false)}>
+            <X className="h-4 w-4 text-muted-foreground" />
           </button>
           <p className="text-sm font-bold">{t("passengersAndLuggage")}</p>
         </div>
 
-        <div className="flex flex-col divide-y divide-white/5 px-4">
+        <div className="flex flex-col divide-y divide-border px-4">
           <CounterRow
             icon={Users}
             label={t("passengersLabel")}

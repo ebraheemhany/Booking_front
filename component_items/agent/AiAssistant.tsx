@@ -1,13 +1,16 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useDispatch } from "react-redux";
 import { useLocale, useTranslations } from "next-intl";
 import { Send, Sparkles, X } from "lucide-react";
 import { useAiAssistantContext } from "./AiAssistantContext";
 import { resolveLocation } from "./resolveLocation";
 import { mockCars } from "@/data/mockCars";
+import { clampHours, getTripQuote } from "@/lib/pricing";
+import { fitsCar } from "@/lib/trip";
+import type { CarCardData } from "@/component_items/cars/CarCard";
 import { mockHotelDetails } from "@/component_items/hotels/mockHotelDetails";
 import type {
   HotelDetails,
@@ -29,6 +32,7 @@ interface CarBookingCriteria {
   date: string;
   time?: string;
   passengers?: number;
+  hours?: number;
   preferredCategory?: string;
   maxBudget?: number;
 }
@@ -40,8 +44,6 @@ interface ToolArguments extends Partial<CarBookingCriteria> {
 
 const hotelList = mockHotelDetails;
 
-const EXCLUDED_PATH_SEGMENTS = ["/auth", "/login", "/signup", "/register"];
-
 // ← مفاتيح الأسئلة المقترحة اللي بتظهر أول ما المستخدم يفتح الشات
 const SUGGESTION_KEYS = [
   "diffFastTrackLemozeen",
@@ -50,13 +52,17 @@ const SUGGESTION_KEYS = [
   "bestHotels",
 ] as const;
 
-export function AiAssistant() {
-  const [open, setOpen] = useState(false);
+interface AiAssistantProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+/** نافذة المحادثة. بتفضل موجودة وهي مقفولة عشان الكلام ما يضيعش */
+export function AiAssistant({ open, onClose }: AiAssistantProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  const pathname = usePathname();
   const dispatch = useDispatch<AppDispatch>();
   const { handlers } = useAiAssistantContext();
   const lastHotelListRef = useRef<HotelDetails[]>([]);
@@ -74,14 +80,22 @@ export function AiAssistant() {
   // locale اللي المستخدم شغال عليه دلوقتي في الموقع (من next-intl) — احتياطي بس
   const locale = useLocale();
   const t = useTranslations("aiAssistant");
-
-  const isExcludedPage = EXCLUDED_PATH_SEGMENTS.some((segment) =>
-    pathname?.includes(segment),
-  );
+  const tCommon = useTranslations("Common");
 
   // ← منطق حجز العربية، شغال من أي صفحة (مش معتمد على handlers صفحة lemozeen)
   const bookCarGlobally = async (criteria: CarBookingCriteria) => {
-    let candidates = mockCars;
+    const [pointA, pointB] = await Promise.all([
+      resolveLocation(criteria.fromLocation, criteria.tripType === "arrival"),
+      resolveLocation(criteria.toLocation, criteria.tripType === "departure"),
+    ]);
+    const hours = clampHours(criteria.hours);
+    const priceOf = (car: CarCardData) =>
+      getTripQuote(car, { tripType: criteria.tripType, pointA, pointB, hours })
+        .total;
+
+    let candidates = mockCars.filter((c) =>
+      fitsCar(c.specs, criteria.passengers ?? 1, 0),
+    );
 
     if (criteria.preferredCategory) {
       candidates = candidates.filter(
@@ -90,29 +104,16 @@ export function AiAssistant() {
     }
 
     if (criteria.maxBudget) {
-      candidates = candidates.filter(
-        (c) =>
-          (c.pricing[criteria.tripType]?.price ?? Infinity) <=
-          criteria.maxBudget!,
-      );
+      candidates = candidates.filter((c) => priceOf(c) <= criteria.maxBudget!);
     }
 
     if (candidates.length === 0) {
       return t("tool.noCarMatch");
     }
 
-    const chosenCar = candidates.reduce((cheapest, current) => {
-      const cheapestPrice =
-        cheapest.pricing[criteria.tripType]?.price ?? Infinity;
-      const currentPrice =
-        current.pricing[criteria.tripType]?.price ?? Infinity;
-      return currentPrice < cheapestPrice ? current : cheapest;
-    });
-
-    const [pointA, pointB] = await Promise.all([
-      resolveLocation(criteria.fromLocation),
-      resolveLocation(criteria.toLocation),
-    ]);
+    const chosenCar = candidates.reduce((cheapest, current) =>
+      priceOf(current) < priceOf(cheapest) ? current : cheapest,
+    );
 
     dispatch(
       setBookingData({
@@ -124,6 +125,7 @@ export function AiAssistant() {
         time: criteria.time ?? "",
         passengers: criteria.passengers ?? 1,
         luggage: 0,
+        hours,
         selectedCar: chosenCar,
       }),
     );
@@ -291,7 +293,7 @@ export function AiAssistant() {
   // ← بقت تقبل نص جاهز اختياري، عشان أسئلة الاقتراحات تقدر تبعت من غير ما تعدي على input
   const sendMessage = async (overrideText?: string) => {
     const textToSend = overrideText ?? input;
-    if (!textToSend.trim()) return;
+    if (!textToSend.trim() || isLoading) return;
 
     const userMessage: Message = { role: "user", content: textToSend };
     const newMessages = [...messages, userMessage];
@@ -340,30 +342,22 @@ export function AiAssistant() {
     sendMessage(question);
   };
 
-  if (isExcludedPage) {
-    return null;
-  }
-
-  if (!open) {
-    return (
-      <button
-        onClick={() => setOpen(true)}
-        className="fixed bottom-6 inset-e-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-amber-500 text-black shadow-lg hover:bg-amber-400"
-      >
-        <Sparkles className="h-6 w-6" />
-      </button>
-    );
-  }
+  if (!open) return null;
 
   return (
-    <div className="fixed bottom-4 inset-x-4 z-50 flex h-[min(70dvh,31rem)] w-auto flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1728] shadow-2xl sm:inset-x-auto sm:bottom-6 sm:inset-e-6 sm:h-125 sm:w-96">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-        <p className="flex items-center gap-2 text-sm font-bold text-white">
-          <Sparkles className="h-4 w-4 text-amber-400" />
+    <div className="print:hidden fixed bottom-4 inset-x-4 z-50 flex h-[min(70dvh,31rem)] w-auto flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl sm:inset-x-auto sm:bottom-6 sm:inset-e-6 sm:h-125 sm:w-96">
+      <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <p className="flex items-center gap-2 text-sm font-bold text-foreground">
+          <Sparkles className="h-4 w-4 text-brand" />
           {t("title")}
         </p>
-        <button onClick={() => setOpen(false)}>
-          <X className="h-4 w-4 text-white/50" />
+        <button
+          type="button"
+          aria-label={tCommon("close")}
+          onClick={onClose}
+          className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-muted"
+        >
+          <X className="h-4 w-4 text-muted-foreground" />
         </button>
       </div>
 
@@ -371,7 +365,7 @@ export function AiAssistant() {
         {/* ← الأسئلة المقترحة، بتظهر بس أول ما الشات يكون فاضي */}
         {messages.length === 0 && !isLoading && (
           <div className="flex h-full flex-col justify-end gap-2 pb-1">
-            <p className="mb-1 text-xs text-white/40">
+            <p className="mb-1 text-xs text-muted-foreground">
               {t("suggestions.title")}
             </p>
             {SUGGESTION_KEYS.map((key) => {
@@ -380,7 +374,7 @@ export function AiAssistant() {
                 <button
                   key={key}
                   onClick={() => handleSuggestionClick(question)}
-                  className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-start text-sm text-white/80 transition-colors hover:border-amber-400/40 hover:bg-white/10 hover:text-white"
+                  className="rounded-xl border border-border bg-muted px-3 py-2 text-start text-sm text-foreground/85 transition-colors hover:border-primary/40 hover:bg-muted hover:text-foreground"
                 >
                   {question}
                 </button>
@@ -394,15 +388,15 @@ export function AiAssistant() {
             key={i}
             className={`max-w-[90%] rounded-xl px-3 py-2 text-sm whitespace-pre-line ${
               m.role === "user"
-                ? "ms-auto bg-amber-500 text-black"
-                : "bg-white/5 text-white"
+                ? "ms-auto bg-primary text-primary-foreground"
+                : "bg-muted text-foreground"
             }`}
           >
             {m.content}
           </div>
         ))}
         {isLoading && (
-          <div className="flex w-fit items-center gap-1 rounded-xl bg-white/5 px-4 py-3">
+          <div className="flex w-fit items-center gap-1 rounded-xl bg-muted px-4 py-3">
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-foreground [animation-delay:-0.3s]" />
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-foreground [animation-delay:-0.15s]" />
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-foreground" />
@@ -410,8 +404,9 @@ export function AiAssistant() {
         )}
       </div>
 
-      <div className="flex items-end gap-2 border-t border-white/10 p-3">
+      <div className="flex items-end gap-2 border-t border-border p-3">
         <textarea
+          maxLength={2000}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
@@ -422,7 +417,7 @@ export function AiAssistant() {
           }}
           placeholder={t("inputPlaceholder")}
           rows={1}
-          className="max-h-32 flex-1 resize-none overflow-y-auto rounded-lg bg-white/5 px-3 py-2 text-sm text-white placeholder:text-foreground focus:outline-none"
+          className="max-h-32 flex-1 resize-none overflow-y-auto rounded-lg bg-muted px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
           onInput={(e) => {
             const el = e.currentTarget;
             el.style.height = "auto";
@@ -430,8 +425,11 @@ export function AiAssistant() {
           }}
         />
         <button
+          type="button"
+          aria-label={tCommon("send")}
+          disabled={isLoading || !input.trim()}
           onClick={() => sendMessage()}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-black hover:bg-amber-400"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
         >
           <Send className="h-4 w-4" />
         </button>

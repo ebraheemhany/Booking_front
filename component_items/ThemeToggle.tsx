@@ -1,47 +1,54 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Monitor, Sun, Moon } from "lucide-react";
 
 const options = [
-  { value: "system", label: "System", icon: Monitor },
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
-];
+  { value: "system", icon: Monitor },
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
+] as const;
+
+const noopSubscribe = () => () => {};
 
 export default function ThemeToggle() {
+  const t = useTranslations("Theme");
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
+  // المظهر المحفوظ معروف في المتصفح بس، فمبنحددش الاختيار النشط على السيرفر
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
 
   return (
-    <div className="flex items-center gap-3">
-      <span className="text-sm text-muted-foreground">الوضع</span>
-
-      <div className="flex items-center gap-1 rounded-full border border-border bg-muted/80 p-1 shadow-sm backdrop-blur-sm">
-        {options.map((option) => {
-          const Icon = option.icon;
-          const isActive = theme === option.value;
-
-          return (
-            <button
-              key={option.value}
-              onClick={() => setTheme(option.value)}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-all duration-200 ${
-                isActive
-                  ? "bg-foreground text-background shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              {isActive && <span>{option.label}</span>}
-            </button>
-          );
-        })}
-      </div>
+    <div
+      role="group"
+      aria-label={t("label")}
+      className="flex items-center gap-1 rounded-lg border border-white/15 p-1"
+    >
+      {options.map(({ value, icon: Icon }) => {
+        const isActive = mounted && theme === value;
+        return (
+          <button
+            key={value}
+            type="button"
+            onClick={() => setTheme(value)}
+            aria-pressed={isActive}
+            aria-label={t(value)}
+            title={t(value)}
+            className={`flex h-8 w-9 items-center justify-center rounded-md transition-colors ${
+              isActive
+                ? "bg-primary text-primary-foreground"
+                : "text-white/60 hover:text-white"
+            }`}
+          >
+            <Icon className="h-4 w-4" />
+          </button>
+        );
+      })}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
+import { SectionHeader } from "./SectionHeader";
 import {
   Accordion,
   AccordionContent,
@@ -30,28 +31,23 @@ export function FaqSection() {
   const columns = [questionKeys.slice(0, half), questionKeys.slice(half)];
 
   return (
-    <section className="w-full bg-[#0a1120] px-4 py-14 md:px-6">
-      <h2 className="mb-8 text-2xl font-extrabold text-white md:text-3xl">
-        {t("title")}
-      </h2>
+    <section className="container-page py-16 md:py-24">
+      <SectionHeader title={t("title")} />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid items-start gap-x-6 md:grid-cols-2">
         {columns.map((column, colIndex) => (
-          <Accordion
-            key={colIndex}
-            className="space-y-3"
-          >
+          <Accordion key={colIndex}>
             {column.map((key) => (
               <AccordionItem
                 key={key}
                 value={key}
-                className="overflow-hidden rounded-xl border-none bg-[#101d33]"
+                className="border-b border-border"
               >
-                <AccordionTrigger className="group px-4 py-4 text-start text-sm font-bold text-white hover:no-underline md:text-base [&>svg]:hidden">
+                <AccordionTrigger className="group items-center gap-4 rounded-none py-5 text-start text-base font-semibold hover:text-brand hover:no-underline **:data-[slot=accordion-trigger-icon]:hidden">
                   <span className="flex-1">{t(`questions.${key}.q`)}</span>
-                  <Plus className="h-4 w-4 shrink-0 text-amber-400 transition-transform duration-200 group-data-[state=open]:rotate-45" />
+                  <Plus className="h-5 w-5 shrink-0 text-brand transition-transform duration-200 group-aria-expanded:rotate-45" />
                 </AccordionTrigger>
-                <AccordionContent className="px-4 pb-4 text-sm leading-relaxed text-white/60">
+                <AccordionContent className="pb-5 pe-9 text-base leading-relaxed text-muted-foreground">
                   {t(`questions.${key}.a`)}
                 </AccordionContent>
               </AccordionItem>

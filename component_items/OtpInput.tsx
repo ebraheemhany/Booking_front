@@ -56,7 +56,7 @@ export function OtpInput({
 
   return (
     <div className="w-full flex flex-col items-center gap-2">
-      <div className="flex items-center justify-center gap-3" dir="ltr">
+      <div className="flex items-center justify-center gap-2 sm:gap-3" dir="ltr">
         {digits.map((digit, index) => (
           <input
             key={index}
@@ -70,13 +70,13 @@ export function OtpInput({
             onChange={(e) => handleChange(index, e.target.value)}
             onKeyDown={(e) => handleKeyDown(index, e)}
             onPaste={handlePaste}
-            className={`w-12 h-14 text-center text-[20px] font-bold text-gray-800 border rounded-lg outline-none transition-colors
-              ${error ? "border-red-400" : "border-gray-300"}
-              focus:border-amber-500 focus:ring-2 focus:ring-amber-100`}
+            className={`w-11 h-14 sm:w-12 bg-card text-center text-[20px] font-bold text-foreground border rounded-lg outline-none transition-colors
+              ${error ? "border-destructive" : "border-border"}
+              focus:border-primary focus:ring-2 focus:ring-primary/25`}
           />
         ))}
       </div>
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </div>
   );
 }

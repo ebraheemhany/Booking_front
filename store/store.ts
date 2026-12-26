@@ -12,17 +12,20 @@ import {
 import storage from "redux-persist/lib/storage"; // localStorage
 import bookingReducer from "./slices/bookingSlice";
 import staySearchReducer from "./slices/staySearchSlice";
-import confirmedStayReducer from "./slices/confirmedStaySlice";
+import bookingsReducer from "./slices/bookingsSlice";
+import profileReducer from "./slices/profileSlice";
+
 const rootReducer = combineReducers({
   booking: bookingReducer,
   staySearch: staySearchReducer,
-  confirmedStay: confirmedStayReducer,
+  bookings: bookingsReducer,
+  profile: profileReducer,
 });
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["booking", "staySearch", "confirmedStay"],
+  whitelist: ["booking", "staySearch", "bookings", "profile"],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
@@ -37,7 +40,10 @@ export const store = configureStore({
     }),
 });
 
-export const persistor = persistStore(store);
+// manualPersist: بيبدأ من StoreProvider بعد الـ hydration
+export const persistor = persistStore(store, {
+  manualPersist: true,
+} as Parameters<typeof persistStore>[1]);
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

@@ -34,9 +34,14 @@ export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
       ? differenceInCalendarDays(value.checkOut, value.checkIn)
       : 0;
 
-  const setQuickRange = (days: number, startFromTomorrow = false) => {
-    const start = startFromTomorrow ? addDays(new Date(), 1) : new Date();
-    onChange({ checkIn: start, checkOut: addDays(start, days) });
+  const setOneNight = (start: Date) =>
+    onChange({ checkIn: start, checkOut: addDays(start, 1) });
+
+  // نهاية الأسبوع: من الخميس الجاي للسبت
+  const setWeekend = () => {
+    const today = new Date();
+    const thursday = addDays(today, (4 - today.getDay() + 7) % 7);
+    onChange({ checkIn: thursday, checkOut: addDays(thursday, 2) });
   };
 
   const label =
@@ -52,53 +57,53 @@ export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         className={`flex flex-1 items-center gap-3 px-4 py-3 text-start transition-colors ${
-          open ? "ring-2 ring-inset ring-amber-500" : ""
+          open ? "ring-2 ring-inset ring-primary" : ""
         }`}
       >
-        <CalendarDays className="h-4 w-4 shrink-0 text-white/30" />
+        <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground/70" />
         <div className="min-w-0 flex-1">
-          <p className="mb-0.5 truncate text-[11px] text-white/40">
+          <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
             {t("when")}
           </p>
-          <p className="truncate text-sm font-bold text-white">{label}</p>
+          <p className="truncate text-sm font-bold text-foreground">{label}</p>
         </div>
       </PopoverTrigger>
 
       <PopoverContent
         align="start"
-        className="w-auto border-white/10 bg-[#0d1728] p-0 text-white"
+        className="w-auto border-border bg-card p-0 text-foreground"
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <p className="text-sm font-bold">{t("selectDates")}</p>
           {nights > 0 && (
-            <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/70">
+            <span className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">
               {t("nightsCount", { count: nights })}
             </span>
           )}
         </div>
 
-        <div className="flex gap-2 border-b border-white/10 px-4 py-3">
+        <div className="flex gap-2 border-b border-border px-4 py-3">
           <Button
             variant="outline"
             size="sm"
-            onClick={() => setQuickRange(1)}
-            className="border-white/10 bg-transparent text-white/80 hover:bg-white/5"
+            onClick={() => setOneNight(new Date())}
+            className="border-border bg-transparent text-foreground/85 hover:bg-muted"
           >
             {t("today")}
           </Button>
           <Button
             variant="outline"
             size="sm"
-            onClick={() => setQuickRange(1, true)}
-            className="border-white/10 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"
+            onClick={() => setOneNight(addDays(new Date(), 1))}
+            className="border-border bg-primary/15 text-brand hover:bg-primary/15"
           >
             {t("tomorrow")}
           </Button>
           <Button
             variant="outline"
             size="sm"
-            onClick={() => setQuickRange(7)}
-            className="border-white/10 bg-transparent text-white/80 hover:bg-white/5"
+            onClick={setWeekend}
+            className="border-border bg-transparent text-foreground/85 hover:bg-muted"
           >
             {t("weekend")}
           </Button>
@@ -106,7 +111,10 @@ export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
 
         <Calendar
           mode="range"
+          min={1}
           numberOfMonths={2}
+          // شهر واحد يكفي على الموبايل
+          className="max-md:[&_.rdp-month:nth-of-type(n+2)]:hidden"
           selected={{
             from: value.checkIn ?? undefined,
             to: value.checkOut ?? undefined,
@@ -125,7 +133,7 @@ export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
           <Button
             onClick={() => setOpen(false)}
             disabled={!value.checkIn || !value.checkOut}
-            className="h-11 w-full bg-amber-500 font-bold text-black hover:bg-amber-400 disabled:opacity-40"
+            className="h-11 w-full bg-primary font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
           >
             {t("confirmNights", { count: nights })}
           </Button>

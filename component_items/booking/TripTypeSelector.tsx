@@ -1,7 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Plane, Building2, CalendarClock, ChevronDown } from "lucide-react";
+import {
+  Building2,
+  CalendarClock,
+  ChevronDown,
+  ChevronRight,
+  Plane,
+} from "lucide-react";
 import type { TripType } from "./TripDetailsStep";
 
 const tripTypeOptions: { value: TripType; icon: React.ElementType }[] = [
@@ -63,7 +69,7 @@ export function TripTypeSelector({
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/10">
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
       {availableOptions.map(({ value: optionValue, icon: Icon }, i) => {
         const isSelected = value === optionValue;
         return (
@@ -71,31 +77,31 @@ export function TripTypeSelector({
             key={optionValue}
             onClick={() => onChange(optionValue)}
             className={`flex w-full items-center justify-between px-4 py-3.5 text-start transition-colors ${
-              i > 0 ? "border-t border-white/5" : ""
-            } ${isSelected ? "bg-amber-500/10" : "hover:bg-white/5"}`}
+              i > 0 ? "border-t border-border" : ""
+            } ${isSelected ? "bg-primary/15" : "hover:bg-muted"}`}
           >
             <div>
               <p
                 className={`text-sm font-bold ${
-                  isSelected ? "text-amber-400" : "text-white"
+                  isSelected ? "text-brand" : "text-foreground"
                 }`}
               >
                 {getLabel(optionValue)}
               </p>
-              <p className="mt-0.5 text-xs text-white/40">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {t(tripTypeDescKey[optionValue])}
               </p>
             </div>
             <div className="flex items-center gap-3">
               <Icon
                 className={`h-4 w-4 ${
-                  isSelected ? "text-amber-400" : "text-white/30"
+                  isSelected ? "text-brand" : "text-muted-foreground/70"
                 }`}
               />
               {isSelected ? (
-                <ChevronDown className="h-4 w-4 text-white/40" />
+                <ChevronDown className="h-4 w-4 text-muted-foreground" />
               ) : (
-                <span className="text-white/20">←</span>
+                <ChevronRight className="h-4 w-4 text-muted-foreground/70 rtl:rotate-180" />
               )}
             </div>
           </button>

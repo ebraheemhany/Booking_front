@@ -5,10 +5,10 @@ export const airportCoordinates: Record<
   AirportKey,
   { lat: number; lng: number }
 > = {
-  hbe: { lat: 31.0733, lng: 29.9497 }, // برج العرب
+  hbe: { lat: 30.9177, lng: 29.6964 }, // برج العرب
   cai: { lat: 30.1219, lng: 31.4056 }, // القاهرة
   hrg: { lat: 27.1783, lng: 33.7994 }, // الغردقة
-  aac: { lat: 22.99, lng: 32.8328 }, // العلمين
+  aac: { lat: 30.9245, lng: 28.4614 }, // العلمين
   mum: { lat: 31.33, lng: 27.2178 }, // مرسى مطروح
   ssh: { lat: 27.9773, lng: 34.395 }, // شرم الشيخ
 };

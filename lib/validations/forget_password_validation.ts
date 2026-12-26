@@ -1,10 +1,8 @@
+// الرسائل هنا مفاتيح ترجمة من Auth.errors
 import { z } from "zod";
 
 export const forgetPasswordSchema = z.object({
-  email: z
-    .string()
-    .min(1, "Email is required")
-    .email("Please enter a valid email"),
+  email: z.string().trim().min(1, "emailRequired").email("emailInvalid"),
 });
 
 export type ForgetPasswordFormValues = z.infer<typeof forgetPasswordSchema>;

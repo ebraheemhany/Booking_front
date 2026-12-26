@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { CreditCard } from "lucide-react";
+import { formatCardNumber, formatExpiry, toDigits } from "@/lib/digits";
 
 export interface CardDetails {
   number: string;
@@ -23,56 +24,66 @@ export function CardPaymentForm({ value, onChange }: CardPaymentFormProps) {
     onChange({ ...value, ...patch });
 
   return (
-    <div className="space-y-3 rounded-xl border border-white/10 p-4">
+    <div className="space-y-3 rounded-xl border border-border p-4">
       <div>
-        <label className="mb-1.5 block text-xs text-white/50">
+        <label className="mb-1.5 block text-xs text-muted-foreground">
           {t("cardNumber")}
         </label>
         <div className="relative">
-          <CreditCard className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" />
+          <CreditCard className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
           <Input
             value={value.number}
-            onChange={(e) => update({ number: e.target.value })}
+            onChange={(e) => update({ number: formatCardNumber(e.target.value) })}
             placeholder="0000 0000 0000 0000"
             maxLength={19}
-            className="border-white/10 bg-white/5 ps-10 text-sm text-white placeholder:text-white/20"
+            inputMode="numeric"
+            autoComplete="cc-number"
+            dir="ltr"
+            className="border-border bg-muted ps-10 text-sm rtl:pe-10 rtl:ps-3 text-foreground placeholder:text-muted-foreground/70"
           />
         </div>
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs text-white/50">
+        <label className="mb-1.5 block text-xs text-muted-foreground">
           {t("cardholderName")}
         </label>
         <Input
           value={value.name}
           onChange={(e) => update({ name: e.target.value })}
           placeholder={t("cardholderNamePlaceholder")}
-          className="border-white/10 bg-white/5 text-sm text-white placeholder:text-white/20"
+          autoComplete="cc-name"
+          className="border-border bg-muted text-sm text-foreground placeholder:text-muted-foreground/70"
         />
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-1.5 block text-xs text-white/50">
+          <label className="mb-1.5 block text-xs text-muted-foreground">
             {t("expiry")}
           </label>
           <Input
             value={value.expiry}
-            onChange={(e) => update({ expiry: e.target.value })}
+            onChange={(e) => update({ expiry: formatExpiry(e.target.value) })}
             placeholder="MM/YY"
             maxLength={5}
-            className="border-white/10 bg-white/5 text-sm text-white placeholder:text-white/20"
+            inputMode="numeric"
+            autoComplete="cc-exp"
+            dir="ltr"
+            className="border-border bg-muted text-sm text-foreground placeholder:text-muted-foreground/70"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs text-white/50">CVC</label>
+          <label className="mb-1.5 block text-xs text-muted-foreground">CVC</label>
           <Input
             value={value.cvc}
-            onChange={(e) => update({ cvc: e.target.value })}
+            onChange={(e) => update({ cvc: toDigits(e.target.value).slice(0, 4) })}
             placeholder="123"
-            maxLength={3}
-            className="border-white/10 bg-white/5 text-sm text-white placeholder:text-white/20"
+            maxLength={4}
+            inputMode="numeric"
+            autoComplete="cc-csc"
+            dir="ltr"
+            className="border-border bg-muted text-sm text-foreground placeholder:text-muted-foreground/70"
           />
         </div>
       </div>

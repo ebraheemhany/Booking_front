@@ -1,14 +1,23 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { useTranslations } from "next-intl";
-import { MapPin, Compass, Map as MapIcon } from "lucide-react";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useSelector } from "react-redux";
+import {
+  Bookmark,
+  Compass,
+  Map as MapIcon,
+  MapPin,
+  Search,
+} from "lucide-react";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
+import { reverseGeocode } from "@/lib/geo";
+import type { RootState } from "@/store/store";
 import { MapPickerDialog } from "./MapPickerDialog";
 
 export interface LocationValue {
@@ -31,28 +40,47 @@ export function LocationPicker({
   label,
 }: LocationPickerProps) {
   const t = useTranslations("SearchBar");
+  const locale = useLocale();
+  const savedAddresses = useSelector(
+    (state: RootState) => state.profile.addresses,
+  );
   const [open, setOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [places, setPlaces] = useState<LocationValue[]>([]);
+  const [searching, setSearching] = useState(false);
 
-  const reverseGeocode = useCallback(async (lat: number, lng: number) => {
+  const handleSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const text = query.trim();
+    if (text.length < 2 || searching) return;
+    setSearching(true);
+    setLocationError(null);
     try {
       const res = await fetch(
-        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&accept-language=ar`,
-        {
-          headers: {
-            "User-Agent": "Masar-App/1.0",
-          },
-        },
+        `/api/geocode?q=${encodeURIComponent(text)}&locale=${locale}`,
       );
-      const data = await res.json();
-      return data.display_name ?? `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+      if (!res.ok) throw new Error(`Geocode failed: ${res.status}`);
+      const { results = [] }: { results?: LocationValue[] } = await res.json();
+      setPlaces(results);
+      if (results.length === 0) setLocationError(t("noPlaces"));
     } catch {
-      return `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+      setPlaces([]);
+      setLocationError(t("searchFailed"));
+    } finally {
+      setSearching(false);
     }
-  }, []);
+  };
+
+  const handleSelectPlace = (place: LocationValue) => {
+    onChange(place);
+    setPlaces([]);
+    setQuery("");
+    setOpen(false);
+  };
 
   const handleUseCurrentLocation = () => {
     if (!navigator.geolocation) {
@@ -64,7 +92,10 @@ export function LocationPicker({
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude, longitude } = pos.coords;
-        const address = await reverseGeocode(latitude, longitude);
+        const address = await reverseGeocode(
+          { lat: latitude, lng: longitude },
+          locale,
+        );
         onChange({ address, lat: latitude, lng: longitude });
         setLocating(false);
         setOpen(false);
@@ -87,16 +118,16 @@ export function LocationPicker({
     <>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
-          className={`flex flex-1 items-center gap-3 px-4 py-3 text-start transition-colors ${
-            open ? "ring-2 ring-inset ring-amber-500" : ""
+          className={`flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-start transition-colors ${
+            open ? "ring-2 ring-inset ring-primary" : ""
           }`}
         >
-          <MapPin className="h-4 w-4 shrink-0 text-white/30" />
+          <MapPin className="h-4 w-4 shrink-0 text-muted-foreground/70" />
           <div className="min-w-0 flex-1">
-            <p className="mb-0.5 truncate text-[11px] text-white/40">
+            <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
               {label || t("destination")}
             </p>
-            <p className="line-clamp-2 text-xs font-bold leading-snug text-white">
+            <p className="line-clamp-2 text-xs font-bold leading-snug text-foreground">
               {value?.address || placeholder || t("destinationPlaceholder")}
             </p>
           </div>
@@ -104,31 +135,70 @@ export function LocationPicker({
 
         <PopoverContent
           align="start"
-          className="w-80 border-white/10 bg-[#0d1728] p-0 text-white"
+          className="w-80 border-border bg-card p-0 text-foreground"
         >
-          <div className="border-b border-white/10 p-3">
-            <div className="flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2">
-              <MapPin className="h-4 w-4 shrink-0 text-white/40" />
+          <div className="border-b border-border p-3">
+            <form
+              onSubmit={handleSearch}
+              className="flex items-center gap-2 rounded-lg bg-muted py-1.5 pe-1.5 ps-3"
+            >
+              <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" />
               <Input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("destinationPlaceholder")}
-                className="h-auto border-none bg-transparent p-0 text-sm text-white shadow-none placeholder:text-white/30 focus-visible:ring-0"
+                className="h-auto border-none bg-transparent p-0 text-sm text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:ring-0"
               />
-            </div>
+              <button
+                type="submit"
+                disabled={searching || query.trim().length < 2}
+                aria-label={t("searchPlace")}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground transition-opacity disabled:opacity-40"
+              >
+                <Search className={`h-4 w-4 ${searching ? "animate-pulse" : ""}`} />
+              </button>
+            </form>
             {locationError && (
-              <p className="mt-2 text-xs text-red-400">{locationError}</p>
+              <p className="mt-2 text-xs text-destructive">{locationError}</p>
             )}
           </div>
 
-          <div className="flex flex-col divide-y divide-white/5">
+          <div className="flex flex-col divide-y divide-border">
+            {places.map((place) => (
+              <button
+                key={`${place.lat},${place.lng}`}
+                onClick={() => handleSelectPlace(place)}
+                className="flex items-start gap-3 px-4 py-3 text-start text-sm text-foreground/85 transition-colors hover:bg-muted"
+              >
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                <span className="line-clamp-2">{place.address}</span>
+              </button>
+            ))}
+            {/* العناوين المحفوظة في الملف الشخصي */}
+            {places.length === 0 &&
+              savedAddresses.map(({ id, label: name, location }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => handleSelectPlace(location)}
+                  className="flex items-start gap-3 px-4 py-3 text-start text-sm text-foreground/85 transition-colors hover:bg-muted"
+                >
+                  <Bookmark className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                  <span className="min-w-0">
+                    <span className="block font-semibold">{name}</span>
+                    <span className="line-clamp-1 text-xs text-muted-foreground">
+                      {location.address}
+                    </span>
+                  </span>
+                </button>
+              ))}
             <button
               onClick={handleUseCurrentLocation}
               disabled={locating}
-              className="flex items-center gap-3 px-4 py-3 text-sm text-white/80 transition-colors hover:bg-white/5 disabled:opacity-50"
+              className="flex items-center gap-3 px-4 py-3 text-sm text-foreground/85 transition-colors hover:bg-muted disabled:opacity-50"
             >
-              <Compass className="h-4 w-4 shrink-0 text-amber-400" />
+              <Compass className="h-4 w-4 shrink-0 text-brand" />
               {locating ? t("locating") : t("useCurrentLocation")}
             </button>
             <button
@@ -136,9 +206,9 @@ export function LocationPicker({
                 setMapOpen(true);
                 setOpen(false);
               }}
-              className="flex items-center gap-3 px-4 py-3 text-sm text-white/80 transition-colors hover:bg-white/5"
+              className="flex items-center gap-3 px-4 py-3 text-sm text-foreground/85 transition-colors hover:bg-muted"
             >
-              <MapIcon className="h-4 w-4 shrink-0 text-amber-400" />
+              <MapIcon className="h-4 w-4 shrink-0 text-brand" />
               {t("chooseFromMap")}
             </button>
           </div>

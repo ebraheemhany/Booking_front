@@ -51,15 +51,15 @@ export function DestinationPicker({ value, onChange }: DestinationPickerProps) {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         className={`flex flex-1 items-center gap-3 px-4 py-3 text-start transition-colors ${
-          open ? "ring-2 ring-inset ring-amber-500" : ""
+          open ? "ring-2 ring-inset ring-primary" : ""
         }`}
       >
-        <Search className="h-4 w-4 shrink-0 text-white/30" />
+        <Search className="h-4 w-4 shrink-0 text-muted-foreground/70" />
         <div className="min-w-0 flex-1">
-          <p className="mb-0.5 truncate text-[11px] text-white/40">
+          <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
             {t("whereTo")}
           </p>
-          <p className="truncate text-sm font-bold text-white">
+          <p className="truncate text-sm font-bold text-foreground">
             {value?.label ?? t("anywhere")}
           </p>
         </div>
@@ -67,18 +67,18 @@ export function DestinationPicker({ value, onChange }: DestinationPickerProps) {
 
       <PopoverContent
         align="start"
-        className="w-96 border-white/10 bg-[#0d1728] p-0 text-white"
+        className="w-96 border-border bg-card p-0 text-foreground"
       >
-        <div className="border-b border-white/10 p-4">
+        <div className="border-b border-border p-4">
           <p className="mb-3 text-sm font-bold">{t("whereTo")}</p>
-          <div className="flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2.5">
-            <Search className="h-4 w-4 shrink-0 text-white/40" />
+          <div className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2.5">
+            <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
             <Input
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("searchPlaceholder")}
-              className="h-auto border-none bg-transparent p-0 text-sm text-white shadow-none placeholder:text-white/30 focus-visible:ring-0"
+              className="h-auto border-none bg-transparent p-0 text-sm text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:ring-0"
             />
           </div>
         </div>
@@ -86,13 +86,13 @@ export function DestinationPicker({ value, onChange }: DestinationPickerProps) {
         <div className="p-4">
           <button
             onClick={handleSelectAnywhere}
-            className="mb-4 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/80 transition-colors hover:bg-white/5"
+            className="mb-4 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-foreground/85 transition-colors hover:bg-muted"
           >
-            <Globe className="h-4 w-4 shrink-0 text-amber-400" />
+            <Globe className="h-4 w-4 shrink-0 text-brand" />
             {t("anywhere")}
           </button>
 
-          <p className="mb-2 text-xs text-white/40">
+          <p className="mb-2 text-xs text-muted-foreground">
             {t("popularDestinations")}
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -102,17 +102,17 @@ export function DestinationPicker({ value, onChange }: DestinationPickerProps) {
                 <button
                   key={dest.key}
                   onClick={() => handleSelectDestination(dest.key)}
-                  className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-2.5 text-start transition-colors hover:bg-white/5"
+                  className="flex items-center justify-between rounded-lg border border-border px-3 py-2.5 text-start transition-colors hover:bg-muted"
                 >
                   <div>
-                    <p className="text-sm font-bold text-white">
+                    <p className="text-sm font-bold text-foreground">
                       {t(`destinations.${dest.key}.name`)}
                     </p>
-                    <p className="text-xs text-white/40">
+                    <p className="text-xs text-muted-foreground">
                       {t(`destinations.${dest.key}.subtitle`)}
                     </p>
                   </div>
-                  <Icon className="h-4 w-4 shrink-0 text-white/30" />
+                  <Icon className="h-4 w-4 shrink-0 text-muted-foreground/70" />
                 </button>
               );
             })}

@@ -1,6 +1,4 @@
-"use client";
-
-import { useLocale } from "next-intl";
+import Image from "next/image";
 
 interface HeroSectionProps {
   tagline: string;
@@ -9,41 +7,34 @@ interface HeroSectionProps {
   image?: string;
 }
 
+/** رأس الصفحات الداخلية. شريط البحث بيطلع فوق حافته السفلية. */
 export function HeroSection({
   tagline,
   title,
   description,
   image = "/image/car_2.webp",
 }: HeroSectionProps) {
-  const locale = useLocale();
-  const isArabic = locale === "ar";
-
   return (
-    <section
-      dir={isArabic ? "rtl" : "ltr"}
-      className="relative flex min-h-[350px] w-full items-center  overflow-hidden bg-cover bg-center bg-no-repeat px-6 text-white md:min-h-[350px] md:px-16 border-y border-border"
-      style={{ backgroundImage: `url('${image}')` }}
-    >
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/70" />
+    <section className="relative isolate overflow-hidden bg-[#0b1e3d] pb-24 pt-14 text-white md:pb-28 md:pt-20">
+      <Image
+        src={image}
+        alt=""
+        fill
+        preload
+        fetchPriority="high"
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1e3d]/95 via-[#0b1e3d]/75 to-[#0b1e3d]/20 rtl:bg-gradient-to-l" />
 
-      {/* Content Container */}
-      <div
-        className={`relative z-10 max-w-2xl space-y-3 md:space-y-4 ${
-          isArabic ? "text-right" : "text-left"
-        }`}
-      >
-        <span className="block text-xs font-light tracking-wide text-amber-400 md:text-sm">
-          {tagline}
-        </span>
-
-        <h1 className="text-white! text-3xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-          {title}
-        </h1>
-
-        <p className="text-sm font-normal leading-relaxed text-gray-200 md:text-base">
-          {description}
-        </p>
+      <div className="container-page">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold text-[#e6cd9c]">{tagline}</p>
+          <h1 className="mt-3 text-3xl font-bold leading-tight md:text-5xl md:leading-tight">
+            {title}
+          </h1>
+          <p className="mt-4 leading-relaxed text-white/85">{description}</p>
+        </div>
       </div>
     </section>
   );

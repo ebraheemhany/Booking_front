@@ -17,6 +17,9 @@ interface BookingState {
   time: string | null;
   passengers: number | null;
   luggage: number | null;
+  /** ساعات المشوار الخاص */
+  hours: number | null;
+  distanceKm: number | null;
   selectedCar: CarCardData | null;
 }
 
@@ -29,6 +32,8 @@ const initialState: BookingState = {
   time: null,
   passengers: null,
   luggage: null,
+  hours: null,
+  distanceKm: null,
   selectedCar: null,
 };
 
