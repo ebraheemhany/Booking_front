@@ -1,26 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { CreditCard, Wallet, Banknote, Check } from "lucide-react";
+import { CreditCard, Wallet, Banknote } from "lucide-react";
 
 export type PaymentMethod = "card" | "wallet" | "cash";
 
-const methods: { value: PaymentMethod; icon: React.ElementType }[] = [
-  { value: "card", icon: CreditCard },
-  { value: "wallet", icon: Wallet },
-  { value: "cash", icon: Banknote },
-];
-
-const methodLabelKey: Record<PaymentMethod, string> = {
-  card: "payByCard",
-  wallet: "payByWallet",
-  cash: "payByCash",
-};
-const methodDescKey: Record<PaymentMethod, string> = {
-  card: "payByCardDesc",
-  wallet: "payByWalletDesc",
-  cash: "payByCashDesc",
-};
+const methods = [
+  { value: "cash", icon: Banknote, label: "payByCash" },
+  { value: "wallet", icon: Wallet, label: "payByWallet" },
+  { value: "card", icon: CreditCard, label: "payByCard" },
+] as const;
 
 interface PaymentMethodSelectorProps {
   value: PaymentMethod;
@@ -37,54 +26,46 @@ export function PaymentMethodSelector({
   const t = useTranslations("Payment");
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border">
-      {methods.map(({ value: optionValue, icon: Icon }, i) => {
-        const isSelected = value === optionValue;
-        const isDisabled = disabledMethods.includes(optionValue);
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+      {methods.map(({ value: option, icon: Icon, label }) => {
+        const isSelected = value === option;
+        const isDisabled = disabledMethods.includes(option);
         return (
           <button
-            key={optionValue}
+            key={option}
             type="button"
             disabled={isDisabled}
             aria-pressed={isSelected}
-            onClick={() => onChange(optionValue)}
-            className={`flex w-full items-center justify-between px-4 py-3.5 text-start transition-colors ${
-              i > 0 ? "border-t border-border" : ""
-            } ${isSelected ? "bg-primary/15" : "enabled:hover:bg-muted"} disabled:cursor-not-allowed`}
+            onClick={() => onChange(option)}
+            className={`flex items-center gap-4 rounded-2xl p-4 text-start transition-colors sm:flex-col sm:items-start sm:gap-3 ${
+              isSelected
+                ? "bg-night text-white dark:bg-gold dark:text-night"
+                : isDisabled
+                  ? "cursor-not-allowed border border-dashed border-border text-muted-foreground"
+                  : "bg-muted hover:bg-secondary"
+            }`}
           >
-            <div
-              className={`flex items-center gap-3 ${isDisabled ? "opacity-50" : ""}`}
-            >
-              <div
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+            <Icon
+              className={`h-6 w-6 shrink-0 ${
+                isSelected
+                  ? "text-gold dark:text-night"
+                  : isDisabled
+                    ? ""
+                    : "text-brand"
+              }`}
+            />
+            <span className="min-w-0">
+              <span className="block font-semibold">{t(label)}</span>
+              <span
+                className={`mt-0.5 block text-sm ${
                   isSelected
-                    ? "bg-primary/15 text-brand"
-                    : "bg-muted text-muted-foreground"
+                    ? "text-white/80 dark:text-night/80"
+                    : "text-muted-foreground"
                 }`}
               >
-                <Icon className="h-4 w-4" />
-              </div>
-              <div>
-                <p
-                  className={`text-sm font-bold ${isSelected ? "text-brand" : "text-foreground"}`}
-                >
-                  {t(methodLabelKey[optionValue])}
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {t(methodDescKey[optionValue])}
-                </p>
-              </div>
-            </div>
-            {isDisabled && (
-              <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
-                {t("comingSoon")}
+                {t(isDisabled ? "comingSoon" : `${label}Desc`)}
               </span>
-            )}
-            {isSelected && (
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary">
-                <Check className="h-3 w-3 text-primary-foreground" />
-              </span>
-            )}
+            </span>
           </button>
         );
       })}

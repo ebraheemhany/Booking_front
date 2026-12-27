@@ -16,9 +16,15 @@ import { dialCodes } from "./dialCodes";
 interface PhoneCodeSelectProps {
   value: string; // dial code زي "+20"
   onChange: (code: string) => void;
+  /** جوه حقل الهاتف نفسه، من غير إطار */
+  plain?: boolean;
 }
 
-export function PhoneCodeSelect({ value, onChange }: PhoneCodeSelectProps) {
+export function PhoneCodeSelect({
+  value,
+  onChange,
+  plain = false,
+}: PhoneCodeSelectProps) {
   const t = useTranslations("Checkout");
   const locale = useLocale();
   const [open, setOpen] = useState(false);
@@ -53,10 +59,14 @@ export function PhoneCodeSelect({ value, onChange }: PhoneCodeSelectProps) {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         aria-label={`${t("phoneCode")} ${value}`}
-        className={`flex h-11 w-28 shrink-0 items-center justify-between gap-1.5 rounded-lg border bg-muted px-2.5 text-sm font-bold text-foreground transition-colors ${
-          open
-            ? "border-primary/40 ring-2 ring-primary/25"
-            : "border-border hover:border-primary/40"
+        className={`flex shrink-0 items-center justify-between gap-1.5 font-bold text-foreground transition-colors ${
+          plain
+            ? "rounded-2xl border-e border-border px-4 hover:bg-secondary"
+            : `h-11 w-28 rounded-lg border bg-muted px-2.5 text-sm ${
+                open
+                  ? "border-primary/40 ring-2 ring-primary/25"
+                  : "border-border hover:border-primary/40"
+              }`
         }`}
       >
         <span className="flex min-w-0 items-center gap-1.5">

@@ -24,7 +24,7 @@ export function CardPaymentForm({ value, onChange }: CardPaymentFormProps) {
     onChange({ ...value, ...patch });
 
   return (
-    <div className="space-y-3 rounded-xl border border-border p-4">
+    <div className="space-y-3">
       <div>
         <label className="mb-1.5 block text-xs text-muted-foreground">
           {t("cardNumber")}
@@ -33,7 +33,9 @@ export function CardPaymentForm({ value, onChange }: CardPaymentFormProps) {
           <CreditCard className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
           <Input
             value={value.number}
-            onChange={(e) => update({ number: formatCardNumber(e.target.value) })}
+            onChange={(e) =>
+              update({ number: formatCardNumber(e.target.value) })
+            }
             placeholder="0000 0000 0000 0000"
             maxLength={19}
             inputMode="numeric"
@@ -74,10 +76,14 @@ export function CardPaymentForm({ value, onChange }: CardPaymentFormProps) {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs text-muted-foreground">CVC</label>
+          <label className="mb-1.5 block text-xs text-muted-foreground">
+            CVC
+          </label>
           <Input
             value={value.cvc}
-            onChange={(e) => update({ cvc: toDigits(e.target.value).slice(0, 4) })}
+            onChange={(e) =>
+              update({ cvc: toDigits(e.target.value).slice(0, 4) })
+            }
             placeholder="123"
             maxLength={4}
             inputMode="numeric"

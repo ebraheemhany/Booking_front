@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { Search, X, ChevronDown, Globe } from "lucide-react";
+import { Search, X, ChevronDown } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -57,18 +57,15 @@ export function CountryPicker({ value, onChange }: CountryPickerProps) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        className={`flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-start transition-colors ${
-          open
-            ? "border-primary/40 ring-2 ring-primary/25"
-            : "border-border bg-muted"
+        className={`flex min-h-18 w-full items-center gap-3 rounded-2xl bg-muted px-4 py-2.5 text-start ring-gold transition-colors ring-inset hover:bg-secondary ${
+          open ? "ring-2" : ""
         }`}
       >
-        <Globe className="h-4 w-4 shrink-0 text-muted-foreground/70" />
         <div className="min-w-0 flex-1">
-          <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
+          <p className="mb-0.5 truncate text-sm text-muted-foreground">
             {t("country")}
           </p>
-          <p className="flex items-center gap-2 truncate text-sm font-bold text-foreground">
+          <p className="flex items-center gap-2 truncate font-semibold text-foreground">
             {selected ? (
               <>
                 <Image
@@ -88,7 +85,7 @@ export function CountryPicker({ value, onChange }: CountryPickerProps) {
             )}
           </p>
         </div>
-        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        <ChevronDown className="h-4 w-4 shrink-0 text-brand" />
       </PopoverTrigger>
 
       <PopoverContent

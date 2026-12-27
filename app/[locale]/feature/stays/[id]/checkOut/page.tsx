@@ -12,7 +12,11 @@ import { GuestDetailsForm } from "@/component_items/booking/GuestDetailsForm";
 import { MasarBookingSummary } from "@/component_items/booking/MasarBookingSummary";
 import { useGuestDetails } from "@/hooks/useGuestDetails";
 import { getRoomPrice } from "@/lib/pricing";
-import { cleanGuest, isGuestComplete } from "@/lib/guest";
+import {
+  cleanGuest,
+  focusInvalidGuestField,
+  isGuestComplete,
+} from "@/lib/guest";
 import { mockHotelDetails } from "@/component_items/hotels/mockHotelDetails";
 
 export default function CheckoutPage() {
@@ -28,6 +32,7 @@ export default function CheckoutPage() {
   const hotel = mockHotelDetails.find((h) => h.id === hotelId);
 
   const { guest, setGuest, rememberGuest } = useGuestDetails();
+  const [showErrors, setShowErrors] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!hotel) notFound();
@@ -45,12 +50,15 @@ export default function CheckoutPage() {
   const guestsCount = staySearch.adults + staySearch.children;
   const roomTooSmall = guestsCount > room.maxGuests;
 
-  const canConfirm = Boolean(
-    checkIn && checkOut && !roomTooSmall && isGuestComplete(guest),
-  );
+  const canConfirm = Boolean(checkIn && checkOut && !roomTooSmall);
 
   const handleConfirm = () => {
     if (!canConfirm || !staySearch.checkIn || !staySearch.checkOut) return;
+    if (!isGuestComplete(guest)) {
+      setShowErrors(true);
+      focusInvalidGuestField(guest);
+      return;
+    }
     setIsSubmitting(true);
 
     const customer = cleanGuest(guest);
@@ -84,12 +92,16 @@ export default function CheckoutPage() {
 
   return (
     <div className="container-page py-8 md:py-12">
-      <h1 className="mb-6 text-2xl font-bold text-foreground sm:text-3xl">
+      <h1 className="mb-8 text-3xl md:text-5xl rtl:leading-[1.35]">
         {t("pageTitle")}
       </h1>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
-        <GuestDetailsForm value={guest} onChange={setGuest} />
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-start lg:gap-8">
+        <GuestDetailsForm
+          value={guest}
+          onChange={setGuest}
+          showErrors={showErrors}
+        />
 
         <div className="lg:sticky lg:top-24 lg:self-start">
           <MasarBookingSummary
@@ -100,8 +112,12 @@ export default function CheckoutPage() {
             onConfirm={handleConfirm}
             isSubmitting={isSubmitting}
             canConfirm={canConfirm}
+            showDetailsHint={showErrors && !isGuestComplete(guest)}
             withBreakfast={withBreakfast}
-            guests={{ adults: staySearch.adults, children: staySearch.children }}
+            guests={{
+              adults: staySearch.adults,
+              children: staySearch.children,
+            }}
           />
         </div>
       </div>

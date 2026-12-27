@@ -1,14 +1,26 @@
 import type { GuestDetails } from "@/component_items/booking/GuestDetailsForm";
 import { toDigits } from "./digits";
 
-/** الاسم والبريد والهاتف كاملين وبصيغة صحيحة؟ (الدولة اختيارية) */
-export function isGuestComplete(guest: GuestDetails): boolean {
-  return Boolean(
-    guest.firstName.trim() &&
-      guest.lastName.trim() &&
-      /^\S+@\S+\.\S+$/.test(guest.email.trim()) &&
-      toDigits(guest.phone).length >= 7,
+/** الحقول الناقصة أو المكتوبة غلط بترتيب الفورم (الدولة اختيارية) */
+export function invalidGuestFields(guest: GuestDetails) {
+  const valid = {
+    firstName: guest.firstName.trim() !== "",
+    lastName: guest.lastName.trim() !== "",
+    email: /^\S+@\S+\.\S+$/.test(guest.email.trim()),
+    phone: toDigits(guest.phone).length >= 7,
+  };
+  return (Object.keys(valid) as (keyof typeof valid)[]).filter(
+    (field) => !valid[field],
   );
+}
+
+export const isGuestComplete = (guest: GuestDetails): boolean =>
+  invalidGuestFields(guest).length === 0;
+
+/** ودّي العميل لأول حقل ناقص */
+export function focusInvalidGuestField(guest: GuestDetails) {
+  const [first] = invalidGuestFields(guest);
+  if (first) document.getElementById(`guest-${first}`)?.focus();
 }
 
 export function cleanGuest(guest: GuestDetails): GuestDetails {

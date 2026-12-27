@@ -4,8 +4,13 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useDispatch, useSelector, useStore } from "react-redux";
 import { Lock, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { mockCars } from "@/data/mockCars";
+import { BookingCarStage } from "@/component_items/booking/BookingCarStage";
+import {
+  BookingTicket,
+  ticketButtonClass,
+} from "@/component_items/booking/BookingTicket";
+import { TripTicketDetails } from "@/component_items/booking/TripTicketDetails";
 import {
   CardPaymentForm,
   type CardDetails,
@@ -19,8 +24,12 @@ import { PromoCodeField } from "@/component_items/booking/PromoCodeField";
 import { useConvertedPrice } from "@/hooks/useConvertedPrice";
 import { useGuestDetails } from "@/hooks/useGuestDetails";
 import { Link, useRouter } from "@/i18n/navigation";
-import { cleanGuest, isGuestComplete } from "@/lib/guest";
-import { clampHours, getTripQuote } from "@/lib/pricing";
+import {
+  cleanGuest,
+  focusInvalidGuestField,
+  isGuestComplete,
+} from "@/lib/guest";
+import { clampHours, getExtraKm, getTripQuote } from "@/lib/pricing";
 import { applyPromo } from "@/lib/promo";
 import { CARD_PAYMENT_READY } from "@/lib/site";
 import { clearBookingData } from "@/store/slices/bookingSlice";
@@ -36,9 +45,7 @@ function Price({ value }: { value: number }) {
     <span dir={locale === "ar" ? "rtl" : "ltr"}>
       {value < 0 && "− "}
       {isLoading ? "..." : formattedPrice}{" "}
-      <span className="text-sm font-normal text-muted-foreground">
-        {currency}
-      </span>
+      <span className="text-base font-normal text-white/80">{currency}</span>
     </span>
   );
 }
@@ -64,6 +71,7 @@ export default function PaymentPage() {
     cvc: "",
   });
   const [promoCode, setPromoCode] = useState<string | null>(null);
+  const [showErrors, setShowErrors] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { selectedCar, tripType, pickup, dropoff, date, time } = booking;
@@ -93,6 +101,12 @@ export default function PaymentPage() {
     pointB: dropoff,
     hours: clampHours(booking.hours),
   });
+  const distanceKm = booking.distanceKm ?? null;
+  const extraKm = getExtraKm(
+    car,
+    { tripType, pointA: pickup, pointB: dropoff },
+    distanceKm,
+  );
   const checkPromo = (code: string) =>
     applyPromo(code, price, source, savedBookings);
   const promo = promoCode ? checkPromo(promoCode) : null;
@@ -107,7 +121,12 @@ export default function PaymentPage() {
   const canConfirm = isGuestComplete(guest) && isCardValid;
 
   const handleConfirm = () => {
-    if (!canConfirm || isSubmitting) return;
+    if (isSubmitting) return;
+    if (!canConfirm) {
+      setShowErrors(true);
+      focusInvalidGuestField(guest);
+      return;
+    }
     setIsSubmitting(true);
     // لما بوابة الدفع تتوصل: نادِها هنا لو method === "card" وكمّل بعد نجاحها بس.
     // بيانات البطاقة ماتتحفظش وماتتبعتش لسيرفرك، استخدم حقول البوابة نفسها.
@@ -131,7 +150,7 @@ export default function PaymentPage() {
         passengers: booking.passengers ?? 1,
         luggage: booking.luggage ?? 0,
         hours,
-        distanceKm: booking.distanceKm ?? null,
+        distanceKm,
         carId: car.specs.id,
         carName: car.specs.name,
         carImage: car.specs.image,
@@ -146,91 +165,127 @@ export default function PaymentPage() {
   };
 
   return (
-    <div className="container-page py-8 md:py-12">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-          {t("title")}
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+    <>
+      <BookingCarStage
+        car={car.specs}
+        title={t("title")}
+        subtitle={t("subtitle")}
+      />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
-        <div className="min-w-0 space-y-6">
-          <GuestDetailsForm value={guest} onChange={setGuest} />
+      <div className="container-page grid grid-cols-1 gap-5 py-8 md:py-10 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-8">
+        <div className="min-w-0 space-y-5">
+          <GuestDetailsForm
+            value={guest}
+            onChange={setGuest}
+            showErrors={showErrors}
+          />
 
-          <div>
-            <p className="mb-2 text-sm font-bold text-foreground/85">
-              {t("choosePaymentMethod")}
-            </p>
+          <section className="rounded-3xl border border-border bg-card p-4 sm:p-6">
+            <h2 className="mb-5 text-2xl">{t("choosePaymentMethod")}</h2>
             <PaymentMethodSelector
               value={method}
               onChange={setMethod}
               disabledMethods={CARD_PAYMENT_READY ? [] : ["card"]}
             />
-          </div>
-
-          {method === "card" ? (
-            <CardPaymentForm value={cardDetails} onChange={setCardDetails} />
-          ) : (
-            <p className="rounded-xl border border-border bg-muted p-4 text-sm text-muted-foreground">
-              {t(method === "wallet" ? "walletInstructions" : "cashInstructions")}
-            </p>
-          )}
+            <div className="mt-4">
+              {method === "card" ? (
+                <CardPaymentForm
+                  value={cardDetails}
+                  onChange={setCardDetails}
+                />
+              ) : (
+                <p className="text-muted-foreground">
+                  {t(
+                    method === "wallet"
+                      ? "walletInstructions"
+                      : "cashInstructions",
+                  )}
+                </p>
+              )}
+            </div>
+          </section>
         </div>
 
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <div className="space-y-5 rounded-2xl border border-border bg-card p-5">
-            <PromoCodeField
-              appliedCode={discount > 0 ? promoCode : null}
-              check={checkPromo}
-              onChange={setPromoCode}
+          <BookingTicket
+            footer={
+              <>
+                <PromoCodeField
+                  appliedCode={discount > 0 ? promoCode : null}
+                  check={checkPromo}
+                  onChange={setPromoCode}
+                />
+
+                <div className="space-y-2">
+                  {discount > 0 && (
+                    <>
+                      <div className="flex items-center justify-between text-white/80">
+                        <span>{t("priceBeforeDiscount")}</span>
+                        <Price value={price} />
+                      </div>
+                      <div className="flex items-center justify-between font-semibold text-gold">
+                        <span>{t("discount")}</span>
+                        <Price value={-discount} />
+                      </div>
+                    </>
+                  )}
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <span className="text-white/80">{t("amountDue")}</span>
+                    <span className="text-4xl font-bold text-gold">
+                      <Price value={price - discount} />
+                    </span>
+                  </div>
+                  {extraKm && (
+                    <p className="border-s-2 border-gold ps-4 text-sm leading-relaxed text-white/90">
+                      {tBooking("extraKm", extraKm)}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <button
+                    type="button"
+                    onClick={handleConfirm}
+                    disabled={isSubmitting}
+                    className={ticketButtonClass}
+                  >
+                    <ShieldCheck className="h-5 w-5" />
+                    {isSubmitting
+                      ? t("processing")
+                      : method === "card"
+                        ? t("payNow")
+                        : tBooking("confirmBooking")}
+                  </button>
+                  <p
+                    role="status"
+                    className="mt-3 flex items-center justify-center gap-2 text-center text-sm text-white/80"
+                  >
+                    {method === "card" && <Lock className="h-4 w-4 shrink-0" />}
+                    {showErrors && !canConfirm
+                      ? t("completeDetails")
+                      : method === "card"
+                        ? t("securePaymentNote")
+                        : t("noChargeNow")}
+                  </p>
+                </div>
+              </>
+            }
+          >
+            <TripTicketDetails
+              car={car}
+              tripType={tripType}
+              from={pickup.address}
+              to={dropoff.address}
+              date={date}
+              time={time}
+              passengers={booking.passengers ?? 1}
+              luggage={booking.luggage ?? 0}
+              hours={hours}
+              distanceKm={distanceKm}
             />
-
-            <div className="space-y-2 border-t border-border pt-4 text-sm">
-              {discount > 0 && (
-                <>
-                  <div className="flex items-center justify-between text-muted-foreground">
-                    <span>{t("priceBeforeDiscount")}</span>
-                    <Price value={price} />
-                  </div>
-                  <div className="flex items-center justify-between font-semibold text-success">
-                    <span>{t("discount")}</span>
-                    <Price value={-discount} />
-                  </div>
-                </>
-              )}
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">{t("amountDue")}</span>
-                <span className="text-xl font-bold text-foreground">
-                  <Price value={price - discount} />
-                </span>
-              </div>
-            </div>
-
-            <Button
-              onClick={handleConfirm}
-              disabled={!canConfirm || isSubmitting}
-              className="h-12 w-full gap-2 font-bold disabled:opacity-40"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              {isSubmitting
-                ? t("processing")
-                : method === "card"
-                  ? t("payNow")
-                  : tBooking("confirmBooking")}
-            </Button>
-
-            <p className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground">
-              {method === "card" && <Lock className="h-3.5 w-3.5 shrink-0" />}
-              {!canConfirm
-                ? t("completeDetails")
-                : method === "card"
-                  ? t("securePaymentNote")
-                  : t("noChargeNow")}
-            </p>
-          </div>
+          </BookingTicket>
         </div>
       </div>
-    </div>
+    </>
   );
 }

@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { BadgePercent, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import type { applyPromo } from "@/lib/promo";
 
 interface PromoCodeFieldProps {
@@ -35,8 +33,8 @@ export function PromoCodeField({
 
   if (appliedCode) {
     return (
-      <div className="flex items-center justify-between gap-3 rounded-xl bg-success/10 px-4 py-3">
-        <p className="flex items-center gap-2 text-sm font-semibold text-success">
+      <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/10 py-2 ps-4 pe-2">
+        <p className="flex items-center gap-2 font-semibold text-gold">
           <BadgePercent className="h-4 w-4 shrink-0" />
           {t("promoApplied", { code: appliedCode })}
         </p>
@@ -47,7 +45,7 @@ export function PromoCodeField({
             onChange(null);
             setCode("");
           }}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-success hover:bg-success/10"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10"
         >
           <X className="h-4 w-4" />
         </button>
@@ -57,14 +55,11 @@ export function PromoCodeField({
 
   return (
     <form onSubmit={handleSubmit}>
-      <label
-        htmlFor="promo-code"
-        className="mb-1.5 block text-xs font-bold text-muted-foreground"
-      >
+      <label htmlFor="promo-code" className="mb-2 block text-sm text-white/80">
         {t("promoLabel")}
       </label>
-      <div className="flex gap-2">
-        <Input
+      <div className="flex rounded-full bg-white/10 p-1.5 focus-within:ring-2 focus-within:ring-gold">
+        <input
           id="promo-code"
           dir="ltr"
           autoComplete="off"
@@ -74,19 +69,18 @@ export function PromoCodeField({
             setError(null);
           }}
           aria-invalid={error !== null}
-          className="h-11 flex-1 border-border bg-muted uppercase"
+          className="min-w-0 flex-1 bg-transparent px-4 font-semibold text-white uppercase outline-hidden"
         />
-        <Button
+        <button
           type="submit"
-          variant="outline"
           disabled={!code.trim()}
-          className="h-11 px-5 font-bold"
+          className="h-10 shrink-0 rounded-full px-5 font-semibold text-gold transition-colors enabled:bg-gold enabled:text-night"
         >
           {t("promoApply")}
-        </Button>
+        </button>
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-xs text-destructive">
+        <p role="alert" className="mt-2 text-sm font-semibold text-red-300">
           {error}
         </p>
       )}
