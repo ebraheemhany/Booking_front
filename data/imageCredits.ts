@@ -133,6 +133,24 @@ export const imageCredits: ImageCredit[] = [
     license: "CC BY-SA 3.0",
   },
   {
+    image: "/image/stay-luxor.webp",
+    file: "Luxor Temple - Egypt.JPG",
+    author: "Mohammed Moussa",
+    license: "CC BY-SA 4.0",
+  },
+  {
+    image: "/image/stay-sharm.webp",
+    file: "Gold Beach at Ras Um Sid Bay.jpg",
+    author: "Serhio Magpie",
+    license: "CC BY 4.0",
+  },
+  {
+    image: "/image/stay-alexandria.webp",
+    file: "Alexandria Corniche Beach.JPG",
+    author: "Jpatokal",
+    license: "CC BY-SA 4.0",
+  },
+  {
     image: "/image/stay-dahab.webp",
     file: "Dahab, Sinai, Egypt (2056153184).jpg",
     author: "jay8085",

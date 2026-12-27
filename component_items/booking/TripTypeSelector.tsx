@@ -2,38 +2,19 @@
 
 import { useTranslations } from "next-intl";
 import {
-  Building2,
   CalendarClock,
-  ChevronDown,
-  ChevronRight,
-  Plane,
+  MapPinned,
+  PlaneLanding,
+  PlaneTakeoff,
 } from "lucide-react";
+import { ALL_TRIP_TYPES, tripTypeLabelKey } from "@/lib/trip";
 import type { TripType } from "./TripDetailsStep";
 
-const tripTypeOptions: { value: TripType; icon: React.ElementType }[] = [
-  { value: "arrival", icon: Plane },
-  { value: "departure", icon: Plane },
-  { value: "private", icon: Building2 },
-  { value: "dailyRental", icon: CalendarClock },
-];
-
-const tripTypeLabelKey: Record<TripType, string> = {
-  arrival: "tripArrival",
-  departure: "tripDeparture",
-  private: "tripPrivate",
-  dailyRental: "tripDailyRental",
-};
-const tripTypeDescKey: Record<TripType, string> = {
-  arrival: "tripArrivalDesc",
-  departure: "tripDepartureDesc",
-  private: "tripPrivateDesc",
-  dailyRental: "tripDailyRentalDesc",
-};
-
-// تسميات بديلة "من/إلى المطار" — تُستخدم لما allowedTripTypes مقيدة بالمطارات بس
-const airportLabelKey: Partial<Record<TripType, string>> = {
-  arrival: "tripTypeFromAirport",
-  departure: "tripTypeToAirport",
+const icons: Record<TripType, React.ElementType> = {
+  arrival: PlaneLanding,
+  departure: PlaneTakeoff,
+  private: MapPinned,
+  dailyRental: CalendarClock,
 };
 
 interface TripTypeSelectorProps {
@@ -46,67 +27,45 @@ interface TripTypeSelectorProps {
 export function TripTypeSelector({
   value,
   onChange,
-  allowedTripTypes = ["arrival", "departure", "private", "dailyRental"],
+  allowedTripTypes = ALL_TRIP_TYPES,
 }: TripTypeSelectorProps) {
   const t = useTranslations("Booking");
-  const tSearchBar = useTranslations("SearchBar");
-
-  const availableOptions = tripTypeOptions.filter((option) =>
-    allowedTripTypes.includes(option.value),
-  );
-
-  // لو النوع مقيد بالمطارات بس (arrival/departure)، استخدم تسمية "من/إلى المطار"
-  const isAirportOnly =
-    allowedTripTypes.length === 2 &&
-    allowedTripTypes.includes("arrival") &&
-    allowedTripTypes.includes("departure");
-
-  const getLabel = (optionValue: TripType) => {
-    if (isAirportOnly && airportLabelKey[optionValue]) {
-      return tSearchBar(airportLabelKey[optionValue]!);
-    }
-    return t(tripTypeLabelKey[optionValue]);
-  };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card">
-      {availableOptions.map(({ value: optionValue, icon: Icon }, i) => {
-        const isSelected = value === optionValue;
-        return (
-          <button
-            key={optionValue}
-            onClick={() => onChange(optionValue)}
-            className={`flex w-full items-center justify-between px-4 py-3.5 text-start transition-colors ${
-              i > 0 ? "border-t border-border" : ""
-            } ${isSelected ? "bg-primary/15" : "hover:bg-muted"}`}
-          >
-            <div>
-              <p
-                className={`text-sm font-bold ${
-                  isSelected ? "text-brand" : "text-foreground"
-                }`}
-              >
-                {getLabel(optionValue)}
-              </p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                {t(tripTypeDescKey[optionValue])}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
+    <div>
+      <div className="grid grid-cols-2 gap-2">
+        {allowedTripTypes.map((type) => {
+          const Icon = icons[type];
+          const isSelected = value === type;
+          return (
+            <button
+              key={type}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => onChange(type)}
+              className={`flex min-h-14 items-center gap-3 rounded-2xl px-4 py-3 text-start leading-snug font-semibold transition-colors ${
+                isSelected
+                  ? "bg-night text-white dark:bg-gold dark:text-night"
+                  : "bg-muted hover:bg-secondary"
+              }`}
+            >
               <Icon
-                className={`h-4 w-4 ${
-                  isSelected ? "text-brand" : "text-muted-foreground/70"
+                className={`h-5 w-5 shrink-0 ${
+                  isSelected ? "text-gold dark:text-night" : "text-brand"
                 }`}
               />
-              {isSelected ? (
-                <ChevronDown className="h-4 w-4 text-muted-foreground" />
-              ) : (
-                <ChevronRight className="h-4 w-4 text-muted-foreground/70 rtl:rotate-180" />
-              )}
-            </div>
-          </button>
-        );
-      })}
+              <span className="min-w-0 wrap-break-word">
+                {t(tripTypeLabelKey[type])}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {value && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          {t(`${tripTypeLabelKey[value]}Desc`)}
+        </p>
+      )}
     </div>
   );
 }

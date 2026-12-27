@@ -238,11 +238,11 @@
   },
   "SignInBanner": {
     "eyebrow": "Więcej korzyści dla członków",
-    "titleLine1": "Zaloguj się i oszczędzaj",
+    "titleLine1": "Zarezerwuj pierwszą limuzynę i oszczędzaj",
     "titlePercent": "10%",
-    "description": "Załóż konto lub zaloguj się, aby aktywować kod WELCOME10 — 10% zniżki na pierwszą rezerwację limuzyny.",
+    "description": "Wpisz kod WELCOME10 przy płatności i odbierz 10% zniżki na pierwszą rezerwację limuzyny.",
     "useCodeLabel": "Użyj kodu",
-    "createAccount": "Załóż konto",
+    "bookCar": "Zarezerwuj auto",
     "signIn": "Zaloguj się",
     "copied": "Skopiowano"
   },
@@ -390,7 +390,8 @@
     "searchFailed": "Wyszukiwanie miejsc jest teraz niedostępne. Wybierz miejsce na mapie.",
     "hour": "Godzina",
     "minute": "Minuty",
-    "airportName": "Lotnisko {city}"
+    "airportName": "Lotnisko {city}",
+    "moveMapHint": "Przesuń mapę, aż pinezka znajdzie się w wybranym miejscu"
   },
   "HeroLimousine": {
     "tagline": "Wynajem limuzyny z prywatnym kierowcą · w dzień i w nocy",
@@ -576,13 +577,25 @@
         "name": "Marsa Matruh",
         "subtitle": "Piaszczyste plaże"
       },
-      "elGouna": {
-        "name": "El Guna",
-        "subtitle": "Kurorty Morza Czerwonego"
+      "luxor": {
+        "name": "Luksor",
+        "subtitle": "Świątynie i Dolina Królów"
       },
-      "elDabaa": {
-        "name": "El Dabaa",
-        "subtitle": "Północno-zachodnie wybrzeże"
+      "aswan": {
+        "name": "Asuan",
+        "subtitle": "Nil i Nubia"
+      },
+      "hurghada": {
+        "name": "Hurghada",
+        "subtitle": "Plaże Morza Czerwonego"
+      },
+      "sharmElSheikh": {
+        "name": "Szarm el-Szejk",
+        "subtitle": "Nurkowanie i rafy koralowe"
+      },
+      "dahab": {
+        "name": "Dahab",
+        "subtitle": "Morze i góry"
       }
     },
     "when": "Kiedy podróżujesz?",

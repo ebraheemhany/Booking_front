@@ -3,11 +3,16 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Mail, Phone } from "lucide-react";
-import { FaApplePay, FaCcMastercard, FaCcVisa, FaWhatsapp } from "react-icons/fa6";
+import {
+  FaApplePay,
+  FaCcMastercard,
+  FaCcVisa,
+  FaWhatsapp,
+} from "react-icons/fa6";
 import logo from "@/public/image/logo.png";
 import ThemeToggle from "@/component_items/ThemeToggle";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import { CARD_PAYMENT_READY, SITE, whatsappUrl } from "@/lib/site";
+import { AUTH_READY, CARD_PAYMENT_READY, SITE, whatsappUrl } from "@/lib/site";
 import { SocialLinks } from "./SocialLinks";
 
 const languageOptions = [
@@ -103,7 +108,7 @@ export const Footer = () => {
                 {t("description")}
               </p>
             </div>
-            <div className="mt-4 empty:hidden">
+            <div className="mt-4">
               <SocialLinks />
             </div>
           </div>
@@ -127,16 +132,20 @@ export const Footer = () => {
           </FooterColumn>
 
           <FooterColumn title={t("accountTitle")}>
-            <li>
-              <Link href="/feature/login" className={linkClass}>
-                {t("signIn")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/feature/register" className={linkClass}>
-                {t("createAccount")}
-              </Link>
-            </li>
+            {AUTH_READY && (
+              <>
+                <li>
+                  <Link href="/feature/login" className={linkClass}>
+                    {t("signIn")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/feature/register" className={linkClass}>
+                    {t("createAccount")}
+                  </Link>
+                </li>
+              </>
+            )}
             <li>
               <Link href="/feature/profile_page" className={linkClass}>
                 {t("myProfile")}

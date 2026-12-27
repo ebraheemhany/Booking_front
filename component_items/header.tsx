@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Globe, Menu } from "lucide-react";
 import logo from "@/public/image/logo.png";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { AUTH_READY } from "@/lib/site";
 import { useCurrency } from "./context/CurrencyContext";
 import LanguageCurrencyModal from "./LanguageCurrencyModal";
 import SideMenu from "./sideMenu";
@@ -177,10 +178,10 @@ export default function Header() {
           </button>
 
           <Link
-            href="/feature/login"
-            className="flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
+            href={AUTH_READY ? "/feature/login" : "/feature/BookingPage"}
+            className="flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold whitespace-nowrap max-[400px]:px-3 max-[400px]:text-xs text-primary-foreground transition-colors hover:bg-primary/85"
           >
-            {tMenu("login")}
+            {tMenu(AUTH_READY ? "login" : "bookingPage")}
           </Link>
 
           <SideMenu

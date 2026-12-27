@@ -51,6 +51,23 @@ export function getTripQuote(
   };
 }
 
+/** الكيلومترات اللي سعر المشوار شاملها، والإيجار اليومي مالوش حد هنا */
+export function getExtraKm(
+  car: Pick<CarCardData, "pricing">,
+  trip: Pick<TripDetailsData, "tripType" | "pointA" | "pointB">,
+  distanceKm: number | null,
+): { km: number; included: number } | null {
+  const included = car.pricing.private?.kmIncluded;
+  if (
+    included === undefined ||
+    distanceKm === null ||
+    distanceKm <= included ||
+    getPriceBasis(trip) === "dailyRental"
+  )
+    return null;
+  return { km: distanceKm, included };
+}
+
 export function getPriceBasis({
   tripType,
   pointA,

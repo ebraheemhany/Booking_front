@@ -6,11 +6,12 @@ import L from "leaflet";
 import type { LocationValue } from "@/component_items/search/LocationPicker";
 
 interface FitBoundsOnRouteProps {
-  pointA: LocationValue;
-  pointB: LocationValue;
-  routePath?: [number, number][] | null;
+  pointA: LocationValue | null;
+  pointB: LocationValue | null;
+  routePath: [number, number][] | null;
 }
 
+/** بيظبط الخريطة على المسار، أو على النقطة الوحيدة لو التانية لسه ماتحددتش */
 export function FitBoundsOnRoute({
   pointA,
   pointB,
@@ -19,32 +20,30 @@ export function FitBoundsOnRoute({
   const map = useMap();
 
   useEffect(() => {
-    const fitRoute = () => {
+    const points = [pointA, pointB].flatMap((p): [number, number][] =>
+      p ? [[p.lat, p.lng]] : [],
+    );
+    if (points.length === 0) return;
+
+    const fit = () => {
       const container = map.getContainer();
       if (container.clientWidth === 0 || container.clientHeight === 0) return;
 
-      map.invalidateSize({ pan: false }); // تأكيد إضافي على الحجم الصح
-      const validRoutePath = routePath?.filter(
-        ([lat, lng]) =>
-          Number.isFinite(lat) &&
-          Number.isFinite(lng) &&
-          Math.abs(lat) <= 90 &&
-          Math.abs(lng) <= 180,
-      );
-      const bounds = validRoutePath?.length
-        ? L.latLngBounds(validRoutePath)
-        : L.latLngBounds([pointA.lat, pointA.lng], [pointB.lat, pointB.lng]);
-
-      if (!bounds.isValid()) return;
-
-      map.fitBounds(bounds, {
-        padding: [32, 32],
-        maxZoom: 10,
+      map.invalidateSize({ pan: false });
+      if (points.length === 1) {
+        map.setView(points[0], 11);
+        return;
+      }
+      map.fitBounds(L.latLngBounds([...points, ...(routePath ?? [])]), {
+        // مساحة فوق للدبابيس وكارت المسافة
+        paddingTopLeft: [48, 96],
+        paddingBottomRight: [48, 48],
+        maxZoom: 15,
       });
     };
 
-    const timer = setTimeout(fitRoute, 150);
-    const resizeObserver = new ResizeObserver(fitRoute);
+    const timer = setTimeout(fit, 150);
+    const resizeObserver = new ResizeObserver(fit);
     resizeObserver.observe(map.getContainer());
 
     return () => {

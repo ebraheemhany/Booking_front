@@ -67,7 +67,7 @@ export function DestinationPicker({ value, onChange }: DestinationPickerProps) {
 
       <PopoverContent
         align="start"
-        className="w-96 border-border bg-card p-0 text-foreground"
+        className="max-h-(--available-height) w-96 max-w-[calc(100vw-1rem)] overflow-y-auto border-border bg-card p-0 text-foreground"
       >
         <div className="border-b border-border p-4">
           <p className="mb-3 text-sm font-bold">{t("whereTo")}</p>

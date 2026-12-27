@@ -238,11 +238,11 @@
   },
   "SignInBanner": {
     "eyebrow": "Más ventajas para miembros",
-    "titleLine1": "Inicia sesión y ahorra",
+    "titleLine1": "Reserva tu primera limusina y ahorra",
     "titlePercent": "10 %",
-    "description": "Crea una cuenta o inicia sesión para canjear el código WELCOME10: un 10 % de descuento en tu primera reserva de limusina.",
+    "description": "Introduce el código WELCOME10 al pagar y obtén un 10 % de descuento en tu primera reserva de limusina.",
     "useCodeLabel": "Utiliza el código",
-    "createAccount": "Crear una cuenta",
+    "bookCar": "Reservar coche",
     "signIn": "Iniciar sesión",
     "copied": "Copiado"
   },
@@ -390,7 +390,8 @@
     "searchFailed": "La búsqueda de lugares no está disponible ahora. Elige el lugar en el mapa.",
     "hour": "Hora",
     "minute": "Minutos",
-    "airportName": "Aeropuerto de {city}"
+    "airportName": "Aeropuerto de {city}",
+    "moveMapHint": "Mueve el mapa hasta que el marcador esté en tu lugar"
   },
   "HeroLimousine": {
     "tagline": "Alquiler de limusinas con conductor privado · Día y noche",
@@ -576,13 +577,25 @@
         "name": "Marsa Matruh",
         "subtitle": "Playas de arena"
       },
-      "elGouna": {
-        "name": "El Gouna",
-        "subtitle": "Resorts del Mar Rojo"
+      "luxor": {
+        "name": "Luxor",
+        "subtitle": "Templos y Valle de los Reyes"
       },
-      "elDabaa": {
-        "name": "El Dabaa",
-        "subtitle": "Costa Noroeste"
+      "aswan": {
+        "name": "Asuán",
+        "subtitle": "El Nilo y Nubia"
+      },
+      "hurghada": {
+        "name": "Hurgada",
+        "subtitle": "Playas del Mar Rojo"
+      },
+      "sharmElSheikh": {
+        "name": "Sharm el-Sheij",
+        "subtitle": "Buceo y arrecifes de coral"
+      },
+      "dahab": {
+        "name": "Dahab",
+        "subtitle": "Mar y montaña"
       }
     },
     "when": "¿Cuándo viajas?",

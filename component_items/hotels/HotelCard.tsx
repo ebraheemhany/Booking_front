@@ -50,7 +50,7 @@ export interface HotelCardData {
   specs: HotelSpecs;
 }
 
-const roomTypeLabelKey: Record<RoomType, string> = {
+export const roomTypeLabelKey: Record<RoomType, string> = {
   hotel: "roomTypeHotel",
   apartment: "roomTypeApartment",
   studio: "roomTypeStudio",

@@ -35,8 +35,8 @@ export function HotelDetailsView({ hotel }: { hotel: HotelDetails }) {
       />
       <p className="mt-3 text-sm text-muted-foreground">
         {locale === "ar"
-          ? "الصور للوجهة. اطلب صور الغرف عبر واتساب قبل الحجز."
-          : "Photos show the destination. Ask us on WhatsApp for room photos before you book."}
+          ? "الصور للوجهة والأسعار تقديرية. نرسل لك اسم المكان وصور الغرف ونؤكد السعر النهائي عبر واتساب قبل الدفع."
+          : "Photos show the destination and prices are estimates. We send you the property name and room photos, and confirm the final price on WhatsApp before you pay."}
       </p>
 
       <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">

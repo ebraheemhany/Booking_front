@@ -16,6 +16,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
+import { useCurrentPlace } from "@/hooks/useCurrentPlace";
+import { usePlaceSearch } from "@/hooks/usePlaceSearch";
 import { reverseGeocode } from "@/lib/geo";
 import type { RootState } from "@/store/store";
 import { MapPickerDialog } from "./MapPickerDialog";
@@ -31,6 +33,8 @@ interface LocationPickerProps {
   onChange: (value: LocationValue) => void;
   placeholder?: string;
   label?: string;
+  /** من غير أيقونة وبخط أكبر، لما الخانة يبقى ليها علامة جنبها */
+  plain?: boolean;
 }
 
 export function LocationPicker({
@@ -38,6 +42,7 @@ export function LocationPicker({
   onChange,
   placeholder,
   label,
+  plain = false,
 }: LocationPickerProps) {
   const t = useTranslations("SearchBar");
   const locale = useLocale();
@@ -46,67 +51,22 @@ export function LocationPicker({
   );
   const [open, setOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [locating, setLocating] = useState(false);
-  const [locationError, setLocationError] = useState<string | null>(null);
-  const [places, setPlaces] = useState<LocationValue[]>([]);
-  const [searching, setSearching] = useState(false);
-
-  const handleSearch = async (e: React.FormEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const text = query.trim();
-    if (text.length < 2 || searching) return;
-    setSearching(true);
-    setLocationError(null);
-    try {
-      const res = await fetch(
-        `/api/geocode?q=${encodeURIComponent(text)}&locale=${locale}`,
-      );
-      if (!res.ok) throw new Error(`Geocode failed: ${res.status}`);
-      const { results = [] }: { results?: LocationValue[] } = await res.json();
-      setPlaces(results);
-      if (results.length === 0) setLocationError(t("noPlaces"));
-    } catch {
-      setPlaces([]);
-      setLocationError(t("searchFailed"));
-    } finally {
-      setSearching(false);
-    }
-  };
+  const { query, setQuery, places, searching, error, submit, clear } =
+    usePlaceSearch();
+  const { locate, locating, locationError } = useCurrentPlace();
+  const message = error ?? locationError;
 
   const handleSelectPlace = (place: LocationValue) => {
     onChange(place);
-    setPlaces([]);
-    setQuery("");
+    clear();
     setOpen(false);
   };
 
-  const handleUseCurrentLocation = () => {
-    if (!navigator.geolocation) {
-      setLocationError(t("locationNotSupported"));
-      return;
-    }
-    setLocating(true);
-    setLocationError(null);
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const { latitude, longitude } = pos.coords;
-        const address = await reverseGeocode(
-          { lat: latitude, lng: longitude },
-          locale,
-        );
-        onChange({ address, lat: latitude, lng: longitude });
-        setLocating(false);
-        setOpen(false);
-      },
-      () => {
-        setLocationError(t("locationDenied"));
-        setLocating(false);
-      },
-      { enableHighAccuracy: true, timeout: 10000 },
-    );
-  };
+  const handleUseCurrentLocation = () =>
+    locate(async (point) => {
+      onChange({ address: await reverseGeocode(point, locale), ...point });
+      setOpen(false);
+    });
 
   const handleMapConfirm = (loc: LocationValue) => {
     onChange(loc);
@@ -122,12 +82,18 @@ export function LocationPicker({
             open ? "ring-2 ring-inset ring-primary" : ""
           }`}
         >
-          <MapPin className="h-4 w-4 shrink-0 text-muted-foreground/70" />
+          {!plain && (
+            <MapPin className="h-4 w-4 shrink-0 text-muted-foreground/70" />
+          )}
           <div className="min-w-0 flex-1">
-            <p className="mb-0.5 truncate text-[11px] text-muted-foreground">
+            <p
+              className={`mb-0.5 truncate text-muted-foreground ${plain ? "text-sm" : "text-[11px]"}`}
+            >
               {label || t("destination")}
             </p>
-            <p className="line-clamp-2 text-xs font-bold leading-snug text-foreground">
+            <p
+              className={`line-clamp-2 font-bold leading-snug text-foreground ${plain ? "text-base" : "text-xs"}`}
+            >
               {value?.address || placeholder || t("destinationPlaceholder")}
             </p>
           </div>
@@ -135,11 +101,15 @@ export function LocationPicker({
 
         <PopoverContent
           align="start"
-          className="w-80 border-border bg-card p-0 text-foreground"
+          className="max-h-(--available-height) w-88 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-2xl border-border bg-card p-0 text-foreground"
         >
           <div className="border-b border-border p-3">
             <form
-              onSubmit={handleSearch}
+              onSubmit={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                submit();
+              }}
               className="flex items-center gap-2 rounded-lg bg-muted py-1.5 pe-1.5 ps-3"
             >
               <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -156,11 +126,15 @@ export function LocationPicker({
                 aria-label={t("searchPlace")}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground transition-opacity disabled:opacity-40"
               >
-                <Search className={`h-4 w-4 ${searching ? "animate-pulse" : ""}`} />
+                <Search
+                  className={`h-4 w-4 ${searching ? "animate-pulse" : ""}`}
+                />
               </button>
             </form>
-            {locationError && (
-              <p className="mt-2 text-xs text-destructive">{locationError}</p>
+            {message && (
+              <p role="alert" className="mt-2 text-xs text-destructive">
+                {message}
+              </p>
             )}
           </div>
 
@@ -219,6 +193,7 @@ export function LocationPicker({
         open={mapOpen}
         onOpenChange={setMapOpen}
         initialLocation={value}
+        title={label}
         onConfirm={handleMapConfirm}
       />
     </>

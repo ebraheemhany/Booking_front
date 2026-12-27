@@ -11,6 +11,20 @@ import type { HotelDetails } from "./hotels/HotelCard";
 import { mockHotelDetails } from "./hotels/mockHotelDetails";
 import { SectionHeader } from "./SectionHeader";
 
+/** الصفحة الرئيسية بتعرض سبع وجهات، والباقي في صفحة الإقامات */
+const FEATURED = [
+  "cairo",
+  "luxor",
+  "aswan",
+  "hurghada",
+  "giza",
+  "alexandria",
+  "dahab",
+];
+const featuredStays = mockHotelDetails.filter(({ locationKey }) =>
+  FEATURED.includes(locationKey),
+);
+
 interface DestinationPanelProps {
   hotel: HotelDetails;
   active: boolean;
@@ -137,7 +151,7 @@ export function DestinationsSection() {
           }
         />
         <ul className="flex h-[47rem] flex-col gap-2 lg:h-[38rem] lg:flex-row lg:gap-3">
-          {mockHotelDetails.map((hotel) => (
+          {featuredStays.map((hotel) => (
             <DestinationPanel
               key={hotel.id}
               hotel={hotel}

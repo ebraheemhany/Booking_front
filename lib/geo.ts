@@ -8,6 +8,26 @@ export interface RouteResult {
   path: [number, number][];
 }
 
+/** بيشيل الأجزاء الفاضية والمكررة من العنوان */
+export const uniqueParts = (parts: (string | undefined)[]): string[] => [
+  ...new Set(parts.map((part) => part?.trim() ?? "").filter(Boolean)),
+];
+
+/**
+ * عنوان Nominatim طويل: "شارع، قسم، حي، مدينة، 11712، مصر".
+ * بنسيب أول 3 أجزاء والمدينة، من غير الرمز البريدي والدولة.
+ */
+export function shortAddress(displayName: string): string {
+  const parts = displayName.split(/[,،]/);
+  const local = uniqueParts(
+    parts.slice(0, Math.max(1, parts.length - 1)),
+  ).filter((part) => !/^[\d٠-٩]+$/.test(part));
+  const kept =
+    local.length > 4 ? [...local.slice(0, 3), local[local.length - 1]] : local;
+  if (kept.length === 0) return displayName;
+  return kept.join(/[\u0600-\u06FF]/.test(displayName) ? "، " : ", ");
+}
+
 /** يحوّل إحداثيات لعنوان مقروء بلغة المستخدم، ولو فشل يرجّع الإحداثيات نفسها */
 export async function reverseGeocode(
   { lat, lng }: GeoPoint,
@@ -20,7 +40,7 @@ export async function reverseGeocode(
     );
     if (!res.ok) return fallback;
     const data = await res.json();
-    return data.display_name ?? fallback;
+    return data.display_name ? shortAddress(data.display_name) : fallback;
   } catch {
     return fallback;
   }

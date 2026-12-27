@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/sheet";
 import logo from "@/public/image/logo.png";
 import { Link, usePathname } from "@/i18n/navigation";
+import { AUTH_READY } from "@/lib/site";
 import { SocialLinks } from "./SocialLinks";
 
 const navLinks = [
@@ -109,20 +110,24 @@ export default function SideMenu({
         </nav>
 
         <div className="mt-auto flex flex-col gap-3 p-6">
-          <Link
-            href="/feature/register"
-            onClick={close}
-            className="flex h-12 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
-          >
-            {t("createAccount")}
-          </Link>
-          <Link
-            href="/feature/login"
-            onClick={close}
-            className="flex h-12 items-center justify-center rounded-full border border-white/25 font-semibold transition-colors hover:border-gold hover:text-gold"
-          >
-            {t("login")}
-          </Link>
+          {AUTH_READY && (
+            <>
+              <Link
+                href="/feature/register"
+                onClick={close}
+                className="flex h-12 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
+              >
+                {t("createAccount")}
+              </Link>
+              <Link
+                href="/feature/login"
+                onClick={close}
+                className="flex h-12 items-center justify-center rounded-full border border-white/25 font-semibold transition-colors hover:border-gold hover:text-gold"
+              >
+                {t("login")}
+              </Link>
+            </>
+          )}
           <div className="mt-2 flex justify-center text-white/75">
             <SocialLinks />
           </div>

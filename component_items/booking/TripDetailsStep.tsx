@@ -11,7 +11,6 @@ import {
   ArrowUpDown,
   ChevronDown,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverContent,
@@ -29,13 +28,7 @@ import {
 } from "@/component_items/search/LocationPicker";
 import { airportKeys, type AirportKey } from "../airportData";
 import { useAirportLocation } from "@/hooks/useAirportLocation";
-import {
-  canContinueTrip,
-  changeTripType,
-  fitsCar,
-  getAirportKey,
-  isTripPast,
-} from "@/lib/trip";
+import { changeTripType, fitsCar, getAirportKey, isTripPast } from "@/lib/trip";
 
 export type TripType = "arrival" | "departure" | "private" | "dailyRental";
 
@@ -54,7 +47,6 @@ export interface TripDetailsData {
 interface TripDetailsStepProps {
   value: TripDetailsData;
   onChange: (value: TripDetailsData) => void;
-  onNext: () => void;
   allowedTripTypes?: TripType[];
   /** السيارة المختارة، عشان السعة وسعر الساعة */
   car?: CarCardData;
@@ -68,14 +60,13 @@ const pointLabelsByTripType: Record<TripType, { a: string; b: string }> = {
 };
 
 const dateTimeClass = (filled: boolean) =>
-  `flex flex-1 items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm hover:bg-muted ${
+  `flex min-h-14 min-w-0 flex-1 items-center gap-2.5 rounded-2xl bg-muted px-4 py-3 text-start transition-colors hover:bg-secondary ${
     filled ? "font-bold text-foreground" : "text-muted-foreground"
   }`;
 
 export function TripDetailsStep({
   value,
   onChange,
-  onNext,
   allowedTripTypes,
   car,
 }: TripDetailsStepProps) {
@@ -108,7 +99,7 @@ export function TripDetailsStep({
     : { a: "pointA", b: "pointB" };
 
   return (
-    <div className="flex h-full flex-col space-y-4">
+    <div className="space-y-6 rounded-3xl border border-border bg-card p-4 sm:p-6">
       <TripTypeSelector
         value={value.tripType}
         onChange={(tripType) =>
@@ -117,67 +108,68 @@ export function TripDetailsStep({
         allowedTripTypes={allowedTripTypes}
       />
 
-      <div className="space-y-4 rounded-xl border border-border bg-card p-4">
-        <div className="relative space-y-2">
+      {/* النقطتين على طريق واحد */}
+      <div className="relative rounded-2xl bg-muted">
+        <span
+          aria-hidden="true"
+          className="absolute start-[2.1875rem] top-13 bottom-13 border-s-2 border-dashed border-gold"
+        />
+        {isArrival ? (
+          <AirportPickerRow
+            label="A"
+            title={t(labels.a)}
+            value={value.pointA}
+            onChange={(key) => update({ pointA: airportLocation(key) })}
+          />
+        ) : (
+          <LocationPickerRow
+            label="A"
+            title={t(labels.a)}
+            value={value.pointA}
+            onChange={(loc) => update({ pointA: loc })}
+          />
+        )}
+        <div className="relative ms-17 me-4 border-t border-border">
           <button
             type="button"
             aria-label={t("swapPoints")}
             onClick={handleSwapPoints}
-            className=" hidden sm:absolute   sm:start-0 top-1/2 z-10 sm:flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:bg-muted"
+            className="absolute end-0 top-0 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-night text-gold transition-transform duration-300 hover:rotate-180 dark:bg-gold dark:text-night"
           >
-            <ArrowUpDown className="h-3.5 w-3.5" />
+            <ArrowUpDown className="h-5 w-5" />
           </button>
-
-          <div className="ps-0 sm:ps-9">
-            {isArrival ? (
-              <AirportPickerRow
-                label="A"
-                value={value.pointA}
-                onChange={(key) => update({ pointA: airportLocation(key) })}
-              />
-            ) : (
-              <LocationPickerRow
-                label="A"
-                title={t(labels.a)}
-                value={value.pointA}
-                onChange={(loc) => update({ pointA: loc })}
-              />
-            )}
-          </div>
-          <div className="ps-0  sm:ps-9 sm:mt-0 ">
-            {isDeparture ? (
-              <AirportPickerRow
-                label="B"
-                value={value.pointB}
-                onChange={(key) => update({ pointB: airportLocation(key) })}
-              />
-            ) : (
-              <LocationPickerRow
-                label="B"
-                title={t(labels.b)}
-                value={value.pointB}
-                onChange={(loc) => update({ pointB: loc })}
-              />
-            )}
-          </div>
         </div>
+        {isDeparture ? (
+          <AirportPickerRow
+            label="B"
+            title={t(labels.b)}
+            value={value.pointB}
+            onChange={(key) => update({ pointB: airportLocation(key) })}
+          />
+        ) : (
+          <LocationPickerRow
+            label="B"
+            title={t(labels.b)}
+            value={value.pointB}
+            onChange={(loc) => update({ pointB: loc })}
+          />
+        )}
+      </div>
 
+      <div className="space-y-3">
         <div>
-          <p className="mb-2 text-sm font-bold text-foreground/85">
-            {t("dateAndTime")}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <TimeWheelPicker
               value={value.time}
               onChange={(time) => update({ time })}
               placeholder={t("addTime")}
-              icon={<Clock className="h-4 w-4 text-muted-foreground" />}
+              icon={<Clock className="h-4 w-4 shrink-0 text-brand" />}
               className={dateTimeClass(value.time !== "")}
             />
 
             <Popover>
               <PopoverTrigger className={dateTimeClass(value.date !== null)}>
-                <CalendarDays className="h-4 w-4 text-muted-foreground" />
+                <CalendarDays className="h-4 w-4 shrink-0 text-brand" />
                 {value.date ? formatDate(value.date, locale) : t("addDate")}
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="start">
@@ -200,7 +192,7 @@ export function TripDetailsStep({
           />
         )}
 
-        <div className=" flex flex-col sm:flex-row gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row lg:max-xl:flex-col">
           <CounterField
             icon={Luggage}
             label={t("luggage")}
@@ -222,7 +214,7 @@ export function TripDetailsStep({
         {capacity && (
           <p
             role={tooManyForCar ? "alert" : undefined}
-            className={`text-xs ${
+            className={`text-sm ${
               tooManyForCar
                 ? "font-semibold text-destructive"
                 : "text-muted-foreground"
@@ -235,24 +227,22 @@ export function TripDetailsStep({
           </p>
         )}
         {isPast && (
-          <p role="alert" className="text-xs font-semibold text-destructive">
+          <p role="alert" className="text-sm font-semibold text-destructive">
             {t("timePassed")}
           </p>
         )}
       </div>
-
-      <div className="flex-1" />
-
-      <Button
-        onClick={onNext}
-        disabled={!canContinueTrip(value, capacity)}
-        className="h-12 w-full bg-primary font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
-      >
-        {t("next")}
-      </Button>
     </div>
   );
 }
+
+const PointMark = ({ label }: { label: "A" | "B" }) => (
+  <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-bold text-night">
+    {label}
+  </span>
+);
+
+const rowClass = "relative flex min-h-20 items-center rounded-2xl ps-4";
 
 function LocationPickerRow({
   label,
@@ -266,11 +256,11 @@ function LocationPickerRow({
   onChange: (v: LocationValue) => void;
 }) {
   return (
-    <div className="flex items-center overflow-hidden rounded-xl border border-border ps-3">
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
-        {label}
-      </span>
-      <LocationPicker value={value} onChange={onChange} label={title} />
+    <div className={rowClass}>
+      <PointMark label={label} />
+      <div className="flex min-w-0 flex-1 self-stretch pe-14 *:rounded-2xl">
+        <LocationPicker value={value} onChange={onChange} label={title} plain />
+      </div>
     </div>
   );
 }
@@ -278,58 +268,59 @@ function LocationPickerRow({
 // حقل اختيار مطار من قائمة — بديل LocationPickerRow لما النقطة تمثل مطار
 function AirportPickerRow({
   label,
+  title,
   value,
   onChange,
 }: {
   label: "A" | "B";
+  title: string;
   value: LocationValue | null;
   onChange: (key: AirportKey) => void;
 }) {
-  const tSearchBar = useTranslations("SearchBar");
+  const t = useTranslations("SearchBar");
   const [open, setOpen] = useState(false);
   const airport = getAirportKey(value);
 
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-border px-3 py-2.5">
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
-        {label}
-      </span>
-      <div className="min-w-0 flex-1">
-        <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger className="flex w-full items-center justify-between text-sm text-foreground">
-            <span className="truncate">
-              {airport
-                ? tSearchBar(`airports.${airport}`)
-                : (value?.address ?? tSearchBar("airportPlaceholder"))}
+    <div className={rowClass}>
+      <PointMark label={label} />
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger className="flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-2xl px-4 pe-18 text-start">
+          <span className="min-w-0">
+            <span className="mb-0.5 block text-sm text-muted-foreground">
+              {title}
             </span>
-            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-          </PopoverTrigger>
-          <PopoverContent
-            align="start"
-            className="w-72 border-border bg-card p-0 text-foreground"
-          >
-            <div className="flex flex-col divide-y divide-border">
-              {airportKeys.map((key) => {
-                const isSelected = airport === key;
-                return (
-                  <button
-                    key={key}
-                    onClick={() => {
-                      onChange(key);
-                      setOpen(false);
-                    }}
-                    className={`px-4 py-3 text-start text-sm transition-colors hover:bg-muted ${
-                      isSelected ? "font-bold text-brand" : "text-foreground/85"
-                    }`}
-                  >
-                    {tSearchBar(`airports.${key}`)}
-                  </button>
-                );
-              })}
-            </div>
-          </PopoverContent>
-        </Popover>
-      </div>
+            <span className="flex items-center gap-2 font-bold">
+              <span className="truncate">
+                {airport
+                  ? t("airportName", { city: t(`airports.${airport}`) })
+                  : (value?.address ?? t("airportPlaceholder"))}
+              </span>
+              <ChevronDown className="h-4 w-4 shrink-0 text-brand" />
+            </span>
+          </span>
+        </PopoverTrigger>
+        <PopoverContent
+          align="start"
+          className="max-h-(--available-height) w-72 gap-0 overflow-y-auto rounded-2xl border-border bg-card p-2 text-foreground"
+        >
+          {airportKeys.map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => {
+                onChange(key);
+                setOpen(false);
+              }}
+              className={`rounded-xl px-4 py-3 text-start transition-colors hover:bg-muted ${
+                airport === key ? "bg-muted font-bold text-brand" : ""
+              }`}
+            >
+              {t("airportName", { city: t(`airports.${key}`) })}
+            </button>
+          ))}
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }

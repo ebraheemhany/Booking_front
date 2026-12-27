@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useDispatch, useStore } from "react-redux";
+import { Search } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { AirportSearchBar } from "@/component_items/AirportSearchBar";
 import type { AirportKey } from "@/component_items/airportData";
@@ -20,7 +22,7 @@ import type { CarCardData } from "@/component_items/cars/CarCard";
 import { mockCars } from "@/data/mockCars";
 import { useAirportLocation } from "@/hooks/useAirportLocation";
 import { clampHours, getTripQuote, MAX_HOURS, MIN_HOURS } from "@/lib/pricing";
-import { ALL_TRIP_TYPES, changeTripType, isTripComplete } from "@/lib/trip";
+import { ALL_TRIP_TYPES, changeTripType } from "@/lib/trip";
 import { setBookingData } from "@/store/slices/bookingSlice";
 import type { AppDispatch, RootState } from "@/store/store";
 import type { FiltersState } from "./FiltersSheet";
@@ -60,12 +62,12 @@ export function TripSearch({
   showAirportField = true,
   preset,
 }: TripSearchProps) {
+  const t = useTranslations("SearchBar");
   const dispatch = useDispatch<AppDispatch>();
   const store = useStore<RootState>();
   const router = useRouter();
   const airportLocation = useAirportLocation();
   const resultsRef = useRef<HTMLDivElement>(null);
-  const [mobileView, setMobileView] = useState<"form" | "map">("form");
 
   const [filters, setFilters] = useState<FiltersState>({
     carCategory: "all",
@@ -171,31 +173,23 @@ export function TripSearch({
         />
       </div>
 
-      <div className="container-page relative z-10 -mt-12 lg:hidden">
-        <div className={mobileView === "map" ? "block" : "hidden"}>
-          <TripMapPanel
-            tripType={trip.tripType}
-            pointA={trip.pointA}
-            pointB={trip.pointB}
-            passengers={trip.passengers}
-            onNext={() => {
-              setMobileView("form");
-              showResults();
-            }}
-            onBack={() => setMobileView("form")}
-          />
-        </div>
-
-        <div className={mobileView === "form" ? "block" : "hidden"}>
-          <TripDetailsStep
-            value={trip}
-            onChange={setTrip}
-            onNext={() => {
-              if (isTripComplete(trip)) setMobileView("map");
-            }}
-            allowedTripTypes={allowedTripTypes}
-          />
-        </div>
+      <div className="container-page relative z-10 -mt-12 space-y-4 lg:hidden">
+        <TripDetailsStep
+          value={trip}
+          onChange={setTrip}
+          allowedTripTypes={allowedTripTypes}
+        />
+        {trip.pointA && trip.pointB && (
+          <TripMapPanel pointA={trip.pointA} pointB={trip.pointB} />
+        )}
+        <button
+          type="button"
+          onClick={showResults}
+          className="flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-primary text-lg font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
+        >
+          <Search className="h-5 w-5" />
+          {t("search")}
+        </button>
       </div>
 
       <div ref={resultsRef} className="scroll-mt-18">

@@ -7,6 +7,7 @@ import { Camera, KeyRound, User } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { AUTH_READY } from "@/lib/site";
 import { toAvatar } from "@/lib/photo";
 import { clearBookingData } from "@/store/slices/bookingSlice";
 import { clearBookings, getBookingStatus } from "@/store/slices/bookingsSlice";
@@ -119,20 +120,22 @@ export default function ProfilePage() {
       <PersonalInfoSection />
       <AddressesSection />
 
-      <SectionCard title={t("securityTitle")}>
-        <div className="flex items-center justify-between gap-3">
-          <p className="flex items-center gap-3 text-sm font-semibold">
-            <KeyRound className="h-4 w-4 text-brand" />
-            {t("password")}
-          </p>
-          <Link
-            href="/feature/Forget_Password"
-            className="text-sm font-semibold text-brand hover:underline"
-          >
-            {t("changePassword")}
-          </Link>
-        </div>
-      </SectionCard>
+      {AUTH_READY && (
+        <SectionCard title={t("securityTitle")}>
+          <div className="flex items-center justify-between gap-3">
+            <p className="flex items-center gap-3 text-sm font-semibold">
+              <KeyRound className="h-4 w-4 text-brand" />
+              {t("password")}
+            </p>
+            <Link
+              href="/feature/Forget_Password"
+              className="text-sm font-semibold text-brand hover:underline"
+            >
+              {t("changePassword")}
+            </Link>
+          </div>
+        </SectionCard>
+      )}
 
       <section className="flex flex-col gap-4 rounded-2xl border border-dashed border-border p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>

@@ -238,11 +238,11 @@
   },
   "SignInBanner": {
     "eyebrow": "Mitglieder sparen mehr",
-    "titleLine1": "Melden Sie sich an und sparen Sie",
+    "titleLine1": "Erste Limousine buchen und sparen",
     "titlePercent": "10 %",
-    "description": "Erstellen Sie ein Konto oder melden Sie sich an, um den Code WELCOME10 freizuschalten – 10 % Rabatt auf Ihre erste Limousinenbuchung.",
+    "description": "Geben Sie beim Bezahlen den Code WELCOME10 ein und erhalten Sie 10 % Rabatt auf Ihre erste Limousinenbuchung.",
     "useCodeLabel": "Code verwenden",
-    "createAccount": "Konto erstellen",
+    "bookCar": "Auto buchen",
     "signIn": "Anmelden",
     "copied": "Kopiert"
   },
@@ -390,7 +390,8 @@
     "searchFailed": "Die Ortssuche ist gerade nicht verfügbar. Bitte wählen Sie den Ort auf der Karte.",
     "hour": "Stunde",
     "minute": "Minuten",
-    "airportName": "Flughafen {city}"
+    "airportName": "Flughafen {city}",
+    "moveMapHint": "Verschieben Sie die Karte, bis die Nadel auf Ihrem Ort steht"
   },
   "HeroLimousine": {
     "tagline": "Limousinenvermietung mit privatem Fahrer · rund um die Uhr",
@@ -576,13 +577,25 @@
         "name": "Marsa Matruh",
         "subtitle": "Sandstrände"
       },
-      "elGouna": {
-        "name": "El Gouna",
-        "subtitle": "Resorts am Roten Meer"
+      "luxor": {
+        "name": "Luxor",
+        "subtitle": "Tempel und Tal der Könige"
       },
-      "elDabaa": {
-        "name": "El Dabaa",
-        "subtitle": "Nordwestküste"
+      "aswan": {
+        "name": "Assuan",
+        "subtitle": "Nil und Nubien"
+      },
+      "hurghada": {
+        "name": "Hurghada",
+        "subtitle": "Strände am Roten Meer"
+      },
+      "sharmElSheikh": {
+        "name": "Scharm El-Scheich",
+        "subtitle": "Tauchen und Korallenriffe"
+      },
+      "dahab": {
+        "name": "Dahab",
+        "subtitle": "Meer und Berge"
       }
     },
     "when": "Wann reisen Sie?",

@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { redirect } from "@/i18n/navigation";
+import { AUTH_READY } from "@/lib/site";
+
 export default async function AuthLayout({
   children,
   params,
@@ -10,6 +13,7 @@ export default async function AuthLayout({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (!AUTH_READY) redirect({ href: "/feature/BookingPage", locale });
   const t = await getTranslations("NightsHero");
 
   return (

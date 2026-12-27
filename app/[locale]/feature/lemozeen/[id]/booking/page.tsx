@@ -12,14 +12,15 @@ import {
   type TripDetailsData,
 } from "@/component_items/booking/TripDetailsStep";
 import { BookingReviewStep } from "@/component_items/booking/BookingReviewStep";
-import { SelectedCarBar } from "@/component_items/booking/SelectedCarBar";
+import { BookingCarStage } from "@/component_items/booking/BookingCarStage";
+import { TripSummaryBar } from "@/component_items/booking/TripSummaryBar";
 import type { CarCardData } from "@/component_items/cars/CarCard";
 import { mockCars } from "@/data/mockCars";
 
 import type { AppDispatch, RootState } from "@/store/store";
 import { setBookingData } from "@/store/slices/bookingSlice";
 import { useAirportLocation } from "@/hooks/useAirportLocation";
-import { clampHours, getTripQuote } from "@/lib/pricing";
+import { clampHours } from "@/lib/pricing";
 import {
   AIRPORT_TRIP_TYPES,
   ALL_TRIP_TYPES,
@@ -53,7 +54,6 @@ export default function BookingPage() {
       : changeTripType(saved, "arrival", airportLocation("cai"));
   });
 
-  const [mobileView, setMobileView] = useState<"form" | "map">("form");
   const [stage, setStage] = useState<BookingStage>("trip");
   const [distanceKm, setDistanceKm] = useState<number | null>(null);
   const router = useRouter();
@@ -74,18 +74,6 @@ export default function BookingPage() {
   const openReview = () => {
     setStage("review");
     window.scrollTo({ top: 0 });
-  };
-
-  const handleFormNext = () => {
-    if (!canContinue) return;
-
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-
-    if (isDesktop) {
-      openReview();
-    } else {
-      setMobileView("map");
-    }
   };
 
   const handleConfirmBooking = () => {
@@ -116,51 +104,44 @@ export default function BookingPage() {
     );
   }
 
-  if (stage === "review") {
-    return (
-      <div className="container-page py-8 md:py-12">
-        <BookingReviewStep
-          tripData={tripData}
-          car={selectedCar}
-          distanceKm={distanceKm}
-          onConfirm={handleConfirmBooking}
-          onBack={() => setStage("trip")}
-        />
-      </div>
-    );
-  }
-
   return (
-    <div className="container-page space-y-6 py-8 md:py-12">
-      <h1 className="sr-only">{t("confirmBooking")}</h1>
-      <SelectedCarBar
-        car={selectedCar.specs}
-        price={getTripQuote(selectedCar, tripData).total}
-      />
-      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[1fr_480px]">
-        <div className={mobileView === "map" ? "block" : "hidden lg:block"}>
-          <TripMapPanel
-            tripType={tripData.tripType}
-            pointA={tripData.pointA}
-            pointB={tripData.pointB}
-            passengers={tripData.passengers}
-            onNext={openReview}
-            nextDisabled={!canContinue}
-            onBack={() => setMobileView("form")}
-            onDistanceCalculated={setDistanceKm}
+    <>
+      <BookingCarStage car={selectedCar.specs} />
+
+      {stage === "review" ? (
+        <div className="container-page py-8 md:py-12">
+          <BookingReviewStep
+            tripData={tripData}
+            car={selectedCar}
+            distanceKm={distanceKm}
+            onConfirm={handleConfirmBooking}
+            onBack={() => setStage("trip")}
           />
         </div>
-
-        <div className={mobileView === "form" ? "block" : "hidden lg:block"}>
+      ) : (
+        <div className="container-page grid grid-cols-1 gap-5 py-8 md:py-10 lg:grid-cols-2">
           <TripDetailsStep
             value={tripData}
             onChange={setTripData}
-            onNext={handleFormNext}
             allowedTripTypes={allowedTripTypes}
             car={selectedCar}
           />
+          <TripMapPanel
+            pointA={tripData.pointA}
+            pointB={tripData.pointB}
+            onDistanceCalculated={setDistanceKm}
+          />
+          <div className="lg:col-span-2">
+            <TripSummaryBar
+              car={selectedCar}
+              trip={tripData}
+              distanceKm={distanceKm}
+              canContinue={canContinue}
+              onNext={openReview}
+            />
+          </div>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 }

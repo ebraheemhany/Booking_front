@@ -13,7 +13,11 @@ import { whatsappUrl } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import type { AppDispatch, RootState } from "@/store/store";
 import { setStaySearchData } from "@/store/slices/staySearchSlice";
-import type { HotelDetails, RoomOption } from "./HotelCard";
+import {
+  roomTypeLabelKey,
+  type HotelDetails,
+  type RoomOption,
+} from "./HotelCard";
 import { useRouter } from "@/i18n/navigation";
 
 interface HotelBookingCardProps {
@@ -65,7 +69,7 @@ export function HotelBookingCard({
     <div className="rounded-2xl border border-border bg-card p-4">
       <h3 className="text-base font-bold text-foreground">{hotel.name[locale]}</h3>
       <p className="mt-1 text-xs text-muted-foreground">
-        {"★".repeat(hotel.stars)} {t("roomTypeHotel")}
+        {"★".repeat(hotel.stars)} {t(roomTypeLabelKey[hotel.roomType])}
       </p>
 
       <div className="mt-3 rounded-xl border border-border">

@@ -89,10 +89,10 @@ export function SignInBanner() {
             </button>
 
             <Link
-              href="/feature/register"
+              href="/feature/lemozeen"
               className="flex min-h-13 items-center gap-2 rounded-full bg-gold px-8 py-3 font-semibold text-night transition-opacity hover:opacity-90"
             >
-              {t("createAccount")}
+              {t("bookCar")}
               <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" />
             </Link>
           </div>

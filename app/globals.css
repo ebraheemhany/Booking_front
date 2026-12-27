@@ -242,10 +242,53 @@
   }
 }
 
-/* zoom bottun in map */
+/* الخريطة بألوان مسار */
+.leaflet-container {
+  background: var(--secondary);
+  font-family: var(--font-sans);
+}
+.map-tiles {
+  filter: grayscale(0.7) sepia(0.22) hue-rotate(140deg) saturate(0.75);
+}
+.dark .map-tiles {
+  filter: grayscale(1) invert(1) sepia(0.6) hue-rotate(148deg) saturate(1.5)
+    brightness(0.95);
+}
+
+/* دبوس على شكل نقطة: دهبي للبداية وكحلي للنهاية */
+.map-pin {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #0a2a33;
+  border-radius: 50% 50% 50% 0;
+  background: #dcb468;
+  color: #0a2a33;
+  box-shadow: 0 6px 14px rgb(10 42 51 / 0.4);
+  font: 700 16px var(--font-inter), sans-serif;
+  rotate: -45deg;
+}
+.map-pin > b {
+  rotate: 45deg;
+}
+.map-pin-b {
+  border-color: #dcb468;
+  background: #0a2a33;
+  color: #dcb468;
+}
 
 .leaflet-control-zoom {
+  overflow: hidden;
   border: none !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 6px 16px rgb(10 42 51 / 0.25) !important;
+}
+.leaflet-control-zoom a {
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 44px !important;
 }
 .leaflet-control-zoom a {
   background-color: var(--card) !important;

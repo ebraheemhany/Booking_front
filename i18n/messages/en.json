@@ -238,11 +238,11 @@
   },
   "SignInBanner": {
     "eyebrow": "Members get more",
-    "titleLine1": "Sign in and save",
+    "titleLine1": "Book your first limousine and save",
     "titlePercent": "10%",
-    "description": "Create an account or log in to redeem the code WELCOME10 — 10% off your first limousine reservation.",
+    "description": "Enter the code WELCOME10 at checkout for 10% off your first limousine booking.",
     "useCodeLabel": "Use the code",
-    "createAccount": "Create an Account",
+    "bookCar": "Book your car",
     "signIn": "Log In",
     "copied": "Copied"
   },
@@ -390,7 +390,8 @@
     "searchFailed": "Place search is not working right now. Please pick the place on the map.",
     "hour": "Hour",
     "minute": "Minutes",
-    "airportName": "{city} Airport"
+    "airportName": "{city} Airport",
+    "moveMapHint": "Move the map until the pin is on your place"
   },
   "HeroLimousine": {
     "tagline": "Limousine Rental with a Private Driver · Day and Night",
@@ -576,13 +577,25 @@
         "name": "Marsa Matrouh",
         "subtitle": "Sandy beaches"
       },
-      "elGouna": {
-        "name": "El Gouna",
-        "subtitle": "Red Sea resorts"
+      "luxor": {
+        "name": "Luxor",
+        "subtitle": "Temples and Valley of the Kings"
       },
-      "elDabaa": {
-        "name": "El Dabaa",
-        "subtitle": "North West Coast"
+      "aswan": {
+        "name": "Aswan",
+        "subtitle": "The Nile and Nubia"
+      },
+      "hurghada": {
+        "name": "Hurghada",
+        "subtitle": "Red Sea beaches"
+      },
+      "sharmElSheikh": {
+        "name": "Sharm El Sheikh",
+        "subtitle": "Diving and coral reefs"
+      },
+      "dahab": {
+        "name": "Dahab",
+        "subtitle": "Sea and mountains"
       }
     },
     "when": "When are you travelling?",

@@ -228,7 +228,7 @@ export function AiAssistant({ open, onClose }: AiAssistantProps) {
     const criteria = lastHotelSearchRef.current;
     dispatch(
       setStaySearchData({
-        destination: { key: hotel.location.ar, label: hotel.location.ar },
+        destination: { key: hotel.locationKey, label: hotel.location.ar },
         checkIn: criteria.checkIn ?? null,
         checkOut: criteria.checkOut ?? null,
         adults: criteria.adults ?? 2,

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
+import { shortAddress } from "@/lib/geo";
 
 interface NominatimPlace {
   display_name: string;
@@ -42,7 +43,7 @@ export async function GET(req: NextRequest) {
     }
 
     const results = ((await res.json()) as NominatimPlace[]).map((place) => ({
-      address: place.display_name,
+      address: shortAddress(place.display_name),
       lat: parseFloat(place.lat),
       lng: parseFloat(place.lon),
     }));
