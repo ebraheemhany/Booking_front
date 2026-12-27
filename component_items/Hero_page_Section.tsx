@@ -5,6 +5,8 @@ interface HeroSectionProps {
   title: string;
   description: string;
   image?: string;
+  /** زرار تحت الوصف */
+  action?: React.ReactNode;
 }
 
 /** رأس الصفحات الداخلية. شريط البحث بيطلع فوق حافته السفلية. */
@@ -13,6 +15,7 @@ export function HeroSection({
   title,
   description,
   image = "/image/car_2.webp",
+  action,
 }: HeroSectionProps) {
   return (
     <section className="relative isolate overflow-hidden bg-[#0b1e3d] pb-24 pt-14 text-white md:pb-28 md:pt-20">
@@ -34,6 +37,7 @@ export function HeroSection({
             {title}
           </h1>
           <p className="mt-4 leading-relaxed text-white/85">{description}</p>
+          {action && <div className="mt-6">{action}</div>}
         </div>
       </div>
     </section>

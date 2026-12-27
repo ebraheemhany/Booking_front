@@ -8,6 +8,7 @@ const paths = [
   "",
   "/feature/lemozeen",
   "/feature/fast-track",
+  "/feature/fast-track/packages",
   "/feature/stays",
   ...mockCars.map(({ specs }) => `/feature/lemozeen/${specs.id}`),
   ...mockHotelDetails.map(({ id }) => `/feature/stays/${id}`),

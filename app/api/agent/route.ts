@@ -123,7 +123,12 @@ const functionDeclarations: FunctionDeclaration[] = [
       properties: {
         path: {
           type: Type.STRING,
-          enum: ["/feature/lemozeen", "/feature/fast-track", "/feature/stays"],
+          enum: [
+            "/feature/lemozeen",
+            "/feature/fast-track",
+            "/feature/fast-track/packages",
+            "/feature/stays",
+          ],
         },
       },
       required: ["path"],

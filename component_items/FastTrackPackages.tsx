@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import {
   fastTrackCopy,
@@ -10,8 +10,8 @@ import {
 } from "@/data/fastTrackPackages";
 import { useContentLocale } from "@/hooks/useContentLocale";
 import { useConvertedPrice } from "@/hooks/useConvertedPrice";
+import { Link } from "@/i18n/navigation";
 import { whatsappUrl } from "@/lib/site";
-import { SectionHeader } from "./SectionHeader";
 
 function PackageCard({ item }: { item: FastTrackPackage }) {
   const locale = useContentLocale();
@@ -21,12 +21,12 @@ function PackageCard({ item }: { item: FastTrackPackage }) {
 
   return (
     <article
-      className={`flex flex-col rounded-2xl border bg-card p-6 ${
+      className={`flex flex-col rounded-2xl border bg-card p-6 shadow-xl shadow-black/5 ${
         item.featured ? "border-primary" : "border-border"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-xl font-bold">{item.name[locale]}</h3>
+        <h2 className="text-xl font-bold">{item.name[locale]}</h2>
         {item.featured && (
           <span className="rounded-md bg-primary/15 px-2.5 py-1 text-xs font-semibold text-brand">
             {copy.popular}
@@ -74,12 +74,12 @@ function PackageCard({ item }: { item: FastTrackPackage }) {
   );
 }
 
+/** كروت الباقات، بتطلع فوق الحافة السفلية لرأس الصفحة */
 export function FastTrackPackages() {
   const copy = fastTrackCopy[useContentLocale()];
 
   return (
-    <section className="container-page py-14 md:py-20">
-      <SectionHeader eyebrow={copy.eyebrow} title={copy.title} />
+    <section className="container-page relative z-10 -mt-12 pb-16 md:pb-24">
       <div className="grid gap-5 lg:grid-cols-3">
         {fastTrackPackages.map((item) => (
           <PackageCard key={item.id} item={item} />
@@ -88,6 +88,13 @@ export function FastTrackPackages() {
       <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
         {copy.note}
       </p>
+      <Link
+        href="/feature/fast-track#cars"
+        className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+      >
+        {copy.carsLink}
+        <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+      </Link>
     </section>
   );
 }

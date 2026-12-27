@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ArrowRight } from "lucide-react";
 import { airportKeys } from "@/component_items/airportData";
 import { HeroSection } from "@/component_items/Hero_page_Section";
-import { FastTrackPackages } from "@/component_items/FastTrackPackages";
-import { SectionHeader } from "@/component_items/SectionHeader";
 import { SignInBanner } from "@/component_items/SignInBanner";
 import { TripSearch } from "@/component_items/search/TripSearch";
 import { fastTrackCopy } from "@/data/fastTrackPackages";
+import { Link } from "@/i18n/navigation";
 import { buildMetadata, type LocaleParams } from "@/lib/seo";
 import { AIRPORT_TRIP_TYPES } from "@/lib/trip";
 
@@ -44,18 +44,25 @@ export default async function FastTrackPage({ params, searchParams }: Props) {
         title={t("title")}
         description={t("description")}
         image="/image/air_2.jpg"
-      />
-      <FastTrackPackages />
-      <div id="cars" className="container-page scroll-mt-24 pb-12">
-        <SectionHeader eyebrow={copy.carsEyebrow} title={copy.carsTitle} />
-      </div>
-      <TripSearch
-        source="fastTrack"
-        allowedTripTypes={AIRPORT_TRIP_TYPES}
-        preset={
-          tripType ? { tripType, airport: airport ?? "cai" } : undefined
+        action={
+          <Link
+            href="/feature/fast-track/packages"
+            className="inline-flex h-13 items-center gap-2 rounded-lg bg-primary px-7 font-bold text-primary-foreground transition-colors hover:bg-[#d8bc86]"
+          >
+            {copy.packagesLink}
+            <ArrowRight className="h-5 w-5 rtl:rotate-180" />
+          </Link>
         }
       />
+      <div id="cars" className="scroll-mt-24">
+        <TripSearch
+          source="fastTrack"
+          allowedTripTypes={AIRPORT_TRIP_TYPES}
+          preset={
+            tripType ? { tripType, airport: airport ?? "cai" } : undefined
+          }
+        />
+      </div>
       <SignInBanner />
     </>
   );

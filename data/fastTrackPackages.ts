@@ -85,8 +85,8 @@ export const fastTrackCopy = {
     cta: "احجز عبر واتساب",
     message: "باقة فاست تراك",
     note: "احجز قبل موعدك بـ 48 ساعة على الأقل. نؤكد السعر النهائي والتوفر حسب الصالة والجنسية قبل الدفع. رسوم التأشيرة غير مشمولة.",
-    carsEyebrow: "بدون فاست تراك",
-    carsTitle: "أو احجز سيارة المطار فقط",
+    packagesLink: "شاهد باقات الفاست تراك",
+    carsLink: "أو احجز سيارة المطار فقط",
   },
   en: {
     eyebrow: "Arrivals and departures",
@@ -96,7 +96,7 @@ export const fastTrackCopy = {
     cta: "Book on WhatsApp",
     message: "Fast Track package",
     note: "Book at least 48 hours ahead. We confirm the final price and availability for your terminal and nationality before you pay. Visa fees are not included.",
-    carsEyebrow: "Without Fast Track",
-    carsTitle: "Or book just the airport car",
+    packagesLink: "View Fast Track packages",
+    carsLink: "Or book just the airport car",
   },
 };
