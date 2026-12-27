@@ -266,7 +266,7 @@
       },
       "airportPickup": {
         "q": "Bieten Sie einen Abholservice vom Flughafen Kairo an?",
-        "a": "Ja, ein privater Fahrer holt Sie direkt am Ankunftsbereich ab und bringt Sie zu Ihrem Hotel oder einem Ort Ihrer Wahl – Buchung und Bezahlung erfolgen vor Ihrer Abreise."
+        "a": "Ja, ein privater Fahrer holt Sie direkt am Ankunftsbereich ab und bringt Sie zu Ihrem Hotel oder einem Ort Ihrer Wahl. Sie buchen vor der Reise und zahlen bar beim Fahrer oder per mobiler Geldbörse."
       },
       "carClasses": {
         "q": "Gibt es verschiedene Fahrzeugklassen, aus denen ich wählen kann?",
@@ -387,12 +387,12 @@
   "HeroFastTrack": {
     "tagline": "Internationaler Flughafen Kairo (CAI) · Ankunft und Abflug",
     "title": "Der Express-Kanal am Flughafen Kairo",
-    "description": "Keine Warteschlangen am Flughafen: Ein persönlicher Begleiter empfängt Sie am Flugzeuggang und begleitet Sie durch die Pass- und Visakontrolle sowie bei der Gepäckabfertigung."
+    "description": "Keine langen Schlangen am Flughafen: Ein persönlicher Assistent empfängt Sie und hilft bei Passkontrolle, Visum und Gepäck."
   },
   "HeroStays": {
     "tagline": "Unterkünfte von Masar",
     "title": "Sichere Schritte zu einem unvergesslichen Aufenthalt",
-    "description": "Wohnunterkünfte, die mit der besonderen Sorgfalt von Masar verwaltet werden, sowie Erholungsorte und beliebte Zufluchtsorte, die mit Expertenblick ausgewählt wurden — wir regeln jedes kleinste Detail, damit Ihre Reise mühelos beginnt.\nEinige Unterkünfte stehen unter unserer direkten Aufsicht, andere wählen wir mit derselben Leidenschaft und Sorgfalt aus. Ihre Planung, Bestätigung und Betreuung... jeder Schritt ist durch Masar abgesichert und einfach gestaltet."
+    "description": "Sorgfältig ausgewählte Apartments, Hotels und Chalets in ganz Ägypten.\nWählen Sie Reiseziel und Daten – wir kümmern uns um den Rest."
   },
   "Filters": {
     "filters": "Filter",
@@ -407,10 +407,10 @@
     "dailyRentalTrip": "Tagesmiete",
     "carCategory": "Fahrzeugklasse",
     "categoryAll": "Alle",
-    "categoryVip": "Luxus-VIP 4",
-    "categoryStandard": "Standard 4",
-    "categoryFamily": "Familie 5",
-    "categoryComfort": "Comfort 8",
+    "categoryVip": "Luxus-VIP",
+    "categoryStandard": "Standard",
+    "categoryFamily": "Familie",
+    "categoryComfort": "Comfort",
     "accessibility": "Barrierefreiheit",
     "wheelchairAccessible": "Rollstuhlgerecht",
     "budget": "Der Haushalt",

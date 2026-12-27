@@ -266,7 +266,7 @@
       },
       "airportPickup": {
         "q": "¿Ofrecéis servicio de recogida en el aeropuerto de El Cairo?",
-        "a": "Sí, un conductor privado te recogerá directamente en la terminal de llegadas y te llevará a tu hotel o a cualquier lugar que indiques; la reserva y el pago se realizan antes de viajar."
+        "a": "Sí, un conductor privado te recogerá en la terminal de llegadas y te llevará a tu hotel o a cualquier lugar que indiques. Reserva antes de viajar y paga al conductor en efectivo o con monedero móvil."
       },
       "carClasses": {
         "q": "¿Hay diferentes categorías de coches entre las que pueda elegir?",
@@ -387,12 +387,12 @@
   "HeroFastTrack": {
     "tagline": "Aeropuerto Internacional de El Cairo (CAI) · Llegadas y salidas",
     "title": "El carril rápido del aeropuerto de El Cairo",
-    "description": "Evita las colas del aeropuerto: un asistente personal te recibirá en la puerta del avión y te acompañará durante los trámites de pasaportes, visados y equipaje."
+    "description": "Evita las colas del aeropuerto: un asistente personal te recibe y te ayuda con el control de pasaportes, el visado y el equipaje."
   },
   "HeroStays": {
     "tagline": "Alojamientos por Masar",
     "title": "Pasos firmes hacia una estancia inolvidable",
-    "description": "Unidades residenciales gestionadas minuciosamente por Masar, junto con espacios de descanso y refugios favoritos seleccionados con ojo experto: organizamos cada detalle para que tu viaje comience sin esfuerzo.\nAlgunos alojamientos están bajo nuestra supervisión directa, mientras que otros los elegimos con la misma pasión y cuidado. Tu planificación, confirmación y atención... cada paso está asegurado y simplificado a través de Masar."
+    "description": "Apartamentos, hoteles y chalets cuidadosamente seleccionados en todo Egipto.\nElige destino y fechas, y nosotros nos encargamos del resto."
   },
   "Filters": {
     "filters": "Los filtros",
@@ -407,10 +407,10 @@
     "dailyRentalTrip": "Alquiler por día",
     "carCategory": "Categoría del coche",
     "categoryAll": "Todos",
-    "categoryVip": "VIP de lujo 4",
-    "categoryStandard": "Estándar 4",
-    "categoryFamily": "Familiar 5",
-    "categoryComfort": "Comfort 8",
+    "categoryVip": "VIP de lujo",
+    "categoryStandard": "Estándar",
+    "categoryFamily": "Familiar",
+    "categoryComfort": "Comfort",
     "accessibility": "Accesibilidad",
     "wheelchairAccessible": "Adaptada para sillas de ruedas",
     "budget": "Presupuesto",

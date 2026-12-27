@@ -19,7 +19,6 @@ const questionKeys = [
   "englishDrivers",
   "flightTickets",
   "northCoastTrips",
-  "trustScore",
   "arabicSupport",
 ] as const;
 

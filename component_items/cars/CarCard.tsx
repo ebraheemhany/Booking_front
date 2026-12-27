@@ -188,20 +188,21 @@ export function CarCard({
         <span className="absolute start-3 top-3 rounded-md bg-[#0b1e3d]/85 px-2.5 py-1 text-xs font-semibold text-white">
           {tFilters(categoryLabelKey[specs.category] ?? "categoryAll")}
         </span>
-
-        <button
-          onClick={onViewSpecs}
-          className="absolute bottom-3 end-3 flex h-9 items-center gap-1.5 rounded-lg bg-[#0b1e3d]/85 px-3 text-xs font-medium text-white transition-colors hover:bg-[#0b1e3d]"
-        >
-          <List className="h-3.5 w-3.5" />
-          {t("viewSpecs")}
-        </button>
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="mb-3 text-lg font-bold text-foreground">
-          {specs.name[locale]}
-        </h3>
+        <div className="mb-3 flex items-start justify-between gap-3">
+          <h3 className="text-lg font-bold text-foreground">
+            {specs.name[locale]}
+          </h3>
+          <button
+            type="button"
+            onClick={onViewSpecs}
+            className="shrink-0 py-1 text-sm font-semibold text-brand hover:underline"
+          >
+            {t("viewSpecs")}
+          </button>
+        </div>
 
         <div className="mb-4">{specTags}</div>
 

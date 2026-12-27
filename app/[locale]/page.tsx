@@ -8,6 +8,7 @@ import { SignInBanner } from "@/component_items/SignInBanner";
 import { TestimonialsSection } from "@/component_items/TestimonialsSection";
 import TravelHero from "@/component_items/TravelHero";
 import { buildMetadata, type LocaleParams } from "@/lib/seo";
+import { SHOW_BLOG, SHOW_SOCIAL_PROOF } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -32,8 +33,8 @@ export default async function Home({ params }: LocaleParams) {
       <TravelHero />
       <OffersSection />
       <NightsHero />
-      <TestimonialsSection />
-      <BlogCarousel />
+      {SHOW_SOCIAL_PROOF && <TestimonialsSection />}
+      {SHOW_BLOG && <BlogCarousel />}
       <FaqSection />
       <SignInBanner />
     </>

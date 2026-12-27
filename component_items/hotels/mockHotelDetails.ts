@@ -1,5 +1,6 @@
 import type { HotelDetails } from "./HotelCard";
 
+// الصور للوجهة مش للفندق. بدّلها بصور الفندق نفسه لما تستلمها منه.
 export const mockHotelDetails: HotelDetails[] = [
   {
     id: "1",
@@ -8,15 +9,10 @@ export const mockHotelDetails: HotelDetails[] = [
     locationKey: "cairo",
     roomType: "hotel",
     stars: 4,
-    image: "/image/hotal_4.jpg",
+    image: "/image/stay-cairo.webp",
     pricePerNight: 2200,
     amenities: ["luggageRoom", "liftAccess", "breakfast", "reception24", "hotelSafe"],
-    images: [
-  "/image/hotal_1.jpg",
-  "/image/hotal_2.jpg",
-  "/image/hotal_3.jpg",
-  "/image/hotal_5.webp",
-],
+    images: ["/image/stay-cairo.webp"],
     facilities: ["luggageRoom", "liftAccess", "breakfast", "reception24", "hotelSafe"],
     rooms: [
       {
@@ -48,15 +44,10 @@ export const mockHotelDetails: HotelDetails[] = [
     locationKey: "northCoast",
     roomType: "chalet",
     stars: 5,
-    image: "/image/hotal_2.jpg",
+    image: "/image/stay-north-coast.webp",
     pricePerNight: 3500,
     amenities: ["liftAccess", "restaurant"],
-    images: [
-      "/image/hotal_1.jpg",
-      "/image/hotal_2.jpg",
-      "/image/hotal_3.jpg",
-      "/image/hotal_5.webp",
-    ],
+    images: ["/image/stay-north-coast.webp"],
     facilities: ["liftAccess", "restaurant"],
     rooms: [
       {
@@ -78,15 +69,10 @@ export const mockHotelDetails: HotelDetails[] = [
     locationKey: "hurghada",
     roomType: "resort",
     stars: 5,
-    image: "/image/hotal_8.jfif",
+    image: "/image/stay-hurghada.webp",
     pricePerNight: 4800,
     amenities: ["swimmingPool", "beachfront", "breakfast", "wifi", "spa"],
-    images: [
-  "/image/hotal_1.jpg",
-  "/image/hotal_2.jpg",
-  "/image/hotal_3.jpg",
-  "/image/hotal_5.webp",
-],
+    images: ["/image/stay-hurghada.webp"],
     facilities: ["swimmingPool", "beachfront", "breakfast", "wifi", "spa"],
     rooms: [
       {
@@ -118,15 +104,10 @@ export const mockHotelDetails: HotelDetails[] = [
     locationKey: "giza",
     roomType: "hotel",
     stars: 4,
-    image: "/image/hotal_7.jfif",
+    image: "/image/stay-giza.webp",
     pricePerNight: 1950,
     amenities: ["freeParking", "airportShuttle", "reception24", "breakfast"],
-images: [
-  "/image/hotal_1.jpg",
-  "/image/hotal_2.jpg",
-  "/image/hotal_3.jpg",
-  "/image/hotal_5.webp",
-],    facilities: ["freeParking", "airportShuttle", "reception24", "breakfast"],
+images: ["/image/stay-giza.webp"],    facilities: ["freeParking", "airportShuttle", "reception24", "breakfast"],
     rooms: [
       {
         id: "r4-1",
@@ -147,15 +128,10 @@ images: [
     locationKey: "aswan",
     roomType: "hotel",
     stars: 3,
-    image: "/image/hotal_3.jpg",
+    image: "/image/stay-aswan.webp",
     pricePerNight: 1200,
     amenities: ["riverView", "breakfast", "restaurant", "airConditioning"],
-    images: [
-  "/image/hotal_1.jpg",
-  "/image/hotal_2.jpg",
-  "/image/hotal_3.jpg",
-  "/image/hotal_5.webp",
-],
+    images: ["/image/stay-aswan.webp", "/image/stay-nubian.webp"],
     facilities: ["riverView", "breakfast", "restaurant", "airConditioning"],
     rooms: [
       {
@@ -177,15 +153,10 @@ images: [
     locationKey: "marsaMatrouh",
     roomType: "hotel",
     stars: 4,
-    image: "/image/hotal_1.jpg",
+    image: "/image/stay-matrouh.webp",
      pricePerNight: 2800,
     amenities: ["beachfront", "swimmingPool", "liftAccess", "restaurant"],
-   images: [
-  "/image/hotal_1.jpg",
-  "/image/hotal_2.jpg",
-  "/image/hotal_3.jpg",
-  "/image/hotal_5.webp",
-],
+   images: ["/image/stay-matrouh.webp"],
     facilities: ["beachfront", "swimmingPool", "liftAccess", "restaurant"],
     rooms: [
       {
@@ -207,15 +178,10 @@ images: [
     locationKey: "dahab",
     roomType: "hotel",
     stars: 3,
-    image: "/image/stay_1.png",
+    image: "/image/stay-dahab.webp",
      pricePerNight: 850,
     amenities: ["wifi", "petFriendly", "beachfront"],
-    images: [
-  "/image/hotal_1.jpg",
-  "/image/hotal_2.jpg",
-  "/image/hotal_3.jpg",
-  "/image/hotal_5.webp",
-],
+    images: ["/image/stay-dahab.webp"],
     facilities: ["wifi", "petFriendly", "beachfront"],
     rooms: [
       {

@@ -22,7 +22,7 @@ interface CarDetailsViewProps {
   quote: TripQuote;
   images: string[];
   description: string;
-  bookingsCount: number;
+  bookingsCount?: number;
   isMostRequested?: boolean;
   onBookNow: () => void;
 }
@@ -32,7 +32,7 @@ export function CarDetailsView({
   quote,
   images,
   description,
-  bookingsCount,
+  bookingsCount = 0,
   isMostRequested,
   onBookNow,
 }: CarDetailsViewProps) {
@@ -199,6 +199,12 @@ export function CarDetailsView({
               ))}
             </div>
           )}
+
+          <p className="text-sm text-muted-foreground">
+            {locale === "ar"
+              ? "صورة توضيحية للموديل. قد يختلف اللون وسنة الصنع."
+              : "Photo shows the model. Colour and year may differ."}
+          </p>
 
           {/* الوصف */}
           <div className="rounded-2xl border border-border bg-card p-5">

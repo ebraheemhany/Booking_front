@@ -13,6 +13,7 @@ const paths = [
   ...mockHotelDetails.map(({ id }) => `/feature/stays/${id}`),
   "/terms",
   "/privacy",
+  "/credits",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

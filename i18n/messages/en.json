@@ -266,7 +266,7 @@
       },
       "airportPickup": {
         "q": "Do you offer a pickup service from Cairo Airport?",
-        "a": "Yes, a private driver will pick you up right at the arrivals gate and take you to your hotel or any other location you specify—booking and payment must be made before you travel."
+        "a": "Yes, a private driver will meet you at the arrivals gate and take you to your hotel or any other location you choose. Book before you travel, then pay the driver in cash or by mobile wallet."
       },
       "carClasses": {
         "q": "Are there different categories of cars to choose from?",
@@ -387,12 +387,12 @@
   "HeroFastTrack": {
     "tagline": "Cairo International Airport (CAI) · Arrivals and Departures",
     "title": "Fast Track at Cairo Airport",
-    "description": "Skip the airport lines: A personal assistant will meet you at the boarding gate and assist you with passport control, visa checks, and baggage."
+    "description": "Skip the airport lines: a personal assistant meets you and helps with passport control, visa paperwork and baggage."
   },
   "HeroStays": {
     "tagline": "Stays by Masar",
     "title": "Confident Steps to an Unforgettable Stay",
-    "description": "Residential units carefully managed by Masar, alongside recreational spaces and favored retreats curated with an expert's eye — we arrange every fine detail so your journey begins effortlessly.\nSome stays are under our direct supervision, while others are handpicked with the same passion and care. Your planning, confirmation, and care... every step is secured and seamless through Masar."
+    "description": "Hand-picked apartments, hotels and chalets across Egypt.\nChoose your destination and dates, and we take care of the rest."
   },
   "Filters": {
     "filters": "Filters",
@@ -407,10 +407,10 @@
     "dailyRentalTrip": "Daily rental",
     "carCategory": "Car class",
     "categoryAll": "All",
-    "categoryVip": "Luxury VIP 4",
-    "categoryStandard": "Standard 4",
-    "categoryFamily": "Family 5",
-    "categoryComfort": "Comfort 8",
+    "categoryVip": "Luxury VIP",
+    "categoryStandard": "Standard",
+    "categoryFamily": "Family",
+    "categoryComfort": "Comfort",
     "accessibility": "Accessibility",
     "wheelchairAccessible": "Wheelchair-accessible",
     "budget": "Budget",

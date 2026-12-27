@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowRight, BedDouble, CarFront, Plane } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { SHOW_SOCIAL_PROOF } from "@/lib/site";
 
 const services = [
   { key: "airportPickup", nav: "fastTrack", icon: Plane, href: "/feature/fast-track" },
@@ -71,9 +72,11 @@ export default function TravelHero() {
             </Link>
           ))}
         </div>
-        <p className="mt-5 text-center text-sm text-muted-foreground">
-          {t("sinceStat")}
-        </p>
+        {SHOW_SOCIAL_PROOF && (
+          <p className="mt-5 text-center text-sm text-muted-foreground">
+            {t("sinceStat")}
+          </p>
+        )}
       </div>
     </section>
   );

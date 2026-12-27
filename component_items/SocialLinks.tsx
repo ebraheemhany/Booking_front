@@ -6,9 +6,11 @@ const links = [
   { label: "Instagram", href: SITE.social.instagram, icon: FaInstagram },
   { label: "TikTok", href: SITE.social.tiktok, icon: FaTiktok },
   { label: "X", href: SITE.social.x, icon: FaXTwitter },
-];
+].filter(({ href }) => href);
 
 export function SocialLinks() {
+  if (links.length === 0) return null;
+
   return (
     <div className="flex items-center gap-2">
       {links.map(({ label, href, icon: Icon }) => (

@@ -266,7 +266,7 @@
       },
       "airportPickup": {
         "q": "Czy zapewniacie odbiór z lotniska w Kairze?",
-        "a": "Tak, mój prywatny kierowca odbierze Cię bezpośrednio przy bramce przylotów i zawiezie do hotelu lub w dowolne inne miejsce, które wskażesz — rezerwacja i płatność przed wyjazdem."
+        "a": "Tak, prywatny kierowca odbierze Cię przy wyjściu z hali przylotów i zawiezie do hotelu lub w inne wskazane miejsce. Rezerwujesz przed podróżą, a płacisz kierowcy gotówką lub portfelem mobilnym."
       },
       "carClasses": {
         "q": "Czy są tam różne kategorie samochodów, z których mogę wybierać?",
@@ -387,12 +387,12 @@
   "HeroFastTrack": {
     "tagline": "Międzynarodowe lotnisko w Kairze (CAI) · Przyloty i odloty",
     "title": "Szybka ścieżka na lotnisku w Kairze",
-    "description": "Omiń kolejki na lotnisku: osobisty asystent powita Cię przy wejściu do samolotu i przeprowadzi przez kontrolę paszportową, wizową oraz odprawę bagażową."
+    "description": "Omiń kolejki na lotnisku: osobisty asystent powita Cię i pomoże w kontroli paszportowej, formalnościach wizowych i odbiorze bagażu."
   },
   "HeroStays": {
     "tagline": "Noclegi od Masar",
     "title": "Pewne kroki do niezapomnianego pobytu",
-    "description": "Mieszkania starannie zarządzane przez Masar, a także przestrzenie rekreacyjne i ulubione zakątki wybrane z ekspercką precyzją — dbamy o najdrobniejsze szczegóły, aby Twoja podróż rozpoczęła się bez wysiłku.\nNiektóre obiekty znajdują się pod naszym bezpośrednim nadzorem, inne wybieramy z tą samą pasją i dbałością. Twoje planowanie, rezerwacja i opieka... każdy krok jest bezpieczny i prosty dzięki Masar."
+    "description": "Starannie wybrane apartamenty, hotele i domki w całym Egipcie.\nWybierz miejsce i daty, a my zajmiemy się resztą."
   },
   "Filters": {
     "filters": "Filtry",
@@ -407,10 +407,10 @@
     "dailyRentalTrip": "Wynajem na dzień",
     "carCategory": "Klasa samochodu",
     "categoryAll": "Wszystkie",
-    "categoryVip": "Luksusowy VIP 4",
-    "categoryStandard": "Standard 4",
-    "categoryFamily": "Rodzinny 5",
-    "categoryComfort": "Comfort 8",
+    "categoryVip": "Luksusowy VIP",
+    "categoryStandard": "Standard",
+    "categoryFamily": "Rodzinny",
+    "categoryComfort": "Comfort",
     "accessibility": "Dostępność",
     "wheelchairAccessible": "Przystosowane dla osób poruszających się na wózkach inwalidzkich",
     "budget": "Budżet",

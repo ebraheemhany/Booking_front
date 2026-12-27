@@ -40,7 +40,11 @@ export function HotelGallery({
       <div className="relative overflow-hidden rounded-2xl">
         <div className="grid h-[280px] grid-cols-1 gap-1 sm:h-[420px] sm:grid-cols-4 sm:grid-rows-2 sm:gap-1.5">
           {/* الصورة الرئيسية — تاخد نص العرض وكل الارتفاع */}
-          <div className="relative col-span-1 row-span-1 h-full overflow-hidden sm:col-span-2 sm:row-span-2">
+          <div
+            className={`relative col-span-1 row-span-1 h-full overflow-hidden sm:row-span-2 ${
+              gridImages.length > 0 ? "sm:col-span-2" : "sm:col-span-4"
+            }`}
+          >
             <Image
               src={mainImage}
               alt={hotelName}
@@ -79,7 +83,9 @@ export function HotelGallery({
         </div>
 
         {/* تدرّج + عنوان الفندق فوق الصورة الرئيسية */}
-        <div className="pointer-events-none absolute inset-y-0 start-0 flex w-full items-end bg-gradient-to-t from-black/70 via-black/10 to-transparent p-5 sm:w-1/2">
+        <div className={`pointer-events-none absolute inset-y-0 start-0 flex w-full items-end bg-gradient-to-t from-black/70 via-black/10 to-transparent p-5 ${
+            gridImages.length > 0 ? "sm:w-1/2" : ""
+          }`}>
           <div>
             {location && (
               <p className="mb-1 flex items-center gap-1 text-sm text-white/85">
@@ -109,13 +115,15 @@ export function HotelGallery({
         </div>
 
         {/* زرار عرض كل الصور — عائم في الزاوية زي المواقع العالمية */}
-        <button
-          onClick={() => setAllPhotosOpen(true)}
-          className="absolute bottom-4 end-4 z-10 flex items-center gap-2 rounded-lg bg-card px-4 py-2 text-sm font-bold text-foreground shadow-md transition-colors hover:bg-muted"
-        >
-          <LayoutGrid className="h-4 w-4" />
-          {t("viewAllPhotos", { count: images.length })}
-        </button>
+        {images.length > 1 && (
+          <button
+            onClick={() => setAllPhotosOpen(true)}
+            className="absolute bottom-4 end-4 z-10 flex items-center gap-2 rounded-lg bg-card px-4 py-2 text-sm font-bold text-foreground shadow-md transition-colors hover:bg-muted"
+          >
+            <LayoutGrid className="h-4 w-4" />
+            {t("viewAllPhotos", { count: images.length })}
+          </button>
+        )}
       </div>
 
       {/* مودال كل الصور */}

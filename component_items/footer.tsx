@@ -50,7 +50,7 @@ export const Footer = () => {
 
   return (
     <footer className="print:hidden bg-[#0b1e3d] text-white dark:border-t dark:border-border dark:bg-[#080e1a]">
-      <div className="container-page py-14">
+      <div className="container-page pb-24 pt-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
@@ -189,6 +189,9 @@ export const Footer = () => {
             </Link>
             <Link href="/privacy" className={linkClass}>
               {tLegal("privacyTitle")}
+            </Link>
+            <Link href="/credits" className={linkClass}>
+              {locale === "ar" ? "مصادر الصور" : "Photo credits"}
             </Link>
           </div>
         </div>

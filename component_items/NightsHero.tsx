@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Users } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
-import { whatsappUrl } from "@/lib/site";
+import { SHOW_SOCIAL_PROOF, whatsappUrl } from "@/lib/site";
 
 export function NightsHero() {
   const t = useTranslations("NightsHero");
@@ -29,10 +29,12 @@ export function NightsHero() {
                 <FaWhatsapp className="h-5 w-5" />
                 {t("chatWithUs")}
               </a>
-              <p className="flex items-center gap-2 text-sm text-white/75">
-                <Users className="h-4 w-4 text-primary" />
-                {t("trustedBy")}
-              </p>
+              {SHOW_SOCIAL_PROOF && (
+                <p className="flex items-center gap-2 text-sm text-white/75">
+                  <Users className="h-4 w-4 text-primary" />
+                  {t("trustedBy")}
+                </p>
+              )}
             </div>
           </div>
         </div>

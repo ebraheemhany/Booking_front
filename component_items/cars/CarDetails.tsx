@@ -38,7 +38,6 @@ export function CarDetails({ car }: { car: CarDetailData }) {
         images={car.images}
         description={car.description[locale]}
         bookingsCount={car.bookingsCount}
-        isMostRequested={car.specs.id === "1"}
         onBookNow={handleBookNow}
       />
     </div>

@@ -119,12 +119,12 @@ function useSections(): OfferSection[] {
         travelOffer("cairoPickup", {
           image: "/image/air_1.jpg",
           priceFrom: lowestPrice("arrival"),
-          href: "/feature/fast-track?trip=arrival&airport=cai",
+          href: "/feature/fast-track?trip=arrival&airport=cai#cars",
         }),
         travelOffer("borgElArabDropoff", {
           image: "/image/air_2.jpg",
           priceFrom: lowestPrice("departure"),
-          href: "/feature/fast-track?trip=departure&airport=hbe",
+          href: "/feature/fast-track?trip=departure&airport=hbe#cars",
         }),
         travelOffer("sharmTickets", {
           image: "/image/air_3.jpg",

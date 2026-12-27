@@ -21,7 +21,7 @@ export interface LegalDocument {
  */
 export const terms: Record<"ar" | "en", LegalDocument> = {
   ar: {
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     intro:
       "الشروط دي بتوضح إزاي الحجز بيتم على مسار، وإيه المطلوب منك ومننا. استخدامك للموقع معناه إنك موافق عليها.",
     sections: [
@@ -43,6 +43,7 @@ export const terms: Record<"ar" | "en", LegalDocument> = {
         body: [
           "الأسعار بالجنيه المصري. لو اخترت عملة تانية فالمبلغ المعروض تقريبي حسب سعر الصرف وقت العرض، والدفع بيتم بالجنيه.",
           "سعر السيارة بيختلف حسب نوع المشوار، والسعر النهائي هو اللي ظاهر في صفحة مراجعة الحجز.",
+          "سعر باقات الفاست تراك المعروض هو بداية السعر، وبنأكد السعر النهائي معاك قبل الدفع.",
           "المشوار الخاص بيتحسب بالساعة، بحد أدنى 4 ساعات، ومايزيدش عن سعر الإيجار اليومي لنفس السيارة. لو بدايته أو نهايته في المطار بيتحسب بسعر مشوار المطار. ولو المسافة أكبر من الكيلومترات المشمولة، بنأكد معاك السعر قبل المشوار.",
           "الدفع نقدًا للسائق أو بمحفظة إلكترونية. الدفع بالبطاقة هيتاح قريبًا.",
         ],
@@ -73,7 +74,7 @@ export const terms: Record<"ar" | "en", LegalDocument> = {
     ],
   },
   en: {
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     intro:
       "These terms explain how booking works on Masar, and what we expect from each other. By using the site you agree to them.",
     sections: [
@@ -95,6 +96,7 @@ export const terms: Record<"ar" | "en", LegalDocument> = {
         body: [
           "Prices are in Egyptian pounds. If you choose another currency, the amount shown is an estimate based on the current exchange rate, and you pay in Egyptian pounds.",
           "The price of a car depends on the type of trip. The final price is the one shown on the review page.",
+          "Fast Track prices are starting prices. We confirm the final price with you before you pay.",
           "Private rides are charged by the hour, with a 4-hour minimum, and never cost more than the daily rental of the same car. A private ride that starts or ends at an airport is charged at the airport transfer price. If the distance is longer than the kilometres included, we confirm the price with you before the ride.",
           "You can pay the driver in cash or use a mobile wallet. Card payment is coming soon.",
         ],

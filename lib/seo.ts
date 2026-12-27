@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 
 /** لينك الموقع بعد النشر (NEXT_PUBLIC_SITE_URL) — بيتحط في الروابط اللي جوجل بيقراها */
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+// من غير NEXT_PUBLIC_SITE_URL بناخد دومين Vercel، عشان localhost مايوصلش لجوجل
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (vercelDomain ? `https://${vercelDomain}` : "http://localhost:3000")
 ).replace(/\/$/, "");
 
 const OG_LOCALE: Record<string, string> = {

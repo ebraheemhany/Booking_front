@@ -1,19 +1,23 @@
-/**
- * بيانات التواصل في مكان واحد.
- * القيم دي تجريبية — لازم تتغير للبيانات الحقيقية قبل النشر.
- */
+/** بيانات التواصل في مكان واحد */
 export const SITE = {
   name: "Masar",
-  whatsapp: "201234567890",
-  phone: "+20 123 456 7890",
-  email: "info@masar.com",
+  whatsapp: "201050931447",
+  phone: "+20 105 093 1447",
+  email: "ebraheemhany2004@gmail.com",
+  // حط لينك الصفحة نفسها. اللي فاضي أيقونته مابتظهرش.
   social: {
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    tiktok: "https://tiktok.com",
-    x: "https://x.com",
+    facebook: "",
+    instagram: "",
+    tiktok: "",
+    x: "",
   },
-} as const;
+};
+
+/** أعداد العملاء وتقييماتهم. خليها true لما تكون الأرقام والتقييمات حقيقية وتقدر تثبتها. */
+export const SHOW_SOCIAL_PROOF: boolean = false;
+
+/** قسم المدونة. خليها true لما صفحات المقالات تتعمل. */
+export const SHOW_BLOG: boolean = false;
 
 /**
  * الدفع بالبطاقة مقفول لحد ما بوابة الدفع تتوصل.

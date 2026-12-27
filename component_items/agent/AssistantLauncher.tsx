@@ -40,7 +40,7 @@ export function AssistantLauncher() {
             setWasOpened(true);
             setOpen(true);
           }}
-          className="print:hidden fixed bottom-6 inset-e-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90"
+          className="print:hidden fixed bottom-4 inset-e-4 z-50 flex h-12 w-12 md:bottom-6 md:inset-e-6 md:h-14 md:w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90"
         >
           <Sparkles className="h-6 w-6" />
         </button>
