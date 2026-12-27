@@ -1,23 +1,23 @@
 "use client";
 
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslations } from "next-intl";
 import { differenceInCalendarDays } from "date-fns";
-import { CreditCard, Wallet, MessageCircle } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
+import {
+  BookingTicket,
+  ticketButtonClass,
+} from "@/component_items/booking/BookingTicket";
 import { DateRangePicker } from "@/component_items/StaySearch/DateRangePicker";
 import { GuestsPicker } from "@/component_items/StaySearch/GuestsPicker";
 import { useContentLocale } from "@/hooks/useContentLocale";
 import { useConvertedPrice } from "@/hooks/useConvertedPrice";
 import { getRoomPrice } from "@/lib/pricing";
 import { whatsappUrl } from "@/lib/site";
-import { Button } from "@/components/ui/button";
 import type { AppDispatch, RootState } from "@/store/store";
 import { setStaySearchData } from "@/store/slices/staySearchSlice";
-import {
-  roomTypeLabelKey,
-  type HotelDetails,
-  type RoomOption,
-} from "./HotelCard";
+import type { HotelDetails, RoomOption } from "./HotelCard";
 import { useRouter } from "@/i18n/navigation";
 
 interface HotelBookingCardProps {
@@ -42,7 +42,8 @@ export function HotelBookingCard({
   const price = selectedRoom
     ? getRoomPrice(selectedRoom, withBreakfast)
     : hotel.pricePerNight;
-  const { formattedPrice, currency, isLoading } = useConvertedPrice(price);
+  const perNight = useConvertedPrice(price);
+  const [datesOpen, setDatesOpen] = useState(false);
 
   const checkIn = staySearch.checkIn ? new Date(staySearch.checkIn) : null;
   const checkOut = staySearch.checkOut ? new Date(staySearch.checkOut) : null;
@@ -54,10 +55,13 @@ export function HotelBookingCard({
   const hasRoomyRoom = hotel.rooms.some((room) => room.maxGuests >= guests);
   const roomTooSmall =
     selectedRoom !== undefined && selectedRoom.maxGuests < guests;
-  const canProceed = selectedRoom && nights > 0 && !roomTooSmall;
 
   const handleProceed = () => {
-    if (!selectedRoom || !canProceed) return;
+    if (!selectedRoom || roomTooSmall) return;
+    if (nights < 1) {
+      setDatesOpen(true);
+      return;
+    }
     router.push(
       `/feature/stays/${hotel.id}/checkOut?roomId=${selectedRoom.id}${
         withBreakfast ? "&breakfast=1" : ""
@@ -66,15 +70,74 @@ export function HotelBookingCard({
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <h3 className="text-base font-bold text-foreground">{hotel.name[locale]}</h3>
-      <p className="mt-1 text-xs text-muted-foreground">
-        {"★".repeat(hotel.stars)} {t(roomTypeLabelKey[hotel.roomType])}
-      </p>
+    <BookingTicket
+      footer={
+        <>
+          <div>
+            <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-white/80">
+              {t(nights > 0 ? "nightsCount" : "perNight", { count: nights })}
+              <span>
+                <span className="text-4xl font-bold text-gold">
+                  {total.isLoading ? "..." : total.formattedPrice}
+                </span>{" "}
+                {total.currency}
+              </span>
+            </p>
+            {nights > 1 && (
+              <p className="mt-1 text-end text-sm text-white/80">
+                {perNight.formattedPrice} {perNight.currency} {t("perNight")}
+              </p>
+            )}
+          </div>
 
-      <div className="mt-3 rounded-xl border border-border">
-        <div className="flex">
+          <div>
+            <button
+              type="button"
+              onClick={handleProceed}
+              disabled={!selectedRoom || roomTooSmall}
+              className={ticketButtonClass}
+            >
+              {!selectedRoom
+                ? t("selectRoomFirst")
+                : roomTooSmall
+                  ? t("roomTooSmall", { max: selectedRoom.maxGuests })
+                  : nights < 1
+                    ? tStay("selectDates")
+                    : t("proceed")}
+            </button>
+            <p className="mt-3 text-center text-sm text-white/80">
+              {t("noChargeYet")}
+            </p>
+          </div>
+
+          <a
+            href={whatsappUrl(
+              tWhatsApp("hotel", { hotel: hotel.name[locale] }),
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 text-sm font-semibold text-gold underline-offset-4 hover:underline"
+          >
+            <FaWhatsapp className="h-4 w-4" />
+            {t("contactConcierge")}
+          </a>
+        </>
+      }
+    >
+      <h2 className="text-2xl leading-snug">
+        {selectedRoom?.name[locale] ?? hotel.name[locale]}
+      </h2>
+      {selectedRoom && (
+        <p className="mt-1 text-white/80">
+          {t(withBreakfast ? "breakfastPriceLabel" : "basePriceLabel")}
+        </p>
+      )}
+
+      <div className="mt-5 divide-y divide-border overflow-hidden rounded-2xl bg-background text-foreground *:flex *:min-h-16">
+        <div>
           <DateRangePicker
+            open={datesOpen}
+            onOpenChange={setDatesOpen}
             value={{ checkIn, checkOut }}
             onChange={(dates) =>
               dispatch(
@@ -86,7 +149,7 @@ export function HotelBookingCard({
             }
           />
         </div>
-        <div className="flex border-t border-border">
+        <div>
           <GuestsPicker
             value={{
               adults: staySearch.adults,
@@ -99,58 +162,10 @@ export function HotelBookingCard({
 
       {/* مفيش غرفة واحدة تكفي: محتاجين أكتر من غرفة */}
       {!hasRoomyRoom && (
-        <p role="alert" className="mt-3 text-xs leading-relaxed text-destructive">
+        <p role="alert" className="mt-3 text-sm leading-relaxed text-red-300">
           {t("noRoomFits", { count: guests })}
         </p>
       )}
-
-      <div className="mt-4 border-t border-border pt-4">
-        <p className="text-xs text-muted-foreground">{t("startingFrom")}</p>
-        <p className="text-2xl font-bold text-foreground">
-          {isLoading ? "..." : formattedPrice}{" "}
-          <span className="text-sm font-normal text-muted-foreground">
-            {currency} / {t("perNight")}
-          </span>
-        </p>
-        {selectedRoom && nights > 1 && (
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t("nightsCount", { count: nights })}: {total.formattedPrice}{" "}
-            {currency}
-          </p>
-        )}
-      </div>
-
-      <Button
-        onClick={handleProceed}
-        disabled={!canProceed}
-        className="mt-4 h-12 w-full bg-primary font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
-      >
-        {!selectedRoom
-          ? t("selectRoomFirst")
-          : roomTooSmall
-            ? t("roomTooSmall", { max: selectedRoom.maxGuests })
-            : nights < 1
-              ? tStay("selectDates")
-              : t("proceed")}
-      </Button>
-
-      <p className="mt-2 text-center text-[11px] text-muted-foreground">
-        {t("noChargeYet")}
-      </p>
-
-      <div className="mt-4 flex items-center justify-center gap-2 border-t border-border pt-3">
-        <CreditCard className="h-4 w-4 text-muted-foreground" />
-        <Wallet className="h-4 w-4 text-muted-foreground" />
-      </div>
-      <a
-        href={whatsappUrl(tWhatsApp("hotel", { hotel: hotel.name[locale] }))}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 flex items-center justify-center gap-2 text-xs text-muted-foreground hover:text-foreground/85"
-      >
-        <MessageCircle className="h-3.5 w-3.5" />
-        {t("contactConcierge")}
-      </a>
-    </div>
+    </BookingTicket>
   );
 }

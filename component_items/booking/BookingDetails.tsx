@@ -17,6 +17,7 @@ import { getBookingStatus } from "@/store/slices/bookingsSlice";
 import type { RootState } from "@/store/store";
 import { BookingPrice } from "./BookingPrice";
 import { BookingStatusBadge } from "./BookingStatusBadge";
+import { TicketCut } from "./BookingTicket";
 import { CancelBookingDialog } from "./CancelBookingDialog";
 
 interface BookingDetailsProps {
@@ -91,168 +92,184 @@ export function BookingDetails({
   ];
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10 md:py-14 print:max-w-none print:p-0">
-      {/* للطباعة بس: بدل هيدر الموقع */}
-      <div className="mb-8 hidden items-end justify-between border-b border-border pb-4 print:flex">
-        <span className="font-display text-3xl font-semibold text-brand">
-          Masar
-        </span>
-        <span className="text-sm">
-          {formatDate(new Date(booking.createdAt), locale)}
-        </span>
-      </div>
-
-      {celebrate ? (
-        <div className="mb-8 text-center print:hidden">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/10">
-            <CheckCircle2 className="h-9 w-9 text-success" />
-          </span>
-          <h1 className="mt-4 text-2xl font-bold sm:text-3xl">
-            {t("savedTitle")}
-          </h1>
-          <p className="mx-auto mt-2 max-w-lg leading-relaxed text-muted-foreground">
-            {t("savedDescription")}
-          </p>
-          <a
-            href={text.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex h-12 items-center gap-2.5 rounded-lg bg-primary px-7 font-bold text-primary-foreground transition-colors hover:bg-primary/85"
-          >
-            <FaWhatsapp className="h-5 w-5" />
-            {t("sendWhatsApp")}
-          </a>
+    <>
+      <section className="bg-linear-to-b from-night to-[#14606d] px-4 pt-10 pb-32 text-white md:pt-12 print:hidden">
+        <div className="mx-auto max-w-3xl">
+          {celebrate ? (
+            <div className="text-center">
+              <CheckCircle2 className="mx-auto h-14 w-14 text-gold" />
+              <h1 className="mt-4 text-4xl md:text-5xl rtl:leading-[1.35]">
+                {t("savedTitle")}
+              </h1>
+              <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-white/85">
+                {t("savedDescription")}
+              </p>
+              <a
+                href={text.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-14 items-center gap-2.5 rounded-full bg-gold px-8 py-3 text-lg font-semibold text-night transition-opacity hover:opacity-90"
+              >
+                <FaWhatsapp className="h-6 w-6 shrink-0" />
+                {t("sendWhatsApp")}
+              </a>
+            </div>
+          ) : (
+            <>
+              <Link
+                href="/feature/BookingPage"
+                className="inline-flex items-center gap-1.5 font-semibold text-gold underline-offset-4 hover:underline"
+              >
+                <ArrowRight className="h-4 w-4 ltr:rotate-180" />
+                {t("title")}
+              </Link>
+              <h1 className="mt-3 text-3xl md:text-4xl rtl:leading-[1.35]">
+                {t("bookingNumber", { ref: booking.ref })}
+              </h1>
+            </>
+          )}
         </div>
-      ) : (
-        <Link
-          href="/feature/BookingPage"
-          className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline print:hidden"
-        >
-          <ArrowRight className="h-4 w-4 ltr:rotate-180" />
-          {t("title")}
-        </Link>
-      )}
+      </section>
 
-      <article className="overflow-hidden rounded-2xl border border-border bg-card print:rounded-none print:border-0">
-        <header className="flex items-center gap-4 border-b border-border p-5">
-          <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl max-sm:hidden print:hidden">
-            <Image
-              src={text.image}
-              alt=""
-              fill
-              sizes="96px"
-              className="object-cover"
-            />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm text-muted-foreground">{text.service}</p>
-            <h2 className="text-lg font-bold">{text.name}</h2>
-            <p className="mt-0.5 text-sm text-muted-foreground">
-              {t("bookingNumber", { ref: booking.ref })}
-            </p>
-          </div>
-          <BookingStatusBadge status={status} />
-        </header>
+      <div className="relative mx-auto -mt-20 w-full max-w-3xl px-4 pb-12 md:pb-16 print:mt-0 print:max-w-none print:p-0">
+        {/* للطباعة بس: بدل هيدر الموقع */}
+        <div className="mb-8 hidden items-end justify-between border-b border-border pb-4 print:flex">
+          <span className="font-display text-3xl font-semibold text-brand">
+            Masar
+          </span>
+          <span className="text-sm">
+            {formatDate(new Date(booking.createdAt), locale)}
+          </span>
+        </div>
 
-        <dl className="grid grid-cols-1 gap-x-8 gap-y-5 p-5 sm:grid-cols-2">
-          {[text.from, text.to].map(({ label, value }) => (
-            <div key={label} className="rounded-xl bg-muted p-4">
-              <dt className="text-xs text-muted-foreground">{label}</dt>
-              <dd className="mt-1 text-sm font-bold leading-relaxed">
-                {value}
-              </dd>
+        <article className="overflow-clip rounded-3xl border border-border bg-card print:rounded-none print:border-0">
+          <header className="flex items-center gap-4 p-5 sm:gap-6 sm:p-7">
+            <div
+              className={`relative shrink-0 overflow-hidden max-sm:hidden print:hidden ${
+                booking.kind === "stay"
+                  ? "h-32 w-28 rounded-t-full rounded-b-xl"
+                  : "h-28 w-44 rounded-2xl"
+              }`}
+            >
+              <Image
+                src={text.image}
+                alt=""
+                fill
+                sizes="176px"
+                className="object-cover"
+              />
             </div>
-          ))}
-          {text.facts.map(({ label, value }) => (
-            <div key={label}>
-              <dt className="text-xs text-muted-foreground">{label}</dt>
-              <dd className="mt-1 text-sm font-bold">{value}</dd>
+            <div className="min-w-0 flex-1">
+              <p className="text-muted-foreground">{text.service}</p>
+              <h2 className="text-2xl leading-snug sm:text-3xl sm:leading-snug">
+                {text.name}
+              </h2>
+              <p className="mt-1 text-muted-foreground">
+                {t("bookingNumber", { ref: booking.ref })}
+              </p>
             </div>
-          ))}
-        </dl>
+            <BookingStatusBadge status={status} />
+          </header>
 
-        <section className="border-t border-border p-5">
-          <h3 className="text-sm font-bold">{tCheckout("guestDetailsTitle")}</h3>
-          <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
-            {customerFields.map(({ label, value, ltr }) => (
-              <div key={label} className="min-w-0">
-                <dt className="text-xs text-muted-foreground">{label}</dt>
-                <dd className="mt-1 break-words text-sm font-bold">
-                  <bdi dir={ltr ? "ltr" : undefined}>{value}</bdi>
-                </dd>
+          <dl className="grid grid-cols-1 gap-x-8 gap-y-5 px-5 pb-6 sm:grid-cols-2 sm:px-7">
+            {[text.from, text.to].map(({ label, value }) => (
+              <div key={label} className="rounded-2xl bg-muted p-4">
+                <dt className="text-sm text-muted-foreground">{label}</dt>
+                <dd className="mt-1 font-bold leading-relaxed">{value}</dd>
+              </div>
+            ))}
+            {text.facts.map(({ label, value }) => (
+              <div key={label}>
+                <dt className="text-sm text-muted-foreground">{label}</dt>
+                <dd className="mt-1 font-bold">{value}</dd>
               </div>
             ))}
           </dl>
-        </section>
 
-        <footer className="space-y-3 border-t border-border bg-muted p-5">
-          {booking.kind === "trip" && booking.discount > 0 && (
-            <div className="flex items-center justify-between text-sm text-success">
-              <span>
-                {tPayment("discount")} ({booking.promoCode})
-              </span>
-              <span className="font-semibold">
-                − {booking.discount.toLocaleString("en-US")} EGP
-              </span>
+          <section className="border-t border-border p-5 sm:p-7">
+            <h3 className="text-xl">{tCheckout("guestDetailsTitle")}</h3>
+            <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+              {customerFields.map(({ label, value, ltr }) => (
+                <div key={label} className="min-w-0">
+                  <dt className="text-sm text-muted-foreground">{label}</dt>
+                  <dd className="mt-1 break-words font-bold">
+                    <bdi dir={ltr ? "ltr" : undefined}>{value}</bdi>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <TicketCut />
+          <footer className="space-y-3 p-5 sm:p-7">
+            {booking.kind === "trip" && booking.discount > 0 && (
+              <div className="flex items-center justify-between text-sm text-success">
+                <span>
+                  {tPayment("discount")} ({booking.promoCode})
+                </span>
+                <span className="font-semibold">
+                  − {booking.discount.toLocaleString("en-US")} EGP
+                </span>
+              </div>
+            )}
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="font-bold">{tCheckout("total")}</p>
+                {status !== "cancelled" && (
+                  <p className="mt-0.5 text-sm text-muted-foreground">
+                    {t("notPaidYet")}
+                  </p>
+                )}
+              </div>
+              <BookingPrice total={booking.total} />
             </div>
+          </footer>
+        </article>
+
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap print:hidden">
+          <Button
+            variant="outline"
+            className="h-12 gap-2 rounded-full px-6"
+            onClick={() => window.print()}
+          >
+            <Printer className="h-4 w-4" />
+            {t("print")}
+          </Button>
+          {/* في الحجز الجديد زرار واتساب ظاهر فوق */}
+          {!celebrate && (
+            <a
+              href={text.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium transition-colors hover:bg-muted"
+            >
+              <FaWhatsapp className="h-4 w-4 text-success" />
+              {t(status === "cancelled" ? "tellCancel" : "sendWhatsApp")}
+            </a>
           )}
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="font-bold">{tCheckout("total")}</p>
-              {status !== "cancelled" && (
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {t("notPaidYet")}
-                </p>
-              )}
-            </div>
-            <BookingPrice total={booking.total} />
-          </div>
-        </footer>
-      </article>
+          {status === "upcoming" ? (
+            <Button
+              variant="ghost"
+              className="h-12 rounded-full px-6 text-destructive hover:bg-destructive/10 hover:text-destructive sm:ms-auto"
+              onClick={() => setCancelOpen(true)}
+            >
+              {t("actionCancel")}
+            </Button>
+          ) : (
+            <Button
+              className="h-12 rounded-full px-6 font-bold sm:ms-auto"
+              onClick={() => bookAgain(booking)}
+            >
+              {t("actionBookAgain")}
+            </Button>
+          )}
+        </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap print:hidden">
-        <Button
-          variant="outline"
-          className="h-11 gap-2 px-5"
-          onClick={() => window.print()}
-        >
-          <Printer className="h-4 w-4" />
-          {t("print")}
-        </Button>
-        {/* في الحجز الجديد زرار واتساب ظاهر فوق */}
-        {!celebrate && (
-          <a
-            href={text.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-medium transition-colors hover:bg-muted"
-          >
-            <FaWhatsapp className="h-4 w-4 text-success" />
-            {t(status === "cancelled" ? "tellCancel" : "sendWhatsApp")}
-          </a>
-        )}
-        {status === "upcoming" ? (
-          <Button
-            variant="ghost"
-            className="h-11 px-5 text-destructive hover:bg-destructive/10 hover:text-destructive sm:ms-auto"
-            onClick={() => setCancelOpen(true)}
-          >
-            {t("actionCancel")}
-          </Button>
-        ) : (
-          <Button
-            className="h-11 px-5 font-bold sm:ms-auto"
-            onClick={() => bookAgain(booking)}
-          >
-            {t("actionBookAgain")}
-          </Button>
-        )}
+        <CancelBookingDialog
+          booking={cancelOpen ? booking : null}
+          onClose={() => setCancelOpen(false)}
+        />
       </div>
-
-      <CancelBookingDialog
-        booking={cancelOpen ? booking : null}
-        onClose={() => setCancelOpen(false)}
-      />
-    </div>
+    </>
   );
 }

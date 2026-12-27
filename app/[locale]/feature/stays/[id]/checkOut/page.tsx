@@ -10,6 +10,7 @@ import type { RootState, AppDispatch } from "@/store/store";
 import { addBooking, createBookingRef } from "@/store/slices/bookingsSlice";
 import { GuestDetailsForm } from "@/component_items/booking/GuestDetailsForm";
 import { MasarBookingSummary } from "@/component_items/booking/MasarBookingSummary";
+import { StayStage } from "@/component_items/hotels/StayStage";
 import { useGuestDetails } from "@/hooks/useGuestDetails";
 import { getRoomPrice } from "@/lib/pricing";
 import {
@@ -91,12 +92,10 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="container-page py-8 md:py-12">
-      <h1 className="mb-8 text-3xl md:text-5xl rtl:leading-[1.35]">
-        {t("pageTitle")}
-      </h1>
+    <>
+      <StayStage hotel={hotel} title={t("pageTitle")} />
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-start lg:gap-8">
+      <div className="container-page py-8 md:py-10 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-start lg:gap-8">
         <GuestDetailsForm
           value={guest}
           onChange={setGuest}
@@ -121,6 +120,6 @@ export default function CheckoutPage() {
           />
         </div>
       </div>
-    </div>
+    </>
   );
 }

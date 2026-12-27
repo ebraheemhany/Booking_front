@@ -21,13 +21,23 @@ export interface DateRangeValue {
 interface DateRangePickerProps {
   value: DateRangeValue;
   onChange: (value: DateRangeValue) => void;
+  /** لو زرار تاني في الصفحة بيفتح التقويم */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
-export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
+export function DateRangePicker({
+  value,
+  onChange,
+  open: openProp,
+  onOpenChange,
+}: DateRangePickerProps) {
   const t = useTranslations("StaySearch");
   const locale = useLocale();
   const dateLocale = locale === "ar" ? ar : enUS;
-  const [open, setOpen] = useState(false);
+  const [innerOpen, setInnerOpen] = useState(false);
+  const open = openProp ?? innerOpen;
+  const setOpen = onOpenChange ?? setInnerOpen;
 
   const nights =
     value.checkIn && value.checkOut

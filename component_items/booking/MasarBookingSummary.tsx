@@ -2,7 +2,6 @@
 import { useContentLocale } from "@/hooks/useContentLocale";
 
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { format, differenceInCalendarDays } from "date-fns";
 import { ar, enUS } from "date-fns/locale";
 import { Star, ShieldCheck } from "lucide-react";
@@ -60,18 +59,6 @@ export function MasarBookingSummary({
 
   return (
     <BookingTicket
-      media={
-        <div className="relative aspect-video">
-          <Image
-            src={hotel.image}
-            alt=""
-            fill
-            loading="eager"
-            sizes="(max-width: 1024px) 100vw, 448px"
-            className="object-cover"
-          />
-        </div>
-      }
       footer={
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">

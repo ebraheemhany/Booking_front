@@ -1,10 +1,10 @@
 "use client";
-import { useContentLocale } from "@/hooks/useContentLocale";
 
 import { useTranslations } from "next-intl";
+import { CalendarCheck, CalendarX, Check } from "lucide-react";
+import { useContentLocale } from "@/hooks/useContentLocale";
 import { useConvertedPrice } from "@/hooks/useConvertedPrice";
 import type { RoomOption } from "./HotelCard";
-import { Button } from "@/components/ui/button";
 
 interface RoomListItemProps {
   room: RoomOption;
@@ -18,19 +18,21 @@ interface RoomListItemProps {
 function PriceOption({
   label,
   price,
-  note,
   isSelected,
   disabled,
   onSelect,
 }: {
   label: string;
   price: number;
-  note: string;
   isSelected: boolean;
   disabled: boolean;
   onSelect: () => void;
 }) {
+  const t = useTranslations("Hotels");
   const { formattedPrice, currency, isLoading } = useConvertedPrice(price);
+  const soft = isSelected
+    ? "text-white/80 dark:text-night/80"
+    : "text-muted-foreground";
 
   return (
     <button
@@ -38,20 +40,31 @@ function PriceOption({
       onClick={onSelect}
       disabled={disabled}
       aria-pressed={isSelected}
-      className={`flex-1 rounded-xl border p-3 text-start transition-colors ${
+      className={`flex flex-1 items-center justify-between gap-3 rounded-2xl p-4 text-start transition-colors disabled:opacity-50 ${
         isSelected
-          ? "border-primary bg-primary/15"
-          : "border-border enabled:hover:bg-muted"
-      } disabled:opacity-50`}
+          ? "bg-night text-white dark:bg-gold dark:text-night"
+          : "bg-muted enabled:hover:bg-secondary"
+      }`}
     >
-      <p className="mb-1 text-xs text-muted-foreground">{label}</p>
-      <p className="text-lg font-bold text-foreground">
-        {isLoading ? "..." : formattedPrice}
-        <span className="ms-1 inline-block text-sm font-normal text-muted-foreground">
-          {currency}
+      <span>
+        <span className={`block ${soft}`}>{label}</span>
+        <span className="mt-1 block text-2xl font-bold">
+          {isLoading ? "..." : formattedPrice}{" "}
+          <span className={`text-sm font-normal ${soft}`}>
+            {currency} {t("perNight")}
+          </span>
         </span>
-      </p>
-      <p className="mt-1 text-[11px] text-muted-foreground">{note}</p>
+      </span>
+      <span
+        aria-hidden="true"
+        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
+          isSelected
+            ? "bg-gold text-night dark:bg-night dark:text-gold"
+            : "border-2 border-border"
+        }`}
+      >
+        {isSelected && <Check className="h-4 w-4" />}
+      </span>
     </button>
   );
 }
@@ -66,29 +79,27 @@ export function RoomListItem({
   const tooSmall = room.maxGuests < guests;
   const t = useTranslations("Hotels");
   const locale = useContentLocale();
+  const CancelIcon = room.freeCancellation ? CalendarCheck : CalendarX;
 
   return (
-    <div
-      className={`rounded-2xl border p-4 transition-colors ${
-        isSelected ? "border-primary/40" : "border-border"
-      }`}
-    >
-      <h3 className="mb-1 text-base font-bold text-foreground">
-        {room.name[locale]}
-      </h3>
-      <p className="mb-3 text-xs text-muted-foreground">
+    <article className="rounded-3xl border border-border bg-card p-4 sm:p-6">
+      <h3 className="text-2xl leading-snug">{room.name[locale]}</h3>
+      <p className="mt-1 text-muted-foreground">
         {t("roomMeta", {
           size: room.sizeSqm,
           bed: room.bedType[locale],
           guests: room.maxGuests,
         })}
       </p>
+      <p className="mt-2 flex items-center gap-2 text-sm">
+        <CancelIcon className="h-4 w-4 shrink-0 text-brand" />
+        {t(room.freeCancellation ? "freeCancellation" : "noFreeCancellation")}
+      </p>
 
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="mt-5 flex flex-col gap-2 sm:flex-row">
         <PriceOption
           label={t("basePriceLabel")}
           price={room.basePrice}
-          note={t("payAtCheckIn")}
           isSelected={isSelected && !withBreakfast}
           disabled={tooSmall}
           onSelect={() => onSelect(false)}
@@ -97,35 +108,17 @@ export function RoomListItem({
           <PriceOption
             label={t("breakfastPriceLabel")}
             price={room.breakfastPrice}
-            note={
-              room.freeCancellation
-                ? t("freeCancellation")
-                : t("noFreeCancellation")
-            }
             isSelected={isSelected && withBreakfast}
             disabled={tooSmall}
             onSelect={() => onSelect(true)}
           />
         )}
       </div>
-
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="text-xs font-semibold text-destructive">
-          {tooSmall && t("roomTooSmall", { max: room.maxGuests })}
+      {tooSmall && (
+        <p className="mt-3 text-sm font-semibold text-destructive">
+          {t("roomTooSmall", { max: room.maxGuests })}
         </p>
-        <Button
-          disabled={tooSmall}
-          onClick={() => onSelect(withBreakfast)}
-          variant={isSelected ? "default" : "outline"}
-          className={
-            isSelected
-              ? "bg-primary font-bold text-primary-foreground hover:bg-primary/90"
-              : "border-border bg-transparent text-foreground hover:bg-muted"
-          }
-        >
-          {isSelected ? t("selected") : t("select")}
-        </Button>
-      </div>
-    </div>
+      )}
+    </article>
   );
 }

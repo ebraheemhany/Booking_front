@@ -1,15 +1,16 @@
 "use client";
-import { useContentLocale } from "@/hooks/useContentLocale";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
-import { HotelGallery } from "./HotelGallery";
-import { HotelDetailsTabs } from "./HotelDetailsTabs";
-import { HotelBookingCard } from "./HotelBookingCard";
-import { RoomListItem } from "./RoomListItem";
-import type { HotelDetails } from "./HotelCard";
+import { Check } from "lucide-react";
+import { useContentLocale } from "@/hooks/useContentLocale";
 import type { RootState } from "@/store/store";
+import { HotelBookingCard } from "./HotelBookingCard";
+import type { HotelDetails } from "./HotelCard";
+import { RoomListItem } from "./RoomListItem";
+import { StayStage } from "./StayStage";
 
 export function HotelDetailsView({ hotel }: { hotel: HotelDetails }) {
   const t = useTranslations("Hotels");
@@ -18,79 +19,72 @@ export function HotelDetailsView({ hotel }: { hotel: HotelDetails }) {
   const guests = useSelector(
     ({ staySearch }: RootState) => staySearch.adults + staySearch.children,
   );
-  const [activeTab, setActiveTab] = useState<"rooms" | "facilities" | "photos">(
-    "rooms",
-  );
-  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
-  const [withBreakfast, setWithBreakfast] = useState(false);
+  const [choice, setChoice] = useState<{
+    roomId: string;
+    breakfast: boolean;
+  } | null>(null);
 
-  const selectedRoom = hotel.rooms.find((r) => r.id === selectedRoomId);
+  // لحد ما العميل يختار: أول غرفة تكفي عدد الضيوف
+  const selectedRoom = choice
+    ? hotel.rooms.find((room) => room.id === choice.roomId)
+    : hotel.rooms.find((room) => room.maxGuests >= guests);
+  const withBreakfast = choice?.breakfast ?? false;
 
   return (
-    <div className="container-page py-6 md:py-10">
-      <HotelGallery
-        images={hotel.images}
-        hotelName={hotel.name[locale]}
-        location={hotel.location[locale]}
-      />
-      <p className="mt-3 text-sm text-muted-foreground">
-        {locale === "ar"
-          ? "الصور للوجهة والأسعار تقديرية. نرسل لك اسم المكان وصور الغرف ونؤكد السعر النهائي عبر واتساب قبل الدفع."
-          : "Photos show the destination and prices are estimates. We send you the property name and room photos, and confirm the final price on WhatsApp before you pay."}
-      </p>
+    <>
+      <StayStage hotel={hotel} />
 
-      <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
-        <div>
-          <HotelDetailsTabs active={activeTab} onChange={setActiveTab} />
-
-          {activeTab === "rooms" && (
-            <div className="mt-4 space-y-4">
+      <div className="container-page grid grid-cols-1 gap-8 py-8 md:py-12 lg:grid-cols-[minmax(0,1fr)_28rem]">
+        <div className="min-w-0 space-y-10">
+          <section>
+            <h2 className="text-3xl">{t("chooseRoom")}</h2>
+            <p className="mt-2 leading-relaxed text-muted-foreground">
+              {locale === "ar"
+                ? "الصور للوجهة والأسعار تقديرية. نرسل لك اسم المكان وصور الغرف ونؤكد السعر النهائي عبر واتساب قبل الدفع."
+                : "Photos show the destination and prices are estimates. We send you the property name and room photos, and confirm the final price on WhatsApp before you pay."}
+            </p>
+            <div className="mt-6 space-y-4">
               {hotel.rooms.map((room) => (
                 <RoomListItem
                   key={room.id}
                   room={room}
                   guests={guests}
-                  isSelected={selectedRoomId === room.id}
-                  withBreakfast={selectedRoomId === room.id && withBreakfast}
-                  onSelect={(breakfast) => {
-                    setSelectedRoomId(room.id);
-                    setWithBreakfast(breakfast);
-                  }}
+                  isSelected={selectedRoom?.id === room.id}
+                  withBreakfast={withBreakfast}
+                  onSelect={(breakfast) =>
+                    setChoice({ roomId: room.id, breakfast })
+                  }
                 />
               ))}
             </div>
-          )}
+          </section>
 
-          {activeTab === "facilities" && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {hotel.facilities.map((f) => (
-                <span
-                  key={f}
-                  className="rounded-lg border border-border px-3 py-2 text-sm text-foreground/85"
-                >
-                  {t(`amenity_${f}`)}
-                </span>
+          <section>
+            <h2 className="text-3xl">{t("tabFacilities")}</h2>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+              {hotel.facilities.map((facility) => (
+                <li key={facility} className="flex items-center gap-2.5">
+                  <Check className="h-4 w-4 shrink-0 text-brand" />
+                  {t(`amenity_${facility}`)}
+                </li>
               ))}
-            </div>
-          )}
+            </ul>
+          </section>
 
-          {activeTab === "photos" && (
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {hotel.images.map((img, i) => (
-                <div
-                  key={i}
-                  className="relative aspect-square overflow-hidden rounded-lg"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={img}
-                    alt={`${hotel.name[locale]} ${i + 1}`}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ))}
+          {hotel.images.slice(1).map((src) => (
+            <div
+              key={src}
+              className="relative aspect-video overflow-hidden rounded-3xl"
+            >
+              <Image
+                src={src}
+                alt={hotel.location[locale]}
+                fill
+                sizes="(max-width: 1024px) 100vw, 740px"
+                className="object-cover"
+              />
             </div>
-          )}
+          ))}
         </div>
 
         <div className="lg:sticky lg:top-24 lg:self-start">
@@ -101,6 +95,6 @@ export function HotelDetailsView({ hotel }: { hotel: HotelDetails }) {
           />
         </div>
       </div>
-    </div>
+    </>
   );
 }

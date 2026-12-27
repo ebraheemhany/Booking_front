@@ -314,6 +314,11 @@
 
 /* الفاتورة بتتطبع بخلفية بيضا حتى لو الموقع على الوضع الداكن */
 @media print {
+  /* الطباعة من الوضع الغامق ماتستناش انتقال الألوان */
+  body {
+    transition: none !important;
+  }
+
   :root,
   .dark {
     --background: #ffffff;

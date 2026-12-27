@@ -7,7 +7,7 @@ export function BookingPrice({ total }: { total: number }) {
   const { formattedPrice, currency, isLoading } = useConvertedPrice(total);
 
   return (
-    <span className="text-xl font-bold text-foreground">
+    <span className="shrink-0 text-2xl font-bold whitespace-nowrap text-brand sm:text-3xl">
       {isLoading ? "..." : formattedPrice}{" "}
       <span className="text-sm font-normal text-muted-foreground">
         {currency}
