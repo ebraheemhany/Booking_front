@@ -175,17 +175,17 @@ export function CarCard({
 
   // ── شكل الـ Grid (عمودي) — الأصلي ──
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg hover:shadow-black/5">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/40">
       <div className="relative aspect-16/10 w-full overflow-hidden">
         <Image
           src={specs.image}
           alt=""
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover"
         />
 
-        <span className="absolute start-3 top-3 rounded-md bg-[#0b1e3d]/85 px-2.5 py-1 text-xs font-semibold text-white">
+        <span className="absolute start-3 top-3 bg-white px-2.5 py-1 text-xs font-semibold text-night">
           {tFilters(categoryLabelKey[specs.category] ?? "categoryAll")}
         </span>
       </div>

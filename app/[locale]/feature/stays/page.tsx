@@ -29,7 +29,7 @@ export default async function StaysPage({ params }: LocaleParams) {
         tagline={t("tagline")}
         title={t("title")}
         description={t("description")}
-        image="/image/hotal_2.jpg"
+        image="/image/hero_2.jpg"
       />
       <StaysSearch />
       <SignInBanner />

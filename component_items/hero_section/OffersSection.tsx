@@ -2,27 +2,24 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowRight, BedDouble, CarFront, Plane } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { mockCars } from "@/data/mockCars";
 import { useContentLocale } from "@/hooks/useContentLocale";
 import { whatsappUrl } from "@/lib/site";
-import { mockHotelDetails } from "../hotels/mockHotelDetails";
 import { SectionHeader } from "../SectionHeader";
 import { OfferCard, type Offer } from "./OfferCard";
 
 interface OfferSection {
   id: string;
-  navKey: "stays" | "limousine" | "fastTrack";
+  navKey: "limousine" | "fastTrack";
   href: string;
-  icon: React.ElementType;
   description: string;
   cta: string;
   offers: Offer[];
 }
 
 // السعر والصورة والاسم من بيانات الموقع نفسها، فالعرض بيطابق الصفحة اللي بيفتحها
-const HOTEL_IDS = ["3", "2", "6", "1"];
 const CAR_OFFERS = [
   { id: "5", key: "hyundai" },
   { id: "2", key: "fortuner" },
@@ -38,21 +35,6 @@ function useSections(): OfferSection[] {
   const tCard = useTranslations("CarCard");
   const tWhatsApp = useTranslations("WhatsApp");
   const locale = useContentLocale();
-
-  const hotelOffers: Offer[] = HOTEL_IDS.flatMap((id) => {
-    const hotel = mockHotelDetails.find((h) => h.id === id);
-    if (!hotel) return [];
-    return {
-      href: `/feature/stays/${id}`,
-      image: hotel.image,
-      badgeLabel: hotel.location[locale],
-      title: hotel.name[locale],
-      rating: hotel.stars,
-      priceFrom: hotel.pricePerNight,
-      priceUnit: t("stays.offerCommon.priceUnit"),
-      ctaLabel: t("stays.offerCommon.ctaLabel"),
-    };
-  });
 
   const carOffers: Offer[] = CAR_OFFERS.flatMap(({ id, key }) => {
     const car = mockCars.find(({ specs }) => specs.id === id);
@@ -91,19 +73,9 @@ function useSections(): OfferSection[] {
 
   return [
     {
-      id: "stays",
-      navKey: "stays",
-      href: "/feature/stays",
-      icon: BedDouble,
-      description: t("stays.description"),
-      cta: t("stays.cta"),
-      offers: hotelOffers,
-    },
-    {
       id: "carRental",
       navKey: "limousine",
       href: "/feature/lemozeen",
-      icon: CarFront,
       description: t("carRental.description"),
       cta: t("carRental.cta"),
       offers: carOffers,
@@ -112,7 +84,6 @@ function useSections(): OfferSection[] {
       id: "travel",
       navKey: "fastTrack",
       href: "/feature/fast-track",
-      icon: Plane,
       description: t("travel.description"),
       cta: t("travel.cta"),
       offers: [
@@ -149,13 +120,12 @@ export function OffersSection() {
   const active = sections.find((s) => s.id === activeId) ?? sections[0];
 
   return (
-    <section className="container-page py-16 md:py-24">
+    <section className="container-page py-20 md:py-28">
       <SectionHeader
-        eyebrow={t("eyebrow")}
-        title={t("title")}
+        title={t("eyebrow")}
         action={
-          <div role="tablist" className="flex rounded-xl bg-muted p-1">
-            {sections.map(({ id, navKey, icon: Icon }) => {
+          <div role="tablist" className="flex gap-7 border-b border-border">
+            {sections.map(({ id, navKey }) => {
               const isActive = id === active.id;
               return (
                 <button
@@ -166,13 +136,12 @@ export function OffersSection() {
                   aria-selected={isActive}
                   aria-controls="offers-panel"
                   onClick={() => setActiveId(id)}
-                  className={`flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors sm:px-4 ${
+                  className={`-mb-px h-11 border-b-2 text-sm font-semibold transition-colors ${
                     isActive
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "border-primary text-foreground"
+                      : "border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <Icon className="hidden h-4 w-4 sm:block" />
                   {tNav(navKey)}
                 </button>
               );
@@ -199,7 +168,7 @@ export function OffersSection() {
           </Link>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {active.offers.map((offer) => (
             <OfferCard key={offer.title} {...offer} />
           ))}

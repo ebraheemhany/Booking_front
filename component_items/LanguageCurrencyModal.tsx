@@ -137,7 +137,7 @@ export default function LanguageCurrencyModal({
         <div className="flex gap-3 border-t border-border px-6 py-4">
           <Button
             onClick={handleSave}
-            className="flex-1 bg-primary text-foreground hover:bg-primary/90"
+            className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
           >
             {t("save")}
           </Button>

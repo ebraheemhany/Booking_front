@@ -21,8 +21,8 @@ function PackageCard({ item }: { item: FastTrackPackage }) {
 
   return (
     <article
-      className={`flex flex-col rounded-2xl border bg-card p-6 shadow-xl shadow-black/5 ${
-        item.featured ? "border-primary" : "border-border"
+      className={`flex flex-col rounded-2xl border bg-card p-8 ${
+        item.featured ? "border-2 border-primary" : "border-border"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">

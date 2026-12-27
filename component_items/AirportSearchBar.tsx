@@ -175,7 +175,7 @@ export function AirportSearchBar({
 
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/5">
-      <div className="flex w-full flex-col divide-y divide-border md:flex-row md:divide-x md:divide-y-0">
+      <div className="grid w-full grid-cols-2 divide-border max-lg:gap-px max-lg:bg-border max-lg:[&>:not(:last-child)]:bg-card md:grid-cols-3 lg:flex lg:divide-x">
         {/* نوع المشوار */}
         <Popover open={tripTypeOpen} onOpenChange={setTripTypeOpen}>
           <PopoverTrigger
@@ -312,7 +312,7 @@ export function AirportSearchBar({
         {/* زرار البحث */}
         <Button
           onClick={handleSearchClick}
-          className="h-14 shrink-0 gap-2 rounded-none px-6 text-sm font-bold md:h-auto"
+          className="h-14 shrink-0 gap-2 rounded-none px-6 text-sm font-bold max-lg:col-span-full lg:h-auto"
         >
           <Search className="h-4 w-4" />
           {t("search")}

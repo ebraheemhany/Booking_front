@@ -10,6 +10,10 @@
   /* Inter للاتيني والسيريلي والأرقام، و IBM Plex Sans Arabic للعربي */
   --font-sans: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
   --font-display: var(--font-playfair), serif;
+  --font-heading: var(--font-messiri), var(--font-inter), system-ui, sans-serif;
+  --radius-3xl: 1.5rem;
+  --color-night: #0a2a33;
+  --color-gold: #dcb468;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
@@ -34,51 +38,51 @@
 }
 
 :root {
-  --background: #f8f7f4;
-  --foreground: #0b1e3d;
-  --border: #e2e0da;
-  --muted: #eeece6;
-  --muted-foreground: #5c6370;
-  --accent: #fdf3e4;
-  --accent-foreground: #0b1e3d;
+  --background: #fcfdfc;
+  --foreground: #0c2b34;
+  --border: #d9e3e3;
+  --muted: #eff4f4;
+  --muted-foreground: #4e666d;
+  --accent: #eff4f4;
+  --accent-foreground: #0c2b34;
   --popover: #ffffff;
-  --popover-foreground: #0b1e3d;
-  --primary: #c9a96e;
-  --primary-foreground: #0b1e3d;
-  /* الدهبي الفاتح تباينه ضعيف كنص على الأبيض، فالنصوص والأيقونات بتستخدم brand */
-  --brand: #8a6426;
+  --popover-foreground: #0c2b34;
+  /* دهبي للأزرار وبترولي للنصوص والروابط، زي ألوان اللوجو */
+  --primary: #dcb468;
+  --primary-foreground: #0a2a33;
+  --brand: #0f5e6b;
   --success: #15803d;
-  --secondary: #f0efe9;
-  --secondary-foreground: #0b1e3d;
+  --secondary: #e6efef;
+  --secondary-foreground: #0c2b34;
   --card: #ffffff;
-  --card-foreground: #0b1e3d;
-  --ring: rgba(201, 169, 110, 0.45);
-  --input: #f1f1ef;
+  --card-foreground: #0c2b34;
+  --ring: rgba(15, 94, 107, 0.45);
+  --input: #f3f7f7;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   color-scheme: light;
 }
 
 .dark {
-  --background: #0b1220;
-  --foreground: #f5f5f5;
-  --border: #1f2937;
-  --muted: #111827;
-  --muted-foreground: #9ca3af;
-  --accent: rgba(201, 169, 110, 0.12);
-  --accent-foreground: #c9a96e;
-  --popover: #101b2d;
+  --background: #071a20;
+  --foreground: #f1f6f6;
+  --border: #1f3d46;
+  --muted: #0f2a32;
+  --muted-foreground: #a3b8bd;
+  --accent: rgba(220, 180, 104, 0.14);
+  --accent-foreground: #e3c07f;
+  --popover: #0d262e;
   --popover-foreground: #f5f5f5;
-  --primary: #c9a96e;
-  --primary-foreground: #112033;
-  --brand: #dcbf87;
+  --primary: #dcb468;
+  --primary-foreground: #0a2a33;
+  --brand: #e3c07f;
   --success: #4ade80;
-  --secondary: #111827;
+  --secondary: #0d262e;
   --secondary-foreground: #f5f5f5;
-  --card: #101b2d;
+  --card: #0d262e;
   --card-foreground: #f5f5f5;
   --ring: rgba(201, 169, 110, 0.6);
-  --input: #1f2937;
+  --input: #12323b;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   color-scheme: dark;
@@ -106,6 +110,8 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
     text-wrap: balance;
   }
 
@@ -114,7 +120,6 @@
     cursor: pointer;
   }
 
-  button,
   input,
   textarea,
   select {
@@ -129,7 +134,7 @@
   }
 
   ::selection {
-    background: rgba(201, 169, 110, 0.35);
+    background: rgba(201, 169, 110, 0.4);
     color: var(--foreground);
   }
 }

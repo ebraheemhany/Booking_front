@@ -74,7 +74,7 @@ export function HotelCard({ hotel, layout = "grid", onView }: HotelCardProps) {
   const starsRow = (
     <div className="flex items-center gap-0.5">
       {Array.from({ length: specs.stars }).map((_, i) => (
-        <Star key={i} className="h-3 w-3 fill-primary text-primary" />
+        <Star key={i} className="h-3 w-3 fill-gold text-gold" />
       ))}
     </div>
   );
@@ -132,7 +132,7 @@ export function HotelCard({ hotel, layout = "grid", onView }: HotelCardProps) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute start-3 top-3 rounded-md bg-[#0b1e3d]/85 px-2.5 py-1 text-xs font-semibold text-white">
+        <span className="absolute start-3 top-3 rounded-md bg-night/85 px-2.5 py-1 text-xs font-semibold text-white">
           {t(roomTypeLabelKey[specs.roomType])}
         </span>
       </div>

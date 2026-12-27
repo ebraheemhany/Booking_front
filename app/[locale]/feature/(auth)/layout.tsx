@@ -13,23 +13,23 @@ export default async function AuthLayout({
   const t = await getTranslations("NightsHero");
 
   return (
-    <div className="grid min-h-[calc(100dvh-4.5rem)] lg:grid-cols-2">
+    <div className="grid min-h-[calc(100dvh-5rem)] lg:grid-cols-2">
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="w-full max-w-md">{children}</div>
       </div>
 
       <div className="relative hidden lg:block">
         <Image
-          src="/image/hero_2.jpg"
+          src="/image/egypt-felucca.webp"
           alt=""
           fill
           loading="eager"
           sizes="50vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0b1e3d] via-[#0b1e3d]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-12 text-white">
-          <p className="text-3xl font-bold leading-snug">{t("title")}</p>
+          <p className="font-heading text-4xl font-semibold leading-snug">{t("title")}</p>
           <p className="mt-3 max-w-md leading-relaxed text-white/80">
             {t("description")}
           </p>

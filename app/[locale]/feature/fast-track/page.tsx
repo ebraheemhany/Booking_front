@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight } from "lucide-react";
 import { airportKeys } from "@/component_items/airportData";
 import { HeroSection } from "@/component_items/Hero_page_Section";
 import { SignInBanner } from "@/component_items/SignInBanner";
@@ -43,14 +42,13 @@ export default async function FastTrackPage({ params, searchParams }: Props) {
         tagline={t("tagline")}
         title={t("title")}
         description={t("description")}
-        image="/image/air_2.jpg"
+        image="/image/air_4.jpeg"
         action={
           <Link
             href="/feature/fast-track/packages"
-            className="inline-flex h-13 items-center gap-2 rounded-lg bg-primary px-7 font-bold text-primary-foreground transition-colors hover:bg-[#d8bc86]"
+            className="inline-flex h-13 items-center rounded-full bg-white px-8 font-semibold text-night transition-colors hover:bg-gold"
           >
             {copy.packagesLink}
-            <ArrowRight className="h-5 w-5 rtl:rotate-180" />
           </Link>
         }
       />

@@ -49,13 +49,13 @@ export const Footer = () => {
   const pathname = usePathname();
 
   return (
-    <footer className="print:hidden bg-[#0b1e3d] text-white dark:border-t dark:border-border dark:bg-[#080e1a]">
+    <footer className="print:hidden bg-night text-white dark:border-t dark:border-border dark:bg-[#05141a]">
       <div className="container-page pb-24 pt-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
               {/* خلفية فاتحة لأن أجزاء اللوجو الكحلي بتختفي على الكحلي */}
-              <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#f8f7f4]">
+              <span className="flex h-14 w-14 items-center justify-center bg-white">
                 <Image src={logo} alt="" width={48} height={48} />
               </span>
               <p className="text-lg font-bold">{t("tagline")}</p>
@@ -115,7 +115,7 @@ export const Footer = () => {
                 href={`tel:${SITE.phone.replace(/\s/g, "")}`}
                 className={`flex items-center gap-2.5 ${linkClass}`}
               >
-                <Phone className="h-4 w-4 text-primary" />
+                <Phone className="h-4 w-4 text-white/65" />
                 <span dir="ltr">{SITE.phone}</span>
               </a>
             </li>
@@ -124,7 +124,7 @@ export const Footer = () => {
                 href={`mailto:${SITE.email}`}
                 className={`flex items-center gap-2.5 ${linkClass}`}
               >
-                <Mail className="h-4 w-4 text-primary" />
+                <Mail className="h-4 w-4 text-white/65" />
                 {SITE.email}
               </a>
             </li>
@@ -135,7 +135,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className={`flex items-center gap-2.5 ${linkClass}`}
               >
-                <FaWhatsapp className="h-4 w-4 text-primary" />
+                <FaWhatsapp className="h-4 w-4 text-white/65" />
                 {tNights("chatWithUs")}
               </a>
             </li>
@@ -155,7 +155,7 @@ export const Footer = () => {
                 onClick={() => router.replace(pathname, { locale: code })}
                 aria-current={code === locale ? "true" : undefined}
                 className={
-                  code === locale ? "font-semibold text-primary" : linkClass
+                  code === locale ? "font-semibold text-white" : linkClass
                 }
               >
                 {label}
@@ -183,7 +183,7 @@ export const Footer = () => {
           <p>
             {t("copyright")} {t("developedBy")} Ibrahim Hany
           </p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/terms" className={linkClass}>
               {tLegal("termsTitle")}
             </Link>

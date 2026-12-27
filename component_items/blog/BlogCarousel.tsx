@@ -28,7 +28,7 @@ export function BlogCarousel() {
   return (
     <section className="border-y border-border bg-muted/50 py-16 md:py-24">
       <div className="container-page">
-        <SectionHeader eyebrow={t("eyebrow")} title={t("title")} />
+        <SectionHeader title={t("title")} />
         <Carousel
           setApi={setApi}
           opts={{ direction: locale === "ar" ? "rtl" : "ltr", align: "start" }}

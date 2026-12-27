@@ -94,7 +94,7 @@
     "carRental": {
       "badge": "This Week's Best Car Rental Deals",
       "title": "Car Rental From",
-      "description": "Choose your car with a single click, get comprehensive insurance, and have it delivered right to your door.",
+      "description": "Choose the car that suits you, and your private driver takes you right to the door.",
       "cta": "Discover Cars",
       "imageAlt": "Luxury Car Available for Rent",
       "sidebarLabel": "Car Categories",
@@ -255,14 +255,27 @@
   },
   "FaqSection": {
     "title": "Questions Everyone Asks Before Booking",
+    "helpTitle": "Didn't find your answer?",
+    "helpText": "Message us on WhatsApp and our team will help you plan your trip.",
+    "stops": {
+      "howToBook": "Booking",
+      "aiTripPlanner": "Smart planning",
+      "flightTickets": "Flights",
+      "airportPickup": "Airport pickup",
+      "carClasses": "Car classes",
+      "hireDriver": "Private driver",
+      "englishDrivers": "Day tours",
+      "northCoastTrips": "North Coast",
+      "arabicSupport": "Arabic support"
+    },
     "questions": {
       "howToBook": {
         "q": "How do I book a stay or rent a car with Masar?",
-        "a": "From the home page, choose the section that suits you—accommodations, car rentals, or travel services—and you'll find all the offers ready for direct booking with just one click."
+        "a": "Choose the right section on the home page: limousine, fast track or stays. Then add your details and send your booking request. Our team confirms it by WhatsApp or phone."
       },
       "aiTripPlanner": {
         "q": "What are the benefits of AI-powered smart planning?",
-        "a": "Masar suggests a complete trip package (hotel + car + itinerary) tailored to your schedule and budget, so you don't have to spend time searching and comparing dozens of websites on your own."
+        "a": "The smart assistant suggests a car or stay that fits your time and budget, so you don't have to search and compare on your own."
       },
       "airportPickup": {
         "q": "Do you offer a pickup service from Cairo Airport?",
@@ -270,7 +283,7 @@
       },
       "carClasses": {
         "q": "Are there different categories of cars to choose from?",
-        "a": "From economy cars for getting around town, to family cars that seat 7 passengers, to luxury cars like Mercedes and BMW—all come with comprehensive insurance."
+        "a": "Yes. From economy cars for getting around town, to family cars that seat 7 passengers, to luxury cars like Mercedes and BMW."
       },
       "hireDriver": {
         "q": "Can I hire a private driver by the day or by the week?",
@@ -278,11 +291,11 @@
       },
       "englishDrivers": {
         "q": "Do the drivers speak English and organize daily tours?",
-        "a": "Yes, our drivers are trained to work with foreign visitors, and we can arrange a full-day tour for you to any tourist destination you choose."
+        "a": "Yes, our drivers are used to working with foreign visitors, and we can arrange a full-day tour to any tourist destination you choose."
       },
       "flightTickets": {
         "q": "Do you book domestic and international flights?",
-        "a": "Yes, you can book airline tickets for domestic and international flights on the same platform, at competitive prices and without having to go to another website."
+        "a": "Yes. Message us on WhatsApp with your destination and dates, and we'll send you what's available and the prices."
       },
       "northCoastTrips": {
         "q": "Can I book a trip from Cairo to the North Coast?",
@@ -816,6 +829,8 @@
     "hotelDescription": "Book {name} in {city}, rated {stars} stars. See rooms, facilities and nightly prices."
   },
   "Common": {
+    "pauseSlides": "Pause photos",
+    "playSlides": "Play photos",
     "from": "From",
     "menu": "Menu",
     "close": "Close",

@@ -41,7 +41,7 @@ export default function ThemeToggle() {
             title={t(value)}
             className={`flex h-8 w-9 items-center justify-center rounded-md transition-colors ${
               isActive
-                ? "bg-primary text-primary-foreground"
+                ? "bg-white text-night"
                 : "text-white/60 hover:text-white"
             }`}
           >

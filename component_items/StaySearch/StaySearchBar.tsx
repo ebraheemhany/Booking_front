@@ -15,21 +15,22 @@ export interface StaySearchData {
 }
 
 interface StaySearchBarProps {
+  initial?: StaySearchData;
   onSearch: (data: StaySearchData) => void;
 }
 
-export function StaySearchBar({ onSearch }: StaySearchBarProps) {
+export function StaySearchBar({ initial, onSearch }: StaySearchBarProps) {
   const t = useTranslations("StaySearch");
 
-  const [destination, setDestination] = useState<DestinationValue | null>(null);
-  const [dates, setDates] = useState<DateRangeValue>({
-    checkIn: null,
-    checkOut: null,
-  });
-  const [guests, setGuests] = useState<GuestsValue>({
-    adults: 2,
-    children: 0,
-  });
+  const [destination, setDestination] = useState<DestinationValue | null>(
+    initial?.destination ?? null,
+  );
+  const [dates, setDates] = useState<DateRangeValue>(
+    initial?.dates ?? { checkIn: null, checkOut: null },
+  );
+  const [guests, setGuests] = useState<GuestsValue>(
+    initial?.guests ?? { adults: 2, children: 0 },
+  );
 
   const handleSearchClick = () => {
     onSearch({ destination, dates, guests });

@@ -78,7 +78,7 @@ export function MasarBookingSummary({
               {Array.from({ length: hotel.stars }).map((_, i) => (
                 <Star
                   key={i}
-                  className="h-3 w-3 fill-primary text-primary"
+                  className="h-3 w-3 fill-gold text-gold"
                 />
               ))}
             </div>

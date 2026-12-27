@@ -94,7 +94,7 @@
     "carRental": {
       "badge": "Las mejores ofertas de alquiler de coches de esta semana",
       "title": "Alquiler de coches de",
-      "description": "Elige tu coche con un solo clic, seguro a todo riesgo y entrega a domicilio.",
+      "description": "Elige el coche que más te convenga y tu conductor privado te llevará hasta la puerta.",
       "cta": "Descubre los coches",
       "imageAlt": "Coche de lujo disponible para alquilar",
       "sidebarLabel": "Categorías de coches",
@@ -255,14 +255,27 @@
   },
   "FaqSection": {
     "title": "Preguntas que todo el mundo se hace antes de reservar",
+    "helpTitle": "¿No encuentras tu respuesta?",
+    "helpText": "Escríbenos por WhatsApp y nuestro equipo te ayudará a planificar tu viaje.",
+    "stops": {
+      "howToBook": "Reserva",
+      "aiTripPlanner": "Plan inteligente",
+      "flightTickets": "Vuelos",
+      "airportPickup": "Aeropuerto",
+      "carClasses": "Tipos de coche",
+      "hireDriver": "Chófer privado",
+      "englishDrivers": "Excursiones",
+      "northCoastTrips": "Costa Norte",
+      "arabicSupport": "Ayuda en árabe"
+    },
     "questions": {
       "howToBook": {
         "q": "¿Cómo reservo un alojamiento o alquilo un coche con Masar?",
-        "a": "Desde la página de inicio, elige la sección que más te convenga —alojamientos, alquiler de coches o servicios de viaje— y encontrarás todas las ofertas listas para reservar directamente con un solo clic."
+        "a": "Elige la sección adecuada en la página de inicio: limusina, fast track o alojamientos. Después, indica los detalles y envía tu solicitud de reserva. Nuestro equipo la confirma por WhatsApp o por teléfono."
       },
       "aiTripPlanner": {
         "q": "¿En qué consiste la planificación inteligente con inteligencia artificial?",
-        "a": "Masar te propone un viaje completo (hotel + coche + itinerario) adaptado a tu tiempo y a tu presupuesto, en lugar de que tengas que buscar y comparar tú mismo entre decenas de páginas web."
+        "a": "El asistente inteligente te sugiere el coche o el alojamiento que mejor se adapta a tu tiempo y a tu presupuesto, para que no tengas que buscar y comparar por tu cuenta."
       },
       "airportPickup": {
         "q": "¿Ofrecéis servicio de recogida en el aeropuerto de El Cairo?",
@@ -270,7 +283,7 @@
       },
       "carClasses": {
         "q": "¿Hay diferentes categorías de coches entre las que pueda elegir?",
-        "a": "Desde los vehículos económicos para desplazarse por la ciudad, pasando por los familiares con capacidad para 7 pasajeros, hasta los de lujo como Mercedes y BMW: todos cuentan con un seguro a todo riesgo."
+        "a": "Sí, desde coches económicos para moverse por la ciudad y familiares con capacidad para 7 pasajeros hasta coches de lujo como Mercedes y BMW."
       },
       "hireDriver": {
         "q": "¿Puedo contratar a un conductor privado por días o por semanas?",
@@ -278,11 +291,11 @@
       },
       "englishDrivers": {
         "q": "¿Los conductores hablan inglés y organizan excursiones diarias?",
-        "a": "Sí, nuestros conductores están formados para atender a los visitantes extranjeros, y podemos organizarte una excursión de un día completo a cualquier destino turístico que elijas."
+        "a": "Sí, nuestros conductores están acostumbrados a tratar con visitantes extranjeros, y podemos organizarte una excursión de un día completo a cualquier destino turístico que elijas."
       },
       "flightTickets": {
         "q": "¿Reserváis billetes de avión para vuelos nacionales e internacionales?",
-        "a": "Sí, puedes reservar billetes de avión para vuelos nacionales e internacionales desde la misma plataforma, a precios competitivos y sin tener que buscar en otra web."
+        "a": "Sí, escríbenos por WhatsApp con tu destino y tus fechas, y te enviaremos los vuelos disponibles y los precios."
       },
       "northCoastTrips": {
         "q": "¿Puedo reservar un viaje desde El Cairo a la costa norte?",
@@ -816,6 +829,8 @@
     "hotelDescription": "Reserva {name} en {city}, {stars} estrellas. Consulta habitaciones, servicios y precios por noche."
   },
   "Common": {
+    "pauseSlides": "Pausar las fotos",
+    "playSlides": "Reproducir las fotos",
     "from": "Desde",
     "menu": "Menú",
     "close": "Cerrar",

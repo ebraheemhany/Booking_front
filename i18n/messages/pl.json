@@ -94,7 +94,7 @@
     "carRental": {
       "badge": "Najlepsze oferty wynajmu samochodów w tym tygodniu",
       "title": "Wynajem samochodów od",
-      "description": "Wybierz samochód jednym kliknięciem, pełne ubezpieczenie i dostawa pod same drzwi.",
+      "description": "Wybierz odpowiedni samochód, a prywatny kierowca zawiezie Cię pod same drzwi.",
       "cta": "Odkryj samochody",
       "imageAlt": "Luksusowy samochód do wynajęcia",
       "sidebarLabel": "Kategorie samochodów",
@@ -255,14 +255,27 @@
   },
   "FaqSection": {
     "title": "Pytania, które wszyscy zadają przed dokonaniem rezerwacji",
+    "helpTitle": "Nie znalazłeś odpowiedzi?",
+    "helpText": "Napisz do nas na WhatsAppie, a nasz zespół pomoże Ci zaplanować podróż.",
+    "stops": {
+      "howToBook": "Rezerwacja",
+      "aiTripPlanner": "Planowanie AI",
+      "flightTickets": "Loty",
+      "airportPickup": "Lotnisko",
+      "carClasses": "Klasy aut",
+      "hireDriver": "Kierowca",
+      "englishDrivers": "Wycieczki",
+      "northCoastTrips": "Wybrzeże",
+      "arabicSupport": "Po arabsku"
+    },
     "questions": {
       "howToBook": {
         "q": "Jak zarezerwować nocleg lub wynająć samochód w Masar?",
-        "a": "Na stronie głównej wybierz odpowiednią kategorię — zakwaterowanie, wynajem samochodów lub usługi turystyczne — a znajdziesz wszystkie oferty gotowe do bezpośredniej rezerwacji za pomocą jednego kliknięcia."
+        "a": "Wybierz odpowiednią sekcję na stronie głównej: limuzyna, fast track lub noclegi. Następnie podaj szczegóły i wyślij prośbę o rezerwację. Nasz zespół potwierdzi ją przez WhatsApp lub telefonicznie."
       },
       "aiTripPlanner": {
         "q": "Jakie są zalety inteligentnego planowania opartego na sztucznej inteligencji?",
-        "a": "Masar proponuje Ci kompletną wycieczkę (hotel + samochód + plan zwiedzania) dostosowaną do Twojego harmonogramu i budżetu, dzięki czemu nie musisz samodzielnie przeszukiwać i porównywać dziesiątek stron internetowych."
+        "a": "Inteligentny asystent zaproponuje samochód lub nocleg dopasowany do Twojego czasu i budżetu, więc nie musisz samodzielnie szukać i porównywać."
       },
       "airportPickup": {
         "q": "Czy zapewniacie odbiór z lotniska w Kairze?",
@@ -270,7 +283,7 @@
       },
       "carClasses": {
         "q": "Czy są tam różne kategorie samochodów, z których mogę wybierać?",
-        "a": "Od ekonomicznych samochodów do poruszania się po mieście, przez samochody rodzinne, które mogą pomieścić 7 pasażerów, aż po luksusowe modele, takie jak Mercedes i BMW — wszystkie objęte są kompleksowym ubezpieczeniem."
+        "a": "Tak, od ekonomicznych samochodów do poruszania się po mieście, przez rodzinne, które mieszczą 7 pasażerów, aż po luksusowe, takie jak Mercedes i BMW."
       },
       "hireDriver": {
         "q": "Czy mogę wynająć prywatnego kierowcę na dzień lub na tydzień?",
@@ -278,14 +291,14 @@
       },
       "englishDrivers": {
         "q": "Czy kierowcy mówią po angielsku i organizują codzienne wycieczki?",
-        "a": "Tak, nasi kierowcy są przeszkoleni w zakresie obsługi zagranicznych gości i możemy zorganizować dla Państwa całodniową wycieczkę do dowolnego miejsca turystycznego, które Państwo wybiorą."
+        "a": "Tak, nasi kierowcy mają doświadczenie w obsłudze zagranicznych gości i możemy zorganizować dla Państwa całodniową wycieczkę do dowolnego miejsca turystycznego, które Państwo wybiorą."
       },
       "flightTickets": {
         "q": "Czy rezerwujecie bilety lotnicze na loty krajowe i międzynarodowe?",
-        "a": "Tak, na tej samej platformie możesz zarezerwować bilety lotnicze na loty krajowe i międzynarodowe – w konkurencyjnych cenach i bez konieczności szukania ich na innej stronie."
+        "a": "Tak, napisz do nas na WhatsAppie, podając cel i daty podróży, a wyślemy Ci dostępne loty i ceny."
       },
       "northCoastTrips": {
-        "q": "Czy mogę zarezerwować lot z Kairu na północne wybrzeże?",
+        "q": "Czy mogę zarezerwować przejazd z Kairu na północne wybrzeże?",
         "a": "Tak, możesz zarezerwować samochód lub prywatnego kierowcę na trasę Kair–Północne Wybrzeże, z proponowanymi przystankami na trasie."
       },
       "trustScore": {
@@ -816,6 +829,8 @@
     "hotelDescription": "{name}, {city}. Kategoria: {stars}★. Zobacz pokoje, udogodnienia i ceny za noc."
   },
   "Common": {
+    "pauseSlides": "Zatrzymaj zdjęcia",
+    "playSlides": "Odtwarzaj zdjęcia",
     "from": "Od",
     "menu": "Menu",
     "close": "Zamknij",

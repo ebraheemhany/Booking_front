@@ -39,30 +39,28 @@ export function OfferCard({
     <Link
       href={href}
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg hover:shadow-black/5"
+      className="group flex flex-col"
     >
-      <div className="relative aspect-4/3 overflow-hidden">
+      <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-muted">
         <Image
           src={image}
           alt=""
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-opacity group-hover:opacity-90"
         />
-        <span className="absolute start-3 top-3 rounded-md bg-[#0b1e3d]/85 px-2.5 py-1 text-xs font-semibold text-white">
-          {badgeLabel}
-        </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-bold leading-snug">
+      <div className="flex flex-1 flex-col pt-5">
+        <p className="mb-1.5 text-sm text-muted-foreground">{badgeLabel}</p>
+        <h3 className="text-xl leading-snug">
           <bdi>{title}</bdi>
         </h3>
 
         {rating ? (
           <div className="mt-2 flex gap-0.5" aria-label={`${rating}/5`} role="img">
             {Array.from({ length: rating }, (_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
+              <Star key={i} className="h-3.5 w-3.5 fill-gold text-gold" />
             ))}
           </div>
         ) : subtitle ? (
@@ -72,7 +70,7 @@ export function OfferCard({
         <div className="mt-auto flex items-end justify-between gap-2 pt-5">
           <p className="text-sm text-muted-foreground">
             {t("from")}{" "}
-            <span className="block text-lg font-bold text-foreground">
+            <span className="block text-lg font-semibold text-foreground">
               {formattedPrice}{" "}
               <span className="text-sm font-normal text-muted-foreground">
                 {currency} / {priceUnit}

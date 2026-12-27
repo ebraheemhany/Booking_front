@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/component_items/ThemeProvider";
 import "../globals.css";
 import { QueryProvider } from "@/providers/query-provider";
 import {
+  El_Messiri,
   IBM_Plex_Sans_Arabic,
   Inter,
   Playfair_Display,
@@ -45,6 +46,13 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
   variable: "--font-plex-arabic",
   preload: false,
+});
+
+// خط العناوين لكل لغات الموقع
+const messiri = El_Messiri({
+  subsets: ["arabic", "latin", "cyrillic"],
+  variable: "--font-messiri",
+  adjustFontFallback: false,
 });
 
 export function generateStaticParams() {
@@ -89,7 +97,7 @@ export default async function RootLayout({
       lang={locale}
       dir={isRtl ? "rtl" : "ltr"}
       suppressHydrationWarning
-      className={`${playfair.variable} ${inter.variable} ${plexArabic.variable}`}
+      className={`${playfair.variable} ${inter.variable} ${plexArabic.variable} ${messiri.variable}`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={messages}>

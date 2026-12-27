@@ -105,7 +105,7 @@ export function HotelGallery({
                   {Array.from({ length: stars }).map((_, i) => (
                     <Star
                       key={i}
-                      className="h-3.5 w-3.5 fill-primary text-primary"
+                      className="h-3.5 w-3.5 fill-gold text-gold"
                     />
                   ))}
                 </div>

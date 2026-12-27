@@ -94,7 +94,7 @@
     "carRental": {
       "badge": "Die besten Mietwagenangebote dieser Woche",
       "title": "Autovermietung von",
-      "description": "Wählen Sie Ihr Auto mit einem Klick aus – inklusive Vollkasko und Lieferung bis vor die Haustür.",
+      "description": "Wählen Sie das passende Auto, und Ihr privater Fahrer bringt Sie bis vor die Tür.",
       "cta": "Entdecken Sie die Autos",
       "imageAlt": "Ein Luxusauto, das zur Vermietung angeboten wird",
       "sidebarLabel": "Fahrzeugklassen",
@@ -255,14 +255,27 @@
   },
   "FaqSection": {
     "title": "Fragen, die sich jeder vor der Buchung stellt",
+    "helpTitle": "Keine Antwort gefunden?",
+    "helpText": "Schreiben Sie uns auf WhatsApp – unser Team hilft Ihnen bei der Reiseplanung.",
+    "stops": {
+      "howToBook": "Buchung",
+      "aiTripPlanner": "Smarte Planung",
+      "flightTickets": "Flüge",
+      "airportPickup": "Flughafen",
+      "carClasses": "Fahrzeugklassen",
+      "hireDriver": "Privatfahrer",
+      "englishDrivers": "Tagestouren",
+      "northCoastTrips": "Nordküste",
+      "arabicSupport": "Arabisch"
+    },
     "questions": {
       "howToBook": {
         "q": "Wie buche ich bei Masar eine Unterkunft oder ein Auto?",
-        "a": "Wählen Sie auf der Startseite den für Sie passenden Bereich aus – Unterkünfte, Mietwagen oder Reisedienstleistungen – und Sie finden alle Angebote, die Sie mit einem Klick direkt buchen können."
+        "a": "Wählen Sie auf der Startseite den passenden Bereich: Limousine, Fast Track oder Unterkünfte. Geben Sie dann die Details ein und senden Sie Ihre Buchungsanfrage. Unser Team bestätigt sie per WhatsApp oder Telefon."
       },
       "aiTripPlanner": {
         "q": "Was sind die Vorteile einer intelligenten Planung mit künstlicher Intelligenz?",
-        "a": "Masar schlägt dir eine komplette Reise vor (Hotel + Auto + Besichtigungsplan), die auf deine Zeit und dein Budget zugeschnitten ist, anstatt dass du selbst Dutzende von Websites durchforsten und vergleichen musst."
+        "a": "Der smarte Assistent schlägt Ihnen ein Auto oder eine Unterkunft passend zu Ihrer Zeit und Ihrem Budget vor, sodass Sie nicht selbst suchen und vergleichen müssen."
       },
       "airportPickup": {
         "q": "Bieten Sie einen Abholservice vom Flughafen Kairo an?",
@@ -270,7 +283,7 @@
       },
       "carClasses": {
         "q": "Gibt es verschiedene Fahrzeugklassen, aus denen ich wählen kann?",
-        "a": "Von preisgünstigen Fahrzeugen für den Stadtverkehr über Familienautos für bis zu 7 Passagiere bis hin zu Luxusmodellen wie Mercedes und BMW – alle sind umfassend versichert."
+        "a": "Ja, von preisgünstigen Fahrzeugen für den Stadtverkehr über Familienautos für bis zu 7 Passagiere bis hin zu Luxusmodellen wie Mercedes und BMW."
       },
       "hireDriver": {
         "q": "Kann ich einen privaten Fahrer tage- oder wochenweise mieten?",
@@ -278,11 +291,11 @@
       },
       "englishDrivers": {
         "q": "Sprechen die Fahrer Englisch und organisieren sie tägliche Touren?",
-        "a": "Ja, unsere Fahrer sind im Umgang mit ausländischen Gästen geschult, und wir können Ihnen eine ganztägige Tour zu jedem von Ihnen gewünschten Ausflugsziel organisieren."
+        "a": "Ja, unsere Fahrer sind den Umgang mit ausländischen Gästen gewohnt, und wir können Ihnen eine ganztägige Tour zu jedem von Ihnen gewünschten Ausflugsziel organisieren."
       },
       "flightTickets": {
         "q": "Buchen Sie Inlands- und Auslandsflüge?",
-        "a": "Ja, du kannst Flugtickets für Inlands- und Auslandsflüge über dieselbe Plattform buchen – zu wettbewerbsfähigen Preisen und ohne auf eine andere Website wechseln zu müssen."
+        "a": "Ja, schreiben Sie uns auf WhatsApp Ihr Reiseziel und Ihre Reisedaten, und wir senden Ihnen verfügbare Flüge und Preise."
       },
       "northCoastTrips": {
         "q": "Kann ich eine Reise von Kairo an die Nordküste buchen?",
@@ -816,6 +829,8 @@
     "hotelDescription": "{name} in {city}, {stars} Sterne. Zimmer, Ausstattung und Preise pro Nacht ansehen."
   },
   "Common": {
+    "pauseSlides": "Bildwechsel anhalten",
+    "playSlides": "Bildwechsel starten",
     "from": "Ab",
     "menu": "Menü",
     "close": "Schließen",

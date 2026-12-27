@@ -29,7 +29,7 @@ export function TestimonialsSection() {
 
   return (
     <section className="container-page py-16 md:py-24">
-      <SectionHeader eyebrow={t("eyebrow")} title={t("title")} />
+      <SectionHeader title={t("title")} />
 
       <Carousel
         setApi={setApi}
@@ -43,7 +43,7 @@ export function TestimonialsSection() {
                   {Array.from({ length: 5 }, (_, i) => (
                     <Star
                       key={i}
-                      className="h-4 w-4 fill-primary text-primary"
+                      className="h-4 w-4 fill-gold text-gold"
                     />
                   ))}
                 </div>

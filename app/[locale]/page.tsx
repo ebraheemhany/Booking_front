@@ -3,7 +3,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BlogCarousel } from "@/component_items/blog/BlogCarousel";
 import { FaqSection } from "@/component_items/FaqSection";
 import { OffersSection } from "@/component_items/hero_section/OffersSection";
-import { NightsHero } from "@/component_items/NightsHero";
+import { DestinationsSection } from "@/component_items/DestinationsSection";
+import { StoryBand } from "@/component_items/StoryBand";
+import { ServicesSection } from "@/component_items/ServicesSection";
 import { SignInBanner } from "@/component_items/SignInBanner";
 import { TestimonialsSection } from "@/component_items/TestimonialsSection";
 import TravelHero from "@/component_items/TravelHero";
@@ -31,8 +33,10 @@ export default async function Home({ params }: LocaleParams) {
   return (
     <>
       <TravelHero />
+      <ServicesSection />
+      <DestinationsSection />
       <OffersSection />
-      <NightsHero />
+      <StoryBand />
       {SHOW_SOCIAL_PROOF && <TestimonialsSection />}
       {SHOW_BLOG && <BlogCarousel />}
       <FaqSection />

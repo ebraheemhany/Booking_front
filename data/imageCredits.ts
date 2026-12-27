@@ -73,6 +73,24 @@ export const imageCredits: ImageCredit[] = [
     license: "CC BY-SA 4.0",
   },
   {
+    image: "/image/egypt-felucca.webp",
+    file: "Aswan - panoramio (20).jpg",
+    author: "Merlin UK",
+    license: "CC BY-SA 3.0",
+  },
+  {
+    image: "/image/egypt-giza-sunset.webp",
+    file: "Pyramids of Egypt.jpg",
+    author: "Aya Mahmoud Naguib Ibrahim",
+    license: "CC BY-SA 4.0",
+  },
+  {
+    image: "/image/egypt-philae.webp",
+    file: "PHILAE TEMPLE DETAILS.jpg",
+    author: "Hesham Farouk Ragab",
+    license: "CC BY-SA 4.0",
+  },
+  {
     image: "/image/stay-cairo.webp",
     file: "The River Nile, Cairo, Egypt.JPG",
     author: "Rjruiziii",

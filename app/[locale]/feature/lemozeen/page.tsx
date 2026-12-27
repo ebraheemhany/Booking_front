@@ -29,7 +29,7 @@ export default async function LimousinePage({ params }: LocaleParams) {
         tagline={t("tagline")}
         title={t("title")}
         description={t("description")}
-        image="/image/car_2.webp"
+        image="/image/hero_car.webp"
       />
       <TripSearch source="lemozeen" showAirportField={false} />
       <SignInBanner />

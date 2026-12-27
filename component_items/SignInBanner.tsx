@@ -22,13 +22,12 @@ export function SignInBanner() {
   }
 
   return (
-    <section className="container-page pb-16 md:pb-24">
-      <div className="flex flex-col gap-8 rounded-2xl border border-primary/40 bg-primary/10 p-6 md:p-10 lg:flex-row lg:items-center lg:justify-between">
+    <section className="container-page pb-20 md:pb-28">
+      <div className="flex flex-col gap-8 rounded-3xl bg-secondary p-7 md:p-12 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-sm font-semibold text-brand">{t("eyebrow")}</p>
-          <h2 className="mt-2 text-2xl font-bold md:text-3xl">
+          <h2 className="text-3xl leading-snug md:text-5xl md:leading-snug">
             {t("titleLine1")}{" "}
-            <span className="text-brand">{t("titlePercent")}</span>
+            {t("titlePercent")}
           </h2>
           <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
             {t("description")}

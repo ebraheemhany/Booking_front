@@ -57,7 +57,7 @@ export default function SideMenu({
         showCloseButton={false}
         className="w-80 gap-0 overflow-y-auto border-border bg-card p-0 text-foreground"
       >
-        <div className="flex h-18 shrink-0 items-center justify-between border-b border-border px-5">
+        <div className="flex h-20 shrink-0 items-center justify-between border-b border-border px-5">
           <SheetTitle className="font-display text-2xl font-semibold text-brand">
             Masar
           </SheetTitle>
