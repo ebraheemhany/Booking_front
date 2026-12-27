@@ -408,6 +408,7 @@
     "description": "Sorgfältig ausgewählte Apartments, Hotels und Chalets in ganz Ägypten.\nWählen Sie Reiseziel und Daten – wir kümmern uns um den Rest."
   },
   "Filters": {
+    "carCount": "{count, plural, one {# Auto} other {# Autos}}",
     "filters": "Filter",
     "sortFeatured": "Empfohlen",
     "sortPriceLow": "Preis: aufsteigend",

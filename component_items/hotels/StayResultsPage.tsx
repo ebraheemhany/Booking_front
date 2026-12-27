@@ -2,14 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { whatsappUrl } from "@/lib/site";
 import {
   ResultsToolbar,
   type SortOption,
   type ViewMode,
 } from "../search/ResultsToolbar";
-import { HotelCard, type HotelCardData } from "./HotelCard";
+import { ConciergeCard, HotelCard, type HotelCardData } from "./HotelCard";
 import { HotelFiltersSheet, type HotelFiltersState } from "./HotelFiltersSheet";
 
 interface StayResultsPageProps {
@@ -31,7 +30,6 @@ export function StayResultsPage({
 }: StayResultsPageProps) {
   const t = useTranslations("Hotels");
   const tWhatsApp = useTranslations("WhatsApp");
-  const router = useRouter();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sort, setSort] = useState<SortOption>("featured");
   const [view, setView] = useState<ViewMode>("grid");
@@ -93,13 +91,10 @@ export function StayResultsPage({
     }
   }, [filteredHotels, sort]);
 
-  const handleView = (id: string) => {
-    router.push(`/feature/stays/${id}`);
-  };
-
   return (
-    <div className="space-y-5">
+    <div>
       <ResultsToolbar
+        title={t("stayCount", { count: filteredHotels.length })}
         sort={sort}
         onSortChange={setSort}
         view={view}
@@ -139,8 +134,8 @@ export function StayResultsPage({
         <div
           className={
             view === "grid"
-              ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-              : "flex flex-col gap-4"
+              ? "mt-10 grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              : "mt-4 flex flex-col"
           }
         >
           {sortedHotels.map((hotel) => (
@@ -148,9 +143,9 @@ export function StayResultsPage({
               key={hotel.specs.id}
               hotel={hotel}
               layout={view}
-              onView={handleView}
             />
           ))}
+          {view === "grid" && <ConciergeCard />}
         </div>
       )}
     </div>

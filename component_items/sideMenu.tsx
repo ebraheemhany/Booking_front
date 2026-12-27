@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   Bed,
   CarTaxiFront,
@@ -17,6 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import logo from "@/public/image/logo.png";
 import { Link, usePathname } from "@/i18n/navigation";
 import { SocialLinks } from "./SocialLinks";
 
@@ -55,23 +57,24 @@ export default function SideMenu({
       <SheetContent
         side={lang === "ar" ? "left" : "right"}
         showCloseButton={false}
-        className="w-80 gap-0 overflow-y-auto border-border bg-card p-0 text-foreground"
+        className="w-[min(24rem,88vw)] gap-0 overflow-y-auto border-white/10 bg-night p-0 text-white"
       >
-        <div className="flex h-20 shrink-0 items-center justify-between border-b border-border px-5">
-          <SheetTitle className="font-display text-2xl font-semibold text-brand">
+        <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/10 px-6">
+          <SheetTitle className="flex items-center gap-2.5 font-display text-2xl font-semibold text-white">
+            <Image src={logo} alt="" width={48} height={48} />
             Masar
           </SheetTitle>
           <button
             type="button"
             onClick={close}
             aria-label={tCommon("close")}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <nav className="flex flex-col gap-1 p-3">
+        <nav className="flex flex-col px-6 py-4">
           {navLinks.map(({ key, href, icon: Icon }) => {
             const isActive = pathname.startsWith(href);
             return (
@@ -80,13 +83,11 @@ export default function SideMenu({
                 href={href}
                 onClick={close}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex h-12 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
-                  isActive
-                    ? "bg-primary/15 text-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                className={`flex min-h-16 items-center gap-4 border-b border-white/10 font-heading text-xl font-semibold transition-colors ${
+                  isActive ? "text-gold" : "hover:text-gold"
                 }`}
               >
-                <Icon className="h-5 w-5 text-brand" />
+                <Icon className="h-5 w-5 text-gold" />
                 {t(key)}
               </Link>
             );
@@ -98,31 +99,31 @@ export default function SideMenu({
               close();
               onLanguageClick();
             }}
-            className="mt-2 flex h-12 items-center gap-3 rounded-lg border-t border-border px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex min-h-16 items-center gap-4 font-medium transition-colors hover:text-gold"
           >
-            <Globe className="h-5 w-5 text-brand" />
+            <Globe className="h-5 w-5 text-gold" />
             <span dir="ltr">
               {lang.toUpperCase()} · {currency}
             </span>
           </button>
         </nav>
 
-        <div className="mt-auto flex flex-col gap-3 p-5">
+        <div className="mt-auto flex flex-col gap-3 p-6">
           <Link
             href="/feature/register"
             onClick={close}
-            className="flex h-11 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
+            className="flex h-12 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
           >
             {t("createAccount")}
           </Link>
           <Link
             href="/feature/login"
             onClick={close}
-            className="flex h-11 items-center justify-center rounded-lg border border-border text-sm font-semibold transition-colors hover:bg-muted"
+            className="flex h-12 items-center justify-center rounded-full border border-white/25 font-semibold transition-colors hover:border-gold hover:text-gold"
           >
             {t("login")}
           </Link>
-          <div className="mt-2 flex justify-center text-muted-foreground">
+          <div className="mt-2 flex justify-center text-white/75">
             <SocialLinks />
           </div>
         </div>

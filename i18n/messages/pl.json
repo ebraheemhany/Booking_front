@@ -408,6 +408,7 @@
     "description": "Starannie wybrane apartamenty, hotele i domki w całym Egipcie.\nWybierz miejsce i daty, a my zajmiemy się resztą."
   },
   "Filters": {
+    "carCount": "{count, plural, one {# samochód} few {# samochody} many {# samochodów} other {# samochodu}}",
     "filters": "Filtry",
     "sortFeatured": "Polecane",
     "sortPriceLow": "Cena: rosnąco",

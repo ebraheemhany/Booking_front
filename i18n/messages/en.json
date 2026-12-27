@@ -408,6 +408,7 @@
     "description": "Hand-picked apartments, hotels and chalets across Egypt.\nChoose your destination and dates, and we take care of the rest."
   },
   "Filters": {
+    "carCount": "{count, plural, one {# car} other {# cars}}",
     "filters": "Filters",
     "sortFeatured": "Featured",
     "sortPriceLow": "Price: low to high",

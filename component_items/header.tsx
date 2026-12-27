@@ -25,6 +25,55 @@ const HERO_PATHS = [
   "/feature/stays",
 ];
 
+/** خط دهبي تحت الهيدر بينزل بسن حوالين الشعار، وبيتقفل مع السكرول */
+function HeaderCrest({ visible }: { visible: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-x-0 top-full -mt-px flex origin-top transition duration-500 ${
+        visible ? "" : "scale-y-0 opacity-0"
+      }`}
+    >
+      <span className="h-0.5 flex-1 bg-gold" />
+      <svg
+        viewBox="0 0 360 56"
+        className="hidden h-14 w-90 shrink-0 overflow-visible xl:block"
+      >
+        <path
+          d="M0 1H62C118 1 136 28 180 53C224 28 242 1 298 1H360"
+          className="fill-night stroke-gold"
+          strokeWidth="2"
+        />
+      </svg>
+      <span className="h-0.5 flex-1 bg-gold" />
+    </div>
+  );
+}
+
+/** طريق تحت الهيدر، والسيارة بتمشي عليه مع السكرول لحد آخر الصفحة */
+function HeaderRoad({ visible }: { visible: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-x-0 bottom-0 overflow-x-clip transition-opacity duration-300 ${
+        visible ? "" : "opacity-0"
+      }`}
+    >
+      <div className="border-b-2 border-dashed border-gold/35" />
+      <div className="page-road absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gold rtl:origin-right" />
+      <div className="page-car absolute inset-x-0 bottom-0 [--dir:1] motion-reduce:hidden rtl:[--dir:-1]">
+        <Image
+          src="/image/cutout-hyundai-elantra.webp"
+          alt=""
+          width={44}
+          height={22}
+          className="h-auto w-11 rtl:-scale-x-100"
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
@@ -53,17 +102,50 @@ export default function Header() {
 
   return (
     <header
-      className={`print:hidden sticky top-0 z-40 transition-colors duration-300 ${hasHero ? "-mb-20" : ""} ${
-        overlay ? "text-white" : "bg-card text-foreground shadow-sm"
-      }`}
+      className={`print:hidden sticky top-0 z-40 bg-night text-white ${hasHero ? "-mb-20" : ""}`}
     >
-      <div className="container-page flex h-20 items-center justify-between gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <Image src={logo} alt="" width={48} height={48} loading="eager" />
-          <span className="font-display text-2xl font-semibold">Masar</span>
+      <HeaderCrest visible={overlay} />
+      <HeaderRoad visible={!overlay} />
+
+      <div className="container-page relative flex h-20 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-[5rem]">
+        <Link
+          href="/"
+          aria-label="Masar"
+          className="flex shrink-0 items-center gap-2.5 lg:order-2 lg:h-full lg:gap-3"
+        >
+          <span
+            aria-hidden="true"
+            className={`hidden w-22 text-end text-3xl font-semibold lg:block ${locale === "ar" ? "font-heading" : "font-display"}`}
+          >
+            {locale === "ar" ? "مسار" : "Masar"}
+          </span>
+          <span className="block h-12 w-12 lg:h-20 lg:w-16 xl:w-26">
+            <Image
+              src={logo}
+              alt=""
+              width={104}
+              height={104}
+              loading="eager"
+              className={`h-full w-full origin-top object-contain transition-transform duration-500 lg:mt-2 lg:h-16 xl:h-26 ${
+                overlay ? "" : "xl:scale-[0.62]"
+              }`}
+            />
+          </span>
+          <span
+            aria-hidden="true"
+            className="font-display text-2xl font-semibold lg:hidden"
+          >
+            Masar
+          </span>
+          <span
+            aria-hidden="true"
+            className={`hidden w-22 text-3xl font-semibold lg:block ${locale === "ar" ? "font-display" : "font-heading"}`}
+          >
+            {locale === "ar" ? "Masar" : "مسار"}
+          </span>
         </Link>
 
-        <nav className="hidden h-full items-center gap-3 whitespace-nowrap lg:flex">
+        <nav className="-ms-3 hidden h-full items-center whitespace-nowrap lg:order-1 lg:flex xl:gap-3">
           {navLinks.map(({ key, href }) => {
             const isActive =
               pathname === href || pathname.startsWith(`${href}/`);
@@ -72,8 +154,8 @@ export default function Header() {
                 key={href}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative flex h-full items-center gap-2 px-4 font-medium transition-opacity after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 ${
-                  isActive ? "after:bg-current" : "opacity-85 hover:opacity-100"
+                className={`relative flex h-11 items-center px-3 font-semibold xl:text-lg transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-center after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100 ${
+                  isActive ? "text-gold" : "after:scale-x-0"
                 }`}
               >
                 {t(key)}
@@ -82,7 +164,7 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 lg:order-3 lg:justify-self-end">
           <button
             type="button"
             onClick={() => setModalOpen(true)}

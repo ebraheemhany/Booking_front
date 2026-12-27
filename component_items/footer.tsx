@@ -20,19 +20,21 @@ const languageOptions = [
   { code: "uk", label: "Українська" },
 ];
 
-const linkClass = "text-white/65 transition-colors hover:text-white";
+const linkClass = "text-white/75 transition-colors hover:text-gold";
 
 function FooterColumn({
   title,
+  className,
   children,
 }: {
   title: string;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div>
-      <h2 className="text-sm font-semibold text-white">{title}</h2>
-      <ul className="mt-4 space-y-3 text-sm">{children}</ul>
+    <div className={className}>
+      <h2 className="text-lg font-semibold text-gold">{title}</h2>
+      <ul className="mt-3 space-y-2 text-sm">{children}</ul>
     </div>
   );
 }
@@ -49,21 +51,59 @@ export const Footer = () => {
   const pathname = usePathname();
 
   return (
-    <footer className="print:hidden bg-night text-white dark:border-t dark:border-border dark:bg-[#05141a]">
-      <div className="container-page pb-24 pt-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3">
-              {/* خلفية فاتحة لأن أجزاء اللوجو الكحلي بتختفي على الكحلي */}
-              <span className="flex h-14 w-14 items-center justify-center bg-white">
-                <Image src={logo} alt="" width={48} height={48} />
-              </span>
-              <p className="text-lg font-bold">{t("tagline")}</p>
+    <footer className="relative print:hidden overflow-clip bg-night text-white dark:bg-[#05141a]">
+      {/* اسم مسار في الخلفية ورا المحتوى */}
+      <p
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-b from-gold/20 to-gold/5 bg-clip-text text-center font-semibold whitespace-nowrap text-transparent select-none ${
+          locale === "ar"
+            ? "font-heading text-[clamp(11rem,34vw,31rem)] leading-[1.15]"
+            : "font-display text-[clamp(8rem,31vw,29rem)] leading-[1.1]"
+        }`}
+      >
+        {locale === "ar" ? "مسار" : "Masar"}
+      </p>
+
+      <div className="container-page relative pt-10 pb-8 md:pt-12">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-3xl font-heading text-3xl leading-tight font-semibold text-balance lg:text-5xl rtl:leading-[1.35]">
+            {tNights("title")}
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={whatsappUrl(tWhatsApp("general"))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-12 items-center gap-2.5 rounded-full bg-gold px-7 font-semibold text-night transition-opacity hover:opacity-90"
+            >
+              <FaWhatsapp className="h-5 w-5" />
+              {tNights("chatWithUs")}
+            </a>
+            <a
+              href={`tel:${SITE.phone.replace(/\s/g, "")}`}
+              className="flex min-h-12 items-center gap-2.5 rounded-full border border-white/25 px-6 font-semibold transition-colors hover:border-gold hover:text-gold"
+            >
+              <Phone className="h-4 w-4" />
+              <span dir="ltr">{SITE.phone}</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-8 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <div className="flex items-start gap-4">
+              <Image
+                src={logo}
+                alt="Masar"
+                width={80}
+                height={80}
+                className="shrink-0"
+              />
+              <p className="max-w-sm text-sm leading-relaxed text-white/75">
+                {t("description")}
+              </p>
             </div>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/65">
-              {t("description")}
-            </p>
-            <div className="mt-6">
+            <div className="mt-4 empty:hidden">
               <SocialLinks />
             </div>
           </div>
@@ -109,40 +149,23 @@ export const Footer = () => {
             </li>
           </FooterColumn>
 
-          <FooterColumn title={t("contactTitle")}>
-            <li>
-              <a
-                href={`tel:${SITE.phone.replace(/\s/g, "")}`}
-                className={`flex items-center gap-2.5 ${linkClass}`}
-              >
-                <Phone className="h-4 w-4 text-white/65" />
-                <span dir="ltr">{SITE.phone}</span>
-              </a>
-            </li>
+          <FooterColumn
+            title={t("contactTitle")}
+            className="col-span-2 lg:col-span-1"
+          >
             <li>
               <a
                 href={`mailto:${SITE.email}`}
                 className={`flex items-center gap-2.5 ${linkClass}`}
               >
-                <Mail className="h-4 w-4 text-white/65" />
-                {SITE.email}
-              </a>
-            </li>
-            <li>
-              <a
-                href={whatsappUrl(tWhatsApp("general"))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-2.5 ${linkClass}`}
-              >
-                <FaWhatsapp className="h-4 w-4 text-white/65" />
-                {tNights("chatWithUs")}
+                <Mail className="h-4 w-4 shrink-0" />
+                <span className="min-w-0 break-words">{SITE.email}</span>
               </a>
             </li>
           </FooterColumn>
         </div>
 
-        <div className="mt-12 flex flex-col gap-6 border-t border-white/10 pt-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-5 lg:flex-row lg:items-center lg:justify-between">
           <nav
             aria-label={t("languageTitle")}
             className="flex flex-wrap gap-x-5 gap-y-2 text-sm"
@@ -155,7 +178,7 @@ export const Footer = () => {
                 onClick={() => router.replace(pathname, { locale: code })}
                 aria-current={code === locale ? "true" : undefined}
                 className={
-                  code === locale ? "font-semibold text-white" : linkClass
+                  code === locale ? "font-semibold text-gold" : linkClass
                 }
               >
                 {label}
@@ -179,7 +202,7 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm text-white/65">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-white/75 max-lg:pb-12">
           <p>
             {t("copyright")} {t("developedBy")} Ibrahim Hany
           </p>

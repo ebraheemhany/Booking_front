@@ -22,6 +22,8 @@ export type SortOption = "featured" | "priceLow" | "priceHigh" | "rating";
 export type ViewMode = "grid" | "list";
 
 interface ResultsToolbarProps {
+  /** عدد النتائج */
+  title?: string;
   sort: SortOption;
   onSortChange: (sort: SortOption) => void;
   view: ViewMode;
@@ -39,6 +41,7 @@ const sortLabelKey: Record<SortOption, string> = {
 };
 
 export function ResultsToolbar({
+  title,
   sort,
   onSortChange,
   view,
@@ -63,14 +66,20 @@ export function ResultsToolbar({
   }, [onViewChange, view]);
 
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-border bg-card p-2.5">
-      <div className="flex gap-2">
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-border pb-5">
+      {title && (
+        <h2 className="text-3xl leading-snug md:text-4xl md:leading-snug" aria-live="polite">
+          {title}
+        </h2>
+      )}
+
+      <div className={`flex flex-wrap items-center gap-2 ${title ? "" : "flex-1"}`}>
         {/* واتساب */}
         <a
           href={whatsappUrl(tWhatsApp("general"))}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success transition-colors hover:bg-success/20"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-success/10 text-success transition-colors hover:bg-success/20"
           aria-label="WhatsApp"
         >
           <FaWhatsapp className="h-4 w-4" />
@@ -80,21 +89,19 @@ export function ResultsToolbar({
         <Button
           variant="outline"
           onClick={onOpenFilters}
-          className="h-10 gap-2 px-3.5 text-sm"
+          className="h-11 gap-2 rounded-full px-5"
         >
           <SlidersHorizontal className="h-4 w-4" />
           {t("filters")}
         </Button>
-      </div>
 
-      <div className="flex-1" />
+        {!title && <div className="flex-1" />}
 
-      <div className="flex gap-2">
         {/* الفرز */}
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="outline" className="h-10 gap-2 px-3.5 text-sm" />
+              <Button variant="outline" className="h-11 gap-2 rounded-full px-5" />
             }
           >
             <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
@@ -119,13 +126,13 @@ export function ResultsToolbar({
         </DropdownMenu>
 
         {/* تبديل شكل العرض */}
-        <div className="hidden items-center gap-1 rounded-lg border border-border p-1 sm:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-border p-1 sm:flex">
           <button
             type="button"
             aria-label={tCommon("listView")}
             aria-pressed={view === "list"}
             onClick={() => onViewChange("list")}
-            className={`flex h-7 w-9 items-center justify-center rounded-md transition-colors ${
+            className={`flex h-9 w-11 items-center justify-center rounded-full transition-colors ${
               view === "list"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted"
@@ -138,7 +145,7 @@ export function ResultsToolbar({
             aria-label={tCommon("gridView")}
             aria-pressed={view === "grid"}
             onClick={() => onViewChange("grid")}
-            className={`flex h-7 w-9 items-center justify-center rounded-md transition-colors ${
+            className={`flex h-9 w-11 items-center justify-center rounded-full transition-colors ${
               view === "grid"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted"

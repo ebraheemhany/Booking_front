@@ -155,6 +155,85 @@
   }
 }
 
+/* السيارة بتدخل وهي ماشية مع السكرول، والمتصفح اللي مايدعمش بيعرضها واقفة */
+@keyframes drive-in {
+  from {
+    transform: translateX(-9rem);
+  }
+}
+
+/* تقدم الصفحة: خط دهبي بيتملي وسيارة ماشية على طرفه */
+@keyframes page-road {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes page-car {
+  to {
+    transform: translateX(calc((100% - 2.75rem) * var(--dir)));
+  }
+}
+
+@utility page-road {
+  transform: scaleX(0);
+  @supports (animation-timeline: scroll()) {
+    animation: page-road linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@utility page-car {
+  @supports (animation-timeline: scroll()) {
+    animation: page-car linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* الرقم بيطلع من ورا الأهرامات زي الشمس */
+@keyframes rise-in {
+  from {
+    transform: translateY(45%);
+  }
+}
+
+@utility rise-in {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+  }
+}
+
+/* الطيارة بتجري على المدرج مع السكرول */
+@keyframes runway-plane {
+  to {
+    transform: translateX(calc(var(--run) * var(--dir)));
+  }
+}
+
+@utility runway-plane {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: runway-plane linear both;
+      animation-timeline: view();
+      animation-range: entry 100% exit 0%;
+    }
+  }
+}
+
+@utility drive-in {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: drive-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+
 @layer components {
   .theme-surface {
     background-color: var(--card);

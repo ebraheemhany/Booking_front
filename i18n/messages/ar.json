@@ -408,6 +408,7 @@
     "description": "شقق وفنادق وشاليهات مختارة بعناية في أنحاء مصر.\nاختر وجهتك وتواريخك، ونرتب لك الباقي."
   },
   "Filters": {
+    "carCount": "{count, plural, =0 {لا توجد سيارات} one {سيارة واحدة} two {سيارتان} few {# سيارات} many {# سيارة} other {# سيارة}}",
     "filters": "الفلاتر",
     "sortFeatured": "مميزة",
     "sortPriceLow": "السعر: من الأقل",
@@ -625,7 +626,7 @@
     "sort_featured": "المميزة أولاً",
     "sort_priceLow": "الأقل سعرًا",
     "sort_priceHigh": "الأعلى سعرًا",
-    "stayCount": "{count} إقامة",
+    "stayCount": "{count, plural, =0 {لا توجد إقامات} one {إقامة واحدة} two {إقامتان} few {# إقامات} many {# إقامة} other {# إقامة}}",
     "noResults": "لا توجد نتائج",
     "tabRooms": "الغرف",
     "tabFacilities": "المرافق",

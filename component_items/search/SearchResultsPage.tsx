@@ -94,8 +94,9 @@ export function SearchResultsPage({
   }, [roomyCars, budgetMax]);
 
   return (
-    <div className="container-page space-y-5 py-10 md:py-14">
+    <div className="container-page py-10 md:py-14">
       <ResultsToolbar
+        title={t("carCount", { count: filteredCars.length })}
         sort={sort}
         onSortChange={setSort}
         view={view}
@@ -118,7 +119,7 @@ export function SearchResultsPage({
       />
 
       {tooSmallCount > 0 && roomyCars.length > 0 && (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+        <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
           <Users className="h-4 w-4 shrink-0 text-brand" />
           {t("hiddenByCapacity", { count: tooSmallCount })}
         </p>
@@ -144,8 +145,8 @@ export function SearchResultsPage({
         <div
           className={
             view === "grid"
-              ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-              : "flex flex-col gap-4"
+              ? "mt-8 grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              : "mt-4 flex flex-col"
           }
         >
           {sortedCars.map(({ car, quote }) => (

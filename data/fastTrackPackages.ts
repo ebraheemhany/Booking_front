@@ -76,6 +76,41 @@ export const fastTrackPackages: FastTrackPackage[] = [
   },
 ];
 
+export const fastTrackSteps = [
+  {
+    id: "welcome",
+    title: { ar: "الاستقبال", en: "Welcome" },
+    text: {
+      ar: "مرافقك في انتظارك بلافتة عليها اسمك.",
+      en: "Your assistant is waiting with your name on a sign.",
+    },
+  },
+  {
+    id: "passport",
+    title: { ar: "الجوازات", en: "Passport control" },
+    text: {
+      ar: "مسار سريع ومساعدة في إجراءات التأشيرة.",
+      en: "A fast-track lane and help with your visa paperwork.",
+    },
+  },
+  {
+    id: "baggage",
+    title: { ar: "الأمتعة", en: "Baggage" },
+    text: {
+      ar: "يساعدك في استلام حقائبك من السير.",
+      en: "Help collecting your bags from the belt.",
+    },
+  },
+  {
+    id: "car",
+    title: { ar: "السيارة", en: "Your car" },
+    text: {
+      ar: "سائق خاص يوصلك إلى وجهتك مع باقة بلس.",
+      en: "A private driver takes you onward with the Plus package.",
+    },
+  },
+] as const;
+
 export const fastTrackCopy = {
   ar: {
     eyebrow: "للوصول والمغادرة",
@@ -86,6 +121,7 @@ export const fastTrackCopy = {
     message: "باقة فاست تراك",
     note: "احجز قبل موعدك بـ 48 ساعة على الأقل. نؤكد السعر النهائي والتوفر حسب الصالة والجنسية قبل الدفع. رسوم التأشيرة غير مشمولة.",
     packagesLink: "شاهد باقات الفاست تراك",
+    stepsTitle: "من الطائرة إلى سيارتك في أربع خطوات",
     carsLink: "أو احجز سيارة المطار فقط",
   },
   en: {
@@ -97,6 +133,7 @@ export const fastTrackCopy = {
     message: "Fast Track package",
     note: "Book at least 48 hours ahead. We confirm the final price and availability for your terminal and nationality before you pay. Visa fees are not included.",
     packagesLink: "View Fast Track packages",
+    stepsTitle: "From the plane to your car in four steps",
     carsLink: "Or book just the airport car",
   },
 };

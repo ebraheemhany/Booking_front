@@ -408,6 +408,7 @@
     "description": "Apartamentos, hoteles y chalets cuidadosamente seleccionados en todo Egipto.\nElige destino y fechas, y nosotros nos encargamos del resto."
   },
   "Filters": {
+    "carCount": "{count, plural, one {# coche} other {# coches}}",
     "filters": "Los filtros",
     "sortFeatured": "Destacados",
     "sortPriceLow": "Precio: de menor a mayor",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { airportKeys } from "@/component_items/airportData";
+import { FastTrackRunway } from "@/component_items/FastTrackRunway";
 import { HeroSection } from "@/component_items/Hero_page_Section";
 import { SignInBanner } from "@/component_items/SignInBanner";
 import { TripSearch } from "@/component_items/search/TripSearch";
@@ -46,7 +47,7 @@ export default async function FastTrackPage({ params, searchParams }: Props) {
         action={
           <Link
             href="/feature/fast-track/packages"
-            className="inline-flex h-13 items-center rounded-full bg-white px-8 font-semibold text-night transition-colors hover:bg-gold"
+            className="inline-flex h-13 items-center rounded-full bg-gold px-8 font-semibold text-night transition-colors hover:bg-white"
           >
             {copy.packagesLink}
           </Link>
@@ -61,6 +62,7 @@ export default async function FastTrackPage({ params, searchParams }: Props) {
           }
         />
       </div>
+      <FastTrackRunway locale={locale === "ar" ? "ar" : "en"} />
       <SignInBanner />
     </>
   );

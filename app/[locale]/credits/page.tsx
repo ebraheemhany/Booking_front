@@ -8,12 +8,12 @@ const copy = {
   ar: {
     title: "مصادر الصور",
     intro:
-      "هذه الصور من Wikimedia Commons بتراخيص تسمح بالاستخدام التجاري. قصصنا الصور وغيّرنا حجمها، وأخفينا بعض لوحات السيارات. النسخ المعدلة من صور CC BY-SA متاحة بالرخصة نفسها.",
+      "هذه الصور من Wikimedia Commons بتراخيص تسمح بالاستخدام التجاري. قصصنا الصور وغيّرنا حجمها، وأخفينا بعض لوحات السيارات، وأزلنا خلفية بعض الصور وعدّلنا ألوانها أو أضفنا إليها ظلًا. النسخ المعدلة من صور CC BY-SA متاحة بالرخصة نفسها.",
   },
   en: {
     title: "Photo credits",
     intro:
-      "These photos come from Wikimedia Commons under licences that allow commercial use. We cropped and resized them and blurred some number plates. Our edited versions of CC BY-SA photos are available under the same licence.",
+      "These photos come from Wikimedia Commons under licences that allow commercial use. We cropped and resized them and hid some number plates. For some photos we also removed the background and changed the colours or added a shadow. Our edited versions of CC BY-SA photos are available under the same licence.",
   },
 };
 

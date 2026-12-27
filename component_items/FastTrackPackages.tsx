@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Plane } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import {
   fastTrackCopy,
@@ -20,56 +20,71 @@ function PackageCard({ item }: { item: FastTrackPackage }) {
   const { formattedPrice, currency } = useConvertedPrice(item.priceFrom);
 
   return (
-    <article
-      className={`flex flex-col rounded-2xl border bg-card p-8 ${
-        item.featured ? "border-2 border-primary" : "border-border"
-      }`}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-bold">{item.name[locale]}</h2>
-        {item.featured && (
-          <span className="rounded-md bg-primary/15 px-2.5 py-1 text-xs font-semibold text-brand">
-            {copy.popular}
-          </span>
-        )}
-      </div>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        {item.description[locale]}
-      </p>
-
-      <p className="mt-5 text-sm text-muted-foreground">{copy.from}</p>
-      <p className="text-3xl font-bold">
-        {formattedPrice}{" "}
-        <span className="text-sm font-normal text-muted-foreground">
-          {currency}
-        </span>
-      </p>
-      <p className="text-sm text-muted-foreground">{item.priceUnit[locale]}</p>
-
-      <ul className="mb-6 mt-5 space-y-3 border-t border-border pt-5 text-sm">
-        {item.features.map((feature) => (
-          <li key={feature.en} className="flex items-start gap-2.5">
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-            {feature[locale]}
-          </li>
-        ))}
-      </ul>
-
-      <a
-        href={whatsappUrl(
-          tWhatsApp("offer", { offer: `${copy.message}: ${item.name[locale]}` }),
-        )}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`mt-auto flex h-12 items-center justify-center gap-2 rounded-xl font-bold transition-colors ${
-          item.featured
-            ? "bg-primary text-primary-foreground hover:bg-primary/90"
-            : "border border-border hover:bg-muted"
+    <article className="flex flex-col rounded-3xl bg-card shadow-[0_24px_50px_-24px_rgba(10,42,51,0.45)]">
+      {/* رأس بطاقة الصعود */}
+      <div
+        className={`rounded-t-3xl px-7 pt-6 pb-7 ${
+          item.featured ? "bg-gold text-night" : "bg-night text-white"
         }`}
       >
-        <FaWhatsapp className="h-5 w-5" />
-        {copy.cta}
-      </a>
+        <div
+          aria-hidden="true"
+          className={`flex items-center gap-3 ${item.featured ? "" : "text-gold"}`}
+        >
+          <span className="font-sans text-xl font-bold tracking-wide">CAI</span>
+          <span className="flex-1 border-t-2 border-dashed border-current/60" />
+          <Plane className="h-5 w-5 rotate-45 rtl:-rotate-135" />
+        </div>
+        <h2 className="mt-4 text-4xl leading-snug">{item.name[locale]}</h2>
+        <p className={`mt-1 leading-relaxed ${item.featured ? "" : "text-white/80"}`}>
+          {item.description[locale]}
+        </p>
+      </div>
+
+      <div className="flex-1 px-7 py-7">
+        {item.featured && (
+          <p className="mb-4 font-semibold text-brand">{copy.popular}</p>
+        )}
+        <ul className="space-y-3.5">
+          {item.features.map((feature) => (
+            <li key={feature.en} className="flex items-start gap-3">
+              <Check className="mt-1 h-4 w-4 shrink-0 text-brand" />
+              {feature[locale]}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* كعب البطاقة */}
+      <div className="relative border-t-2 border-dashed border-border px-7 pt-6 pb-7">
+        <span className="absolute -top-3.5 -start-3.5 h-7 w-7 rounded-full bg-background" />
+        <span className="absolute -top-3.5 -end-3.5 h-7 w-7 rounded-full bg-background" />
+        <p className="text-sm text-muted-foreground">
+          {copy.from}
+          <span className="block text-4xl leading-tight font-bold text-foreground">
+            {formattedPrice}{" "}
+            <span className="text-lg font-semibold">{currency}</span>
+          </span>
+          {item.priceUnit[locale]}
+        </p>
+        <a
+          href={whatsappUrl(
+            tWhatsApp("offer", {
+              offer: `${copy.message}: ${item.name[locale]}`,
+            }),
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`mt-5 flex min-h-13 items-center justify-center gap-2 rounded-full font-semibold transition-opacity hover:opacity-90 ${
+            item.featured
+              ? "bg-primary text-primary-foreground"
+              : "bg-night text-white dark:bg-white dark:text-night"
+          }`}
+        >
+          <FaWhatsapp className="h-5 w-5" />
+          {copy.cta}
+        </a>
+      </div>
     </article>
   );
 }
@@ -80,7 +95,7 @@ export function FastTrackPackages() {
 
   return (
     <section className="container-page relative z-10 -mt-12 pb-16 md:pb-24">
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-7 lg:grid-cols-3">
         {fastTrackPackages.map((item) => (
           <PackageCard key={item.id} item={item} />
         ))}
