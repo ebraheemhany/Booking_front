@@ -9,7 +9,9 @@ import { franc } from "franc";
 import { z } from "zod";
 import { SITE_KNOWLEDGE } from "./siteKnowledge";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+// المسافات وعلامات التنصيص بتتنسخ بالغلط مع المفتاح في إعدادات Vercel
+const apiKey = process.env.GEMINI_API_KEY?.trim().replace(/^["']|["']$/g, "");
+const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
 const LOCALE_NAMES: Record<string, string> = {
   ar: "Arabic",
@@ -213,17 +215,24 @@ function classifyError(err: unknown) {
   return {
     isOverloaded: status === 503 || message.includes("UNAVAILABLE"),
     isQuotaExceeded: status === 429 || message.includes("RESOURCE_EXHAUSTED"),
+    // سبب العطل من غير أي تفاصيل سرية، عشان يتعرف من رد الـ API
+    reason: !ai
+      ? "missing_key"
+      : /API[_ ]KEY/i.test(message)
+        ? "invalid_key"
+        : `gemini_${status ?? "unreachable"}`,
   };
 }
 
 async function generateWithRetry(
+  client: GoogleGenAI,
   contents: Content[],
   systemPrompt: string,
   retries = 3,
 ) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
-      return await ai.models.generateContent({
+      return await client.models.generateContent({
         model: "gemini-3.1-flash-lite",
         contents,
         config: { systemInstruction: systemPrompt, tools },
@@ -310,7 +319,9 @@ export async function POST(req: NextRequest) {
       parts: [{ text: m.content }],
     }));
 
-    const response = await generateWithRetry(contents, systemPrompt);
+    if (!ai) throw new Error("GEMINI_API_KEY is missing");
+
+    const response = await generateWithRetry(ai, contents, systemPrompt);
 
     return NextResponse.json({
       text: response.text ?? "",
@@ -318,7 +329,7 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     console.error("Gemini API error:", err);
-    const { isOverloaded, isQuotaExceeded } = classifyError(err);
+    const { isOverloaded, isQuotaExceeded, reason } = classifyError(err);
 
     const messages = ERROR_MESSAGES[locale] ?? ERROR_MESSAGES.ar;
 
@@ -330,6 +341,7 @@ export async function POST(req: NextRequest) {
             ? messages.overloaded
             : messages.generic,
         functionCalls: [],
+        failed: reason,
       },
       { status: 200 },
     );

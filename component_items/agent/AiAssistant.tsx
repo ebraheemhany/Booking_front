@@ -5,6 +5,8 @@ import { useRouter } from "@/i18n/navigation";
 import { useDispatch } from "react-redux";
 import { useLocale, useTranslations } from "next-intl";
 import { Send, Sparkles, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
+import { whatsappUrl } from "@/lib/site";
 import { useAiAssistantContext } from "./AiAssistantContext";
 import { resolveLocation } from "./resolveLocation";
 import { mockCars } from "@/data/mockCars";
@@ -23,6 +25,8 @@ import { setStaySearchData } from "@/store/slices/staySearchSlice";
 interface Message {
   role: "user" | "assistant";
   content: string;
+  /** المساعد ماردّش: اعرض واتساب بداله */
+  failed?: boolean;
 }
 
 interface CarBookingCriteria {
@@ -81,6 +85,7 @@ export function AiAssistant({ open, onClose }: AiAssistantProps) {
   const locale = useLocale();
   const t = useTranslations("aiAssistant");
   const tCommon = useTranslations("Common");
+  const tHotels = useTranslations("Hotels");
 
   // ← منطق حجز العربية، شغال من أي صفحة (مش معتمد على handlers صفحة lemozeen)
   const bookCarGlobally = async (criteria: CarBookingCriteria) => {
@@ -308,10 +313,12 @@ export function AiAssistant({ open, onClose }: AiAssistantProps) {
         body: JSON.stringify({
           // الباك إند يستخدم ده كاحتياطي فقط لأول رسالة في المحادثة
           locale,
-          messages: newMessages.map((m) => ({
-            role: m.role,
-            content: m.content,
-          })),
+          messages: newMessages
+            .filter((m) => !m.failed)
+            .map((m) => ({
+              role: m.role,
+              content: m.content,
+            })),
         }),
       });
 
@@ -325,12 +332,15 @@ export function AiAssistant({ open, onClose }: AiAssistantProps) {
         }
       }
 
-      setMessages([...newMessages, { role: "assistant", content: replyText }]);
+      setMessages([
+        ...newMessages,
+        { role: "assistant", content: replyText, failed: Boolean(data.failed) },
+      ]);
     } catch (err) {
       console.error("Request failed:", err);
       setMessages([
         ...newMessages,
-        { role: "assistant", content: t("connectionError") },
+        { role: "assistant", content: t("connectionError"), failed: true },
       ]);
     } finally {
       setIsLoading(false);
@@ -393,6 +403,17 @@ export function AiAssistant({ open, onClose }: AiAssistantProps) {
             }`}
           >
             {m.content}
+            {m.failed && (
+              <a
+                href={whatsappUrl(messages[i - 1]?.content)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 flex items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline"
+              >
+                <FaWhatsapp className="h-4 w-4 shrink-0" />
+                {tHotels("contactConcierge")}
+              </a>
+            )}
           </div>
         ))}
         {isLoading && (
